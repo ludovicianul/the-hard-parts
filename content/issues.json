@@ -5,6 +5,12 @@
       "title": "The inaugural edition",
       "releaseDate": "2026-04-27",
       "summary": "First public release of the reference. Four catalogs ship together — failure modes, tech decisions, red flags, engineering playbooks — covering the recurring shape of software work."
+    },
+    {
+      "number": "02",
+      "title": "Evidence, ownership, and delivery truthfulness",
+      "releaseDate": "2026-06-08",
+      "summary": "Issue 02 expands the reference around evaluation discipline, ownership boundaries, delivery commitments, and the difference between activity and evidence."
     }
   ]
 }

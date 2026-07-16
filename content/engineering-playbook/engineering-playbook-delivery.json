@@ -1637,6 +1637,568 @@
         "What would reduce fragility fastest in the next two sprints?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "frame-scope-time-quality-explicitly",
+      "title": "Frame scope, time, and quality explicitly",
+      "situation": "A team is making or revising a delivery commitment and the real trade-offs are not explicit.",
+      "category": "delivery",
+      "summary": "Make the fixed and flexible parts of a delivery commitment visible so stakeholders understand what can move, what cannot, and who can approve changes.",
+      "goal": "Prevent hidden trade-offs by turning delivery commitments into explicit scope, time, quality, and risk choices.",
+      "useWhen": [
+        "a date is socially or politically important",
+        "scope is being negotiated under pressure",
+        "teams disagree about what done means",
+        "stakeholders want certainty across several constraints"
+      ],
+      "doNotUseWhen": [
+        "the work is still pure discovery",
+        "there is no sponsor willing to accept trade-offs",
+        "the team is using the exercise to justify a decision already made"
+      ],
+      "whyThisMatters": "Most delivery conflict starts when different people believe different constraints are fixed. Making the constraint explicit lets the team manage reality instead of discovering it late.",
+      "whatGoodLooksLike": [
+        "everyone can say which constraint is fixed",
+        "scope cuts are recorded in plain language",
+        "quality guardrails are named",
+        "decision authority for trade-offs is explicit",
+        "status reports mention changes to the trade-off, not only progress"
+      ],
+      "inputs": [
+        "delivery goal",
+        "stakeholder commitments",
+        "scope list",
+        "quality and risk guardrails",
+        "dependency map"
+      ],
+      "rolesInvolved": [
+        "delivery lead",
+        "product owner",
+        "engineering manager",
+        "tech lead",
+        "quality lead",
+        "stakeholder sponsor"
+      ],
+      "primaryOwner": "delivery lead",
+      "estimatedTimeHorizon": "one workshop plus weekly review",
+      "difficulty": "medium",
+      "prerequisites": [
+        "a named delivery outcome",
+        "stakeholders willing to discuss trade-offs",
+        "minimum understanding of constraints"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Name the outcome and constraints",
+          "purpose": "Separate the desired result from the constraints around it.",
+          "actions": [
+            "write the delivery outcome in one sentence",
+            "list time, scope, quality, staffing, and risk constraints",
+            "mark which constraints are believed to be fixed"
+          ],
+          "outputs": [
+            "constraint map",
+            "delivery outcome statement"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Choose what can flex",
+          "purpose": "Make the adjustable dimension explicit before pressure arrives.",
+          "actions": [
+            "identify scope that can be cut or deferred",
+            "name quality bars that cannot be lowered",
+            "agree who can approve each kind of trade-off"
+          ],
+          "outputs": [
+            "fixed-vs-flexible record",
+            "trade-off authority map"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Convert scope into promises",
+          "purpose": "Avoid vague commitment language.",
+          "actions": [
+            "classify work as must-have, candidate, or deferred",
+            "write what each cut means for users or operations",
+            "remove ambiguous items from the committed promise"
+          ],
+          "outputs": [
+            "commitment scope",
+            "deferred scope list"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Review the trade-off regularly",
+          "purpose": "Keep the commitment truthful as delivery reality changes.",
+          "actions": [
+            "review constraint changes during status meetings",
+            "record approved trade-offs",
+            "communicate changes in plain language"
+          ],
+          "outputs": [
+            "trade-off log",
+            "updated commitment note"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Is date, scope, quality, or risk the fixed constraint?",
+        "Who can approve scope reduction?",
+        "Which quality bars are non-negotiable?",
+        "What user value remains if candidate scope is cut?"
+      ],
+      "commonMistakes": [
+        "calling everything fixed",
+        "cutting scope without naming the user consequence",
+        "letting quality become the silent flexible constraint",
+        "using planning artifacts that hide trade-offs"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "nobody can say what is fixed vs flexible",
+        "scope cuts reappear at delivery",
+        "status sounds green but risks are rising",
+        "stakeholders interpret the same commitment differently"
+      ],
+      "artifactsToProduce": [
+        "fixed-vs-flexible record",
+        "scope commitment list",
+        "quality guardrails",
+        "trade-off authority map",
+        "trade-off log"
+      ],
+      "successSignals": [
+        "the team can explain the current trade-off in plain language",
+        "stakeholders know what changed and why",
+        "scope cuts do not silently return",
+        "delivery confidence is tied to evidence and constraints"
+      ],
+      "followUpActions": [
+        "review trade-off drift weekly",
+        "update scope records after stakeholder decisions",
+        "connect this framing to delivery status reports"
+      ],
+      "metricsOrSignals": [
+        "unapproved scope changes",
+        "age of unresolved trade-offs",
+        "quality guardrail breaches",
+        "stakeholder interpretation mismatch"
+      ],
+      "aiCanHelpWith": [
+        "summarizing scope options",
+        "drafting trade-off language",
+        "finding ambiguous commitment wording",
+        "comparing plan changes over time"
+      ],
+      "aiCanMakeWorseBy": [
+        "making unrealistic plans look coherent",
+        "turning hard trade-offs into soft alignment language",
+        "generating status summaries that hide constraint changes"
+      ],
+      "aiSpecificNotes": "Use AI to expose ambiguity in commitments, not to smooth over it.",
+      "relatedFailureModes": [
+        "invisible-deadline",
+        "scope-negotiation-theater",
+        "priority-inflation"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-say-what-is-fixed-vs-flexible",
+        "dates-are-fixed-but-trade-offs-are-implicit"
+      ],
+      "relatedTechDecisions": [
+        "date-driven-vs-scope-driven-delivery",
+        "scope-flexibility-vs-date-certainty"
+      ],
+      "relatedPlaybooks": [
+        "re-scope-without-lying",
+        "recover-a-slipping-project"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which constraint is fixed in this plan?",
+        "What scope can move without destroying the core outcome?",
+        "Where does this status update imply a trade-off without naming it?"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "measure-durable-outcomes-not-artifact-volume",
+      "title": "Measure durable outcomes, not artifact volume",
+      "situation": "A team is producing many tickets, documents, features, prompts, tests, or AI-generated artifacts, but confidence in real progress is low.",
+      "category": "delivery",
+      "summary": "Shift measurement from activity and artifact volume toward evidence that user, system, team, or operational outcomes are actually improving.",
+      "goal": "Make progress measurement reflect durable effects rather than visible production volume.",
+      "useWhen": [
+        "output is high but confidence is low",
+        "teams are rewarded for shipping or producing artifacts",
+        "AI tools have increased artifact volume",
+        "leaders cannot name which work changed outcomes"
+      ],
+      "doNotUseWhen": [
+        "the team has not yet defined the intended outcome",
+        "volume is temporarily being measured for a narrow capacity diagnostic",
+        "the organization is unwilling to retire misleading metrics"
+      ],
+      "whyThisMatters": "Artifact volume is easy to increase and easy to game. Durable outcomes are harder to fake and more useful for decision-making.",
+      "whatGoodLooksLike": [
+        "teams can name the outcome each major work item is meant to move",
+        "measurement includes lagging and leading signals",
+        "artifact volume is contextual, not the main success claim",
+        "AI-generated output is reviewed for effect, not just quantity",
+        "features, tests, or documents can be retired when they do not help"
+      ],
+      "inputs": [
+        "current metrics",
+        "business or user outcomes",
+        "support feedback",
+        "delivery history",
+        "AI usage patterns"
+      ],
+      "rolesInvolved": [
+        "engineering manager",
+        "product manager",
+        "tech lead",
+        "data analyst",
+        "team representatives"
+      ],
+      "primaryOwner": "engineering manager",
+      "estimatedTimeHorizon": "two to four weeks",
+      "difficulty": "medium",
+      "prerequisites": [
+        "a named outcome area",
+        "visibility into current measurement",
+        "willingness to challenge existing success metrics"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Inventory current success claims",
+          "purpose": "Reveal where the organization is currently equating output with progress.",
+          "actions": [
+            "list the metrics, artifacts, and status claims used today",
+            "mark which ones measure activity, output, confidence, or outcome",
+            "identify metrics that can improve while the user outcome does not"
+          ],
+          "outputs": [
+            "measurement inventory",
+            "proxy-risk list"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Name durable outcomes",
+          "purpose": "Clarify what should improve if the work is actually valuable.",
+          "actions": [
+            "define user, system, business, or team outcomes",
+            "connect each major workstream to one intended outcome",
+            "separate learning outcomes from delivery outcomes"
+          ],
+          "outputs": [
+            "outcome map",
+            "work-to-outcome links"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Choose evidence signals",
+          "purpose": "Move from artifact counts to signals that indicate real effect.",
+          "actions": [
+            "choose a small set of leading and lagging signals",
+            "include qualitative evidence where numbers are weak",
+            "define what would falsify the success claim"
+          ],
+          "outputs": [
+            "evidence signal set",
+            "falsification criteria"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Review and retire weak measures",
+          "purpose": "Prevent old volume metrics from continuing to dominate behavior.",
+          "actions": [
+            "downgrade output metrics to context where useful",
+            "remove measures that reward artifact volume alone",
+            "review whether decisions change when new evidence is used"
+          ],
+          "outputs": [
+            "retired metric list",
+            "measurement review cadence"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which output metrics are still useful as context?",
+        "Which outcome signals are strong enough to guide decisions?",
+        "What evidence would make us stop or change direction?",
+        "How should AI-generated artifact volume be interpreted?"
+      ],
+      "commonMistakes": [
+        "replacing one vanity metric with another",
+        "choosing outcomes so broad nobody can act on them",
+        "keeping artifact volume in executive summaries as the headline",
+        "treating AI output count as productivity evidence"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "teams still celebrate artifact count first",
+        "nobody can name which features moved key metrics",
+        "AI adoption reports measure usage but not effect",
+        "work continues after evidence shows weak outcome movement"
+      ],
+      "artifactsToProduce": [
+        "measurement inventory",
+        "outcome map",
+        "evidence signal set",
+        "retired metric list",
+        "measurement review cadence"
+      ],
+      "successSignals": [
+        "status conversations discuss effects before volume",
+        "teams stop or reshape work based on outcome evidence",
+        "artifact counts no longer stand alone as progress claims",
+        "AI-generated output is judged by durability and usefulness"
+      ],
+      "followUpActions": [
+        "review measures after one delivery cycle",
+        "add outcome evidence to roadmap reviews",
+        "audit whether incentives still reward volume"
+      ],
+      "metricsOrSignals": [
+        "decisions changed by evidence",
+        "work stopped due to weak outcome movement",
+        "artifact count vs outcome divergence",
+        "user or support signal movement"
+      ],
+      "aiCanHelpWith": [
+        "classifying metrics",
+        "summarizing user feedback",
+        "finding output/outcome mismatches",
+        "drafting falsification questions"
+      ],
+      "aiCanMakeWorseBy": [
+        "generating more artifacts to satisfy output-based reporting",
+        "creating polished summaries that make weak evidence sound decisive",
+        "optimizing for metrics that are easy to produce"
+      ],
+      "aiSpecificNotes": "AI makes artifact volume cheaper, which makes outcome discipline more important.",
+      "relatedFailureModes": [
+        "synthetic-velocity",
+        "test-theater",
+        "feature-factory-trap",
+        "metric-myopia"
+      ],
+      "relatedRedFlags": [
+        "teams-are-measured-on-output-not-outcome",
+        "more-output-less-certainty",
+        "metrics-are-visible-but-not-trusted"
+      ],
+      "relatedTechDecisions": [
+        "okrs-vs-kpis",
+        "team-health-vs-output-metrics"
+      ],
+      "relatedPlaybooks": [
+        "evaluate-an-ai-feature-against-real-tasks",
+        "run-a-healthy-engineering-retrospective"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which of these metrics can improve while user outcomes do not?",
+        "What durable effect is this artifact meant to create?",
+        "What evidence would make us stop producing more of this?"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "run-cross-team-dependency-mapping",
+      "title": "Run cross-team dependency mapping",
+      "situation": "A delivery, service, or platform change depends on several teams and the dependencies are not explicit enough to manage.",
+      "category": "delivery",
+      "summary": "Map dependencies by outcome, owner, handoff, readiness, and risk so cross-team work can be sequenced and governed before integration surprises appear.",
+      "goal": "Turn hidden cross-team dependencies into visible ownership, timing, and risk decisions.",
+      "useWhen": [
+        "dependencies are discovered late",
+        "each team reports green but the delivery is late",
+        "integration work keeps slipping",
+        "interfaces or handoffs are owned ambiguously"
+      ],
+      "doNotUseWhen": [
+        "the work is truly local to one team",
+        "the dependency map will not be used to change sequencing or ownership",
+        "the team wants a diagram instead of a decision tool"
+      ],
+      "whyThisMatters": "Cross-team dependencies are not coordination trivia. They are delivery work with owners, timing, contracts, and failure modes.",
+      "whatGoodLooksLike": [
+        "every critical dependency has an owner",
+        "handoff quality is defined",
+        "dependency readiness is reviewed before commitment",
+        "risks have escalation paths",
+        "teams can see the end-to-end flow"
+      ],
+      "inputs": [
+        "delivery outcome",
+        "team ownership map",
+        "service or interface map",
+        "current plan",
+        "known blockers"
+      ],
+      "rolesInvolved": [
+        "delivery lead",
+        "tech lead",
+        "team leads",
+        "architect",
+        "product owner",
+        "operations owner"
+      ],
+      "primaryOwner": "delivery lead",
+      "estimatedTimeHorizon": "one to two workshops plus weekly updates",
+      "difficulty": "medium",
+      "prerequisites": [
+        "named delivery outcome",
+        "representatives from dependent teams",
+        "willingness to assign ownership"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Map the end-to-end outcome",
+          "purpose": "Anchor dependencies in flow, not team structure.",
+          "actions": [
+            "write the end-to-end outcome",
+            "list the systems, teams, and interfaces involved",
+            "mark where user-visible value appears"
+          ],
+          "outputs": [
+            "end-to-end flow map",
+            "involved team list"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Name dependencies and owners",
+          "purpose": "Prevent dependency responsibility from staying implicit.",
+          "actions": [
+            "list each upstream and downstream dependency",
+            "assign a named owner and backup owner",
+            "record what each dependency must provide"
+          ],
+          "outputs": [
+            "dependency owner matrix",
+            "handoff expectations"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Assess readiness and risk",
+          "purpose": "Find integration risks before the schedule depends on them.",
+          "actions": [
+            "rate readiness for each dependency",
+            "identify missing contracts, data, tests, or operational support",
+            "define escalation conditions"
+          ],
+          "outputs": [
+            "dependency risk register",
+            "escalation triggers"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Sequence by dependency reality",
+          "purpose": "Make the plan reflect cross-team constraints.",
+          "actions": [
+            "reorder work around critical dependency paths",
+            "create early integration checks",
+            "review dependency readiness weekly"
+          ],
+          "outputs": [
+            "dependency-aware plan",
+            "integration checkpoints"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which dependency is on the critical path?",
+        "Which handoff needs an explicit contract?",
+        "Who can escalate when a dependency slips?",
+        "Which teams need to integrate earlier?"
+      ],
+      "commonMistakes": [
+        "mapping teams instead of flow",
+        "listing dependencies without owners",
+        "reviewing dependency status too late",
+        "treating integration as a final phase"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "dependencies are still discovered during release",
+        "owners disagree about handoff readiness",
+        "each team is green but delivery is late",
+        "the map is not changing sequencing"
+      ],
+      "artifactsToProduce": [
+        "end-to-end flow map",
+        "dependency owner matrix",
+        "handoff expectations",
+        "risk register",
+        "integration checkpoint plan"
+      ],
+      "successSignals": [
+        "critical dependencies are named before commitment",
+        "handoffs have clear quality expectations",
+        "integration happens earlier",
+        "dependency risks trigger action before schedule damage"
+      ],
+      "followUpActions": [
+        "refresh dependency status weekly",
+        "convert recurring handoff problems into contracts",
+        "review whether team topology matches flow"
+      ],
+      "metricsOrSignals": [
+        "late-discovered dependencies",
+        "handoff rework",
+        "dependency aging",
+        "integration defect count",
+        "blocked time between teams"
+      ],
+      "aiCanHelpWith": [
+        "summarizing dependencies from tickets and docs",
+        "detecting repeated handoff patterns",
+        "drafting dependency matrices",
+        "finding hidden system references across artifacts"
+      ],
+      "aiCanMakeWorseBy": [
+        "creating clean dependency diagrams without validating owners",
+        "summarizing blockers in ways that hide accountability",
+        "making local plans look coordinated"
+      ],
+      "aiSpecificNotes": "Use AI to find candidate dependencies, but confirm ownership and readiness with the teams involved.",
+      "relatedFailureModes": [
+        "dependency-fog",
+        "interface-contract-neglect",
+        "local-optimization"
+      ],
+      "relatedRedFlags": [
+        "each-team-is-green-but-delivery-is-late",
+        "no-one-owns-the-end-to-end-flow",
+        "dependencies-are-discovered-late-every-cycle"
+      ],
+      "relatedTechDecisions": [
+        "team-topologies",
+        "shared-platform-vs-team-owned-components",
+        "service-ownership-model"
+      ],
+      "relatedPlaybooks": [
+        "handle-a-high-dependency-delivery",
+        "make-an-integration-contract-explicit"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which dependencies in this plan lack named owners?",
+        "Where does the end-to-end flow wait between teams?",
+        "Which integration risk should be tested first?"
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

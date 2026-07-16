@@ -4186,6 +4186,893 @@
         "Users noticed the change before our monitoring did."
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "nobody-can-say-what-is-fixed-vs-flexible",
+      "title": "Nobody can say what is fixed vs flexible",
+      "layer": "process",
+      "signalType": "delivery",
+      "summary": "People talk about a committed plan, but cannot say whether date, scope, quality, staffing, or risk is the adjustable constraint.",
+      "decisionHeuristic": "If the constraint cannot be named, the team is probably carrying an invisible trade-off.",
+      "whatYouNotice": "Planning conversations use confident commitment language while avoiding explicit statements about what can move.",
+      "whyItMatters": "Delivery trust depends on knowing which promise is real and which dimension can change when reality arrives.",
+      "whatItUsuallyIndicates": [
+        "an invisible deadline",
+        "scope negotiation without authority",
+        "priority inflation",
+        "stakeholder discomfort with explicit trade-offs"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the work is exploratory and explicitly not committed",
+        "the team is still before commitment and is intentionally mapping options"
+      ],
+      "commonContexts": [
+        "date-sensitive delivery",
+        "executive commitments",
+        "roadmap planning",
+        "large cross-team launches"
+      ],
+      "severity": "high",
+      "frequency": "very common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "people say the date is important but not fixed",
+        "scope cuts are discussed privately",
+        "quality expectations are assumed rather than stated"
+      ],
+      "diagnosticQuestions": [
+        "What is the non-negotiable constraint?",
+        "What can move if we hit unexpected risk?",
+        "Who can approve a scope cut?",
+        "What quality bar cannot be traded away?"
+      ],
+      "whatToCheckNext": [
+        "delivery commitment record",
+        "scope trade-off notes",
+        "risk register",
+        "stakeholder communication",
+        "current priority list"
+      ],
+      "commonRootCauses": [
+        "invisible deadlines",
+        "stakeholder pressure",
+        "weak governance",
+        "fear of disappointing sponsors"
+      ],
+      "likelyConsequences": [
+        "hidden scope cuts",
+        "quality erosion",
+        "late escalation",
+        "scope negotiation theater"
+      ],
+      "antiPatterns": [
+        "saying everything is important",
+        "treating date and scope as fixed while quality silently flexes",
+        "using roadmap language to avoid commitment clarity"
+      ],
+      "falseFriends": [
+        "we are aligned",
+        "we will adjust as needed",
+        "the team knows what matters"
+      ],
+      "ownerMostLikelyToNotice": [
+        "delivery lead",
+        "engineering manager",
+        "tech lead"
+      ],
+      "ownerBestPlacedToAct": [
+        "delivery lead",
+        "product owner",
+        "engineering manager"
+      ],
+      "timeHorizon": "near-term",
+      "aiAmplifies": [
+        "AI can generate plans that imply all constraints are achievable without exposing which one must flex."
+      ],
+      "aiMasks": [
+        "AI summaries can turn unresolved trade-offs into smooth alignment language."
+      ],
+      "aiSpecificNotes": "Generated plans should be reviewed for constraint clarity before they are shared as commitment artifacts.",
+      "relatedFailureModes": [
+        "invisible-deadline",
+        "scope-negotiation-theater",
+        "priority-inflation"
+      ],
+      "relatedTechDecisions": [
+        "date-driven-vs-scope-driven-delivery",
+        "scope-flexibility-vs-date-certainty"
+      ],
+      "relatedPlaybooks": [
+        "frame-scope-time-quality-explicitly",
+        "re-scope-without-lying"
+      ],
+      "relatedRedFlags": [
+        "dates-are-fixed-but-trade-offs-are-implicit",
+        "scope-changes-without-decision-records"
+      ],
+      "exampleSignals": [
+        "The date is important, but we are not calling it fixed.",
+        "We will find a way to make the scope work.",
+        "Quality is assumed, of course."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "each-team-is-green-but-delivery-is-late",
+      "title": "Each team is green but delivery is late",
+      "layer": "leadership",
+      "signalType": "delivery",
+      "summary": "Individual teams report healthy status while the end-to-end delivery continues to miss dates or lose coherence.",
+      "decisionHeuristic": "If every local status is green and the system outcome is red, the measurement boundary is wrong.",
+      "whatYouNotice": "Status reports look healthy at the team level, but integration, launch readiness, or customer value keeps slipping.",
+      "whyItMatters": "Local success can hide system failure until it is too late to fix coordination, ownership, or flow.",
+      "whatItUsuallyIndicates": [
+        "local optimization",
+        "missing end-to-end owner",
+        "dependency fog",
+        "metrics focused on team activity rather than flow"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "teams are reporting green for local discovery work before an end-to-end commitment exists",
+        "a single external blocker is explicitly owned and visible"
+      ],
+      "commonContexts": [
+        "multi-team programs",
+        "platform migrations",
+        "cross-functional product launches",
+        "service decomposition work"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "status meetings review teams but not flow",
+        "integration readiness is reported separately from delivery status",
+        "handoff problems are called external dependencies"
+      ],
+      "diagnosticQuestions": [
+        "Who owns the end-to-end outcome?",
+        "What is the first shared milestone all teams must satisfy together?",
+        "Which dependency is missing from local status?",
+        "Where does work wait between teams?"
+      ],
+      "whatToCheckNext": [
+        "end-to-end delivery map",
+        "dependency board",
+        "integration readiness",
+        "handoff ownership",
+        "program-level success metric"
+      ],
+      "commonRootCauses": [
+        "team metrics are local",
+        "ownership stops at team boundaries",
+        "dependencies are discovered late",
+        "no one is accountable for flow"
+      ],
+      "likelyConsequences": [
+        "late integration surprises",
+        "blame between teams",
+        "optimistic reporting",
+        "delivery misses with no single owner"
+      ],
+      "antiPatterns": [
+        "asking every team to be greener",
+        "adding more team-level dashboards",
+        "treating integration work as cleanup"
+      ],
+      "falseFriends": [
+        "each team hit its sprint goals",
+        "the blockers are external",
+        "we just need better status discipline"
+      ],
+      "ownerMostLikelyToNotice": [
+        "program lead",
+        "delivery lead",
+        "staff engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "engineering manager",
+        "program lead",
+        "product lead"
+      ],
+      "timeHorizon": "near-term",
+      "aiAmplifies": [
+        "AI can summarize local status into polished green reports faster than anyone inspects end-to-end flow."
+      ],
+      "aiMasks": [
+        "AI-generated status rollups can average away the red system-level signal."
+      ],
+      "aiSpecificNotes": "Ask AI to trace the path to customer value, not only to summarize team reports.",
+      "relatedFailureModes": [
+        "local-optimization",
+        "dependency-fog"
+      ],
+      "relatedTechDecisions": [
+        "team-topologies",
+        "service-ownership-model"
+      ],
+      "relatedPlaybooks": [
+        "run-cross-team-dependency-mapping",
+        "handle-a-high-dependency-delivery"
+      ],
+      "relatedRedFlags": [
+        "no-one-owns-the-end-to-end-flow",
+        "dependencies-are-discovered-late-every-cycle"
+      ],
+      "exampleSignals": [
+        "All teams are green, but launch is still blocked.",
+        "Our part is done.",
+        "Integration is a separate workstream."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "no-one-owns-the-end-to-end-flow",
+      "title": "No one owns the end-to-end flow",
+      "layer": "team",
+      "signalType": "structural",
+      "summary": "Many teams own slices of work, but no person or team is accountable for the full path from intent to user-visible outcome.",
+      "decisionHeuristic": "If every boundary has an owner but the flow has none, delivery will optimize for boundaries.",
+      "whatYouNotice": "People can name owners for components, teams, and tickets, but not for the full customer or business workflow.",
+      "whyItMatters": "The most damaging failure often happens between owned surfaces, where nobody has authority to optimize the whole path.",
+      "whatItUsuallyIndicates": [
+        "local optimization",
+        "team topology mismatch",
+        "service ownership gaps",
+        "weak cross-team dependency management"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the work is intentionally experimental and has no committed end-to-end outcome yet",
+        "a temporary coordinator is explicitly assigned for the flow"
+      ],
+      "commonContexts": [
+        "multi-service workflows",
+        "platform adoption",
+        "customer journeys spanning teams",
+        "large delivery programs"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "handoffs are described as external",
+        "teams optimize their own SLA while users still wait",
+        "end-to-end tests or demos are scheduled late"
+      ],
+      "diagnosticQuestions": [
+        "Who can change the flow across team boundaries?",
+        "Who owns the customer-visible outcome?",
+        "Where does work wait?",
+        "Which team can accept an end-to-end trade-off?"
+      ],
+      "whatToCheckNext": [
+        "workflow map",
+        "handoff points",
+        "ownership model",
+        "end-to-end metrics",
+        "escalation path"
+      ],
+      "commonRootCauses": [
+        "team boundaries mirror systems rather than outcomes",
+        "service ownership stops at APIs",
+        "program coordination is mistaken for flow ownership",
+        "local metrics reward boundary optimization"
+      ],
+      "likelyConsequences": [
+        "late integration",
+        "customer-visible gaps",
+        "dependency escalation",
+        "local optimization"
+      ],
+      "antiPatterns": [
+        "adding a coordinator with no authority",
+        "asking each team to report more detail",
+        "treating handoff quality as someone else's problem"
+      ],
+      "falseFriends": [
+        "every component has an owner",
+        "the program manager owns the timeline",
+        "each team knows its part"
+      ],
+      "ownerMostLikelyToNotice": [
+        "product lead",
+        "program lead",
+        "support lead"
+      ],
+      "ownerBestPlacedToAct": [
+        "engineering manager",
+        "product lead",
+        "staff engineer"
+      ],
+      "timeHorizon": "medium-term",
+      "aiAmplifies": [
+        "AI can generate local implementation plans for each team while missing the unowned flow between them."
+      ],
+      "aiMasks": [
+        "AI rollups can make fragmented ownership sound coordinated."
+      ],
+      "aiSpecificNotes": "Use AI to map cross-team flow and handoffs explicitly before using it to plan local work.",
+      "relatedFailureModes": [
+        "local-optimization",
+        "dependency-fog",
+        "ownership-drift"
+      ],
+      "relatedTechDecisions": [
+        "team-topologies",
+        "service-ownership-model"
+      ],
+      "relatedPlaybooks": [
+        "run-cross-team-dependency-mapping",
+        "re-establish-service-ownership"
+      ],
+      "relatedRedFlags": [
+        "each-team-is-green-but-delivery-is-late",
+        "ownership-is-claimed-but-not-visible"
+      ],
+      "exampleSignals": [
+        "We own the API, not the workflow.",
+        "The user journey spans too many teams to have one owner.",
+        "Everyone delivered their part."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "nobody-can-name-who-owns-a-key-decision",
+      "title": "Nobody can name who owns a key decision",
+      "layer": "leadership",
+      "signalType": "communication",
+      "summary": "A consequential decision is being discussed, reviewed, or deferred, but nobody can say who has authority to make the call.",
+      "decisionHeuristic": "A decision without a named owner is usually a conflict being managed through ambiguity.",
+      "whatYouNotice": "People know who is involved in the conversation but not who will decide or be accountable for the consequences.",
+      "whyItMatters": "Unnamed decision ownership turns debate into delay and makes later accountability nearly impossible.",
+      "whatItUsuallyIndicates": [
+        "decision diffusion",
+        "weak governance structures",
+        "consensus trap",
+        "misaligned authority and accountability"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the decision is explicitly still in discovery",
+        "a decision owner exists but has not yet been communicated to all participants"
+      ],
+      "commonContexts": [
+        "architecture review",
+        "roadmap trade-offs",
+        "cross-team ownership disputes",
+        "AI governance and policy decisions"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "obvious",
+      "leadingIndicators": [
+        "decision records list contributors but no owner",
+        "meetings end with next discussion instead of a decision path",
+        "people use passive language about what was decided"
+      ],
+      "diagnosticQuestions": [
+        "Who can make the call after consultation?",
+        "Who is accountable if this choice is wrong?",
+        "Who can unblock the decision?",
+        "What authority does the named owner actually have?"
+      ],
+      "whatToCheckNext": [
+        "decision record",
+        "governance model",
+        "RACI or DRI map",
+        "open objections",
+        "escalation path"
+      ],
+      "commonRootCauses": [
+        "unclear decision rights",
+        "fear of visible disagreement",
+        "cross-team politics",
+        "weak governance"
+      ],
+      "likelyConsequences": [
+        "soft proposals",
+        "stalled architecture choices",
+        "consensus trap",
+        "post-decision blame"
+      ],
+      "antiPatterns": [
+        "adding reviewers to solve missing ownership",
+        "calling everyone aligned when no owner is named",
+        "using a committee as a decision owner"
+      ],
+      "falseFriends": [
+        "the group owns it",
+        "we are still aligning",
+        "it will be decided in the next forum"
+      ],
+      "ownerMostLikelyToNotice": [
+        "staff engineer",
+        "engineering manager",
+        "program lead"
+      ],
+      "ownerBestPlacedToAct": [
+        "engineering leader",
+        "decision sponsor",
+        "governance owner"
+      ],
+      "timeHorizon": "near-term",
+      "aiAmplifies": [
+        "AI can turn many opinions into a polished summary without identifying the decision owner."
+      ],
+      "aiMasks": [
+        "AI summaries can hide passive voice and unresolved accountability under neutral wording."
+      ],
+      "aiSpecificNotes": "Generated decision artifacts should be checked for named owner, authority, and accepted trade-off.",
+      "relatedFailureModes": [
+        "consensus-trap",
+        "decision-diffusion",
+        "weak-governance-structures"
+      ],
+      "relatedTechDecisions": [
+        "team-topologies",
+        "service-ownership-model"
+      ],
+      "relatedPlaybooks": [
+        "align-authority-with-accountability",
+        "facilitate-a-difficult-technical-disagreement"
+      ],
+      "relatedRedFlags": [
+        "ownership-and-authority-do-not-match",
+        "no-one-disagrees-in-meetings-everyone-complains-later"
+      ],
+      "exampleSignals": [
+        "We need architecture alignment before deciding.",
+        "The committee is still reviewing it.",
+        "No one wants to be the blocker."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "no-task-level-evals-exist-before-launch",
+      "title": "No task-level evals exist before launch",
+      "layer": "ai",
+      "signalType": "ai-quality",
+      "summary": "An AI system is approaching launch without evaluations tied to the actual tasks users need it to perform.",
+      "decisionHeuristic": "If the launch evidence cannot name user tasks, it is probably measuring model impressiveness instead of product behavior.",
+      "whatYouNotice": "The team can show demos, benchmark scores, or example outputs, but not a task-grounded eval set with pass/fail expectations.",
+      "whyItMatters": "AI behavior that looks good in examples can fail the workflows users actually trust it to perform.",
+      "whatItUsuallyIndicates": [
+        "weak evaluation discipline",
+        "benchmark mirage",
+        "synthetic evaluation dependence",
+        "unclear product success criteria"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the launch is explicitly a private discovery prototype with no user trust surface",
+        "task-level evaluation is scheduled before any production exposure"
+      ],
+      "commonContexts": [
+        "AI feature launches",
+        "model provider comparisons",
+        "RAG prototypes",
+        "internal copilots"
+      ],
+      "severity": "high",
+      "frequency": "increasing",
+      "detectability": "obvious",
+      "leadingIndicators": [
+        "the eval conversation centers on models rather than tasks",
+        "quality examples are hand-picked",
+        "support and product teams have not contributed failure cases"
+      ],
+      "diagnosticQuestions": [
+        "What tasks must the system perform reliably?",
+        "Which tasks are represented in evaluation?",
+        "What failure cases would block launch?",
+        "Who owns eval freshness after launch?"
+      ],
+      "whatToCheckNext": [
+        "task inventory",
+        "eval harness",
+        "launch criteria",
+        "production failure taxonomy",
+        "human review plan"
+      ],
+      "commonRootCauses": [
+        "benchmark-driven model selection",
+        "pressure to launch demos quickly",
+        "unclear product task framing",
+        "no eval owner"
+      ],
+      "likelyConsequences": [
+        "production failures missed by demos",
+        "benchmark mirage",
+        "support surprise",
+        "low trust in AI behavior"
+      ],
+      "antiPatterns": [
+        "using vendor benchmarks as launch evidence",
+        "testing only happy-path prompts",
+        "treating screenshots as evaluation"
+      ],
+      "falseFriends": [
+        "the demo works",
+        "the model scores are strong",
+        "we will monitor after launch"
+      ],
+      "ownerMostLikelyToNotice": [
+        "ML engineer",
+        "QA lead",
+        "product manager"
+      ],
+      "ownerBestPlacedToAct": [
+        "AI feature owner",
+        "product owner",
+        "tech lead"
+      ],
+      "timeHorizon": "immediate",
+      "aiAmplifies": [
+        "AI can generate impressive demos and many plausible examples without grounding them in user tasks."
+      ],
+      "aiMasks": [
+        "AI-generated eval examples can make coverage look broader than it is."
+      ],
+      "aiSpecificNotes": "A generated eval set should be reviewed against a human-owned task inventory before it informs launch.",
+      "relatedFailureModes": [
+        "weak-evaluation-discipline",
+        "benchmark-mirage"
+      ],
+      "relatedTechDecisions": [
+        "online-vs-batch-evaluation",
+        "synthetic-evaluation-vs-real-world-evaluation"
+      ],
+      "relatedPlaybooks": [
+        "build-a-task-grounded-evaluation-harness",
+        "evaluate-an-ai-feature-against-real-tasks"
+      ],
+      "relatedRedFlags": [
+        "benchmarks-are-discussed-more-than-real-user-outcomes",
+        "demos-are-impressive-but-production-behavior-is-not-tested"
+      ],
+      "exampleSignals": [
+        "We tested representative prompts.",
+        "The model is much better on the benchmark.",
+        "We can add evals after launch."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "eval-scores-improving-while-user-satisfaction-is-flat-or-declining",
+      "title": "Eval scores improve while user satisfaction is flat or declining",
+      "layer": "ai",
+      "signalType": "ai-quality",
+      "summary": "Internal AI evaluation scores keep getting better, but real users do not report better outcomes.",
+      "decisionHeuristic": "When internal scores and user outcomes diverge, inspect the evaluation before celebrating the model.",
+      "whatYouNotice": "Reports show improving eval results while support tickets, adoption, completion rates, or user feedback do not improve.",
+      "whyItMatters": "The team may be optimizing against a proxy that no longer represents real task success.",
+      "whatItUsuallyIndicates": [
+        "eval goodhart",
+        "weak evaluation discipline",
+        "stale task coverage",
+        "synthetic evaluation overfit"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the improvement is on a narrow internal capability that has not yet shipped",
+        "user satisfaction is affected by unrelated product or operational problems that are being measured separately"
+      ],
+      "commonContexts": [
+        "prompt optimization",
+        "model selection",
+        "RAG quality tuning",
+        "AI assistant rollout"
+      ],
+      "severity": "high",
+      "frequency": "increasing",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "aggregate eval scores are discussed without task slices",
+        "failed user sessions are not added to evaluation",
+        "the eval set has not changed while the product did"
+      ],
+      "diagnosticQuestions": [
+        "Which user outcome should this score predict?",
+        "Where do production failures appear in the eval set?",
+        "Which task slice improved?",
+        "Has the team optimized prompts directly against the eval?"
+      ],
+      "whatToCheckNext": [
+        "eval set freshness",
+        "production failure samples",
+        "task-level score breakdown",
+        "user outcome metrics",
+        "prompt or model change history"
+      ],
+      "commonRootCauses": [
+        "eval set overfitting",
+        "stale task assumptions",
+        "metric pressure",
+        "weak production feedback loop"
+      ],
+      "likelyConsequences": [
+        "false launch confidence",
+        "eval goodhart",
+        "silent model drift",
+        "loss of trust in evaluation"
+      ],
+      "antiPatterns": [
+        "celebrating aggregate score improvement without user evidence",
+        "changing prompts until the eval passes",
+        "discarding user complaints as anecdotal"
+      ],
+      "falseFriends": [
+        "the eval says it is better",
+        "users need time to notice",
+        "support feedback is noisy"
+      ],
+      "ownerMostLikelyToNotice": [
+        "support lead",
+        "product manager",
+        "data analyst"
+      ],
+      "ownerBestPlacedToAct": [
+        "AI feature owner",
+        "ML engineer",
+        "product owner"
+      ],
+      "timeHorizon": "near-term",
+      "aiAmplifies": [
+        "AI can tune prompts quickly against the same eval set until scores improve without behavior becoming more useful."
+      ],
+      "aiMasks": [
+        "AI-generated analysis can rationalize score improvements even when outcome evidence is weak."
+      ],
+      "aiSpecificNotes": "Improving eval scores should trigger a task-slice review, not automatic confidence.",
+      "relatedFailureModes": [
+        "eval-goodhart",
+        "weak-evaluation-discipline",
+        "silent-model-drift"
+      ],
+      "relatedTechDecisions": [
+        "online-vs-batch-evaluation",
+        "synthetic-evaluation-vs-real-world-evaluation"
+      ],
+      "relatedPlaybooks": [
+        "build-a-task-grounded-evaluation-harness",
+        "evaluate-an-ai-feature-against-real-tasks"
+      ],
+      "relatedRedFlags": [
+        "benchmarks-are-discussed-more-than-real-user-outcomes",
+        "model-drift-is-noticed-informally-not-measured"
+      ],
+      "exampleSignals": [
+        "The eval is up five points, but complaints are unchanged.",
+        "The model is better, users just do not see it yet.",
+        "The bad cases are outside our eval scope."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "no-one-can-name-the-owner-of-a-live-service",
+      "title": "No one can name the owner of a live service",
+      "layer": "process",
+      "signalType": "operational",
+      "summary": "A production service exists and matters, but people cannot quickly name who owns its reliability, changes, maintenance, and consumer communication.",
+      "decisionHeuristic": "If ownership is not obvious during an incident, it is not operational ownership.",
+      "whatYouNotice": "People search docs, Slack history, repository names, or old org charts to figure out who owns a live service.",
+      "whyItMatters": "Production behavior needs accountable ownership before incidents, migrations, and maintenance decisions become urgent.",
+      "whatItUsuallyIndicates": [
+        "ownership drift",
+        "weak operational discipline",
+        "service ownership model gap",
+        "team topology drift"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the service is explicitly scheduled for retirement and has a retirement owner",
+        "ownership changed recently and incident routing has already been updated"
+      ],
+      "commonContexts": [
+        "legacy services",
+        "platform services",
+        "post-reorg systems",
+        "services built by teams that no longer exist"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "obvious",
+      "leadingIndicators": [
+        "runbooks name people who moved teams",
+        "repository ownership differs from incident routing",
+        "consumer teams know the expert but not the owner"
+      ],
+      "diagnosticQuestions": [
+        "Who gets paged when this service fails?",
+        "Who can approve a risky change?",
+        "Who funds maintenance?",
+        "Who communicates changes to consumers?"
+      ],
+      "whatToCheckNext": [
+        "service catalog",
+        "incident routing",
+        "repository ownership",
+        "runbook owner",
+        "deployment history"
+      ],
+      "commonRootCauses": [
+        "team reorgs",
+        "unfunded maintenance",
+        "ownership docs not tied to operations",
+        "shared services without support model"
+      ],
+      "likelyConsequences": [
+        "incidents bounce between teams",
+        "maintenance deferral",
+        "slow recovery",
+        "consumer trust loss"
+      ],
+      "antiPatterns": [
+        "using the last committer as the service owner",
+        "assigning ownership to a channel",
+        "updating docs without updating paging and escalation"
+      ],
+      "falseFriends": [
+        "the platform team probably owns it",
+        "ask the person who built it",
+        "it has not failed recently"
+      ],
+      "ownerMostLikelyToNotice": [
+        "on-call engineer",
+        "support lead",
+        "consumer team"
+      ],
+      "ownerBestPlacedToAct": [
+        "engineering manager",
+        "operations owner",
+        "service owner"
+      ],
+      "timeHorizon": "immediate",
+      "aiAmplifies": [
+        "AI can repeat stale ownership information from docs and make it sound current."
+      ],
+      "aiMasks": [
+        "AI-generated service summaries can hide the mismatch between documented and operational ownership."
+      ],
+      "aiSpecificNotes": "Verify ownership against incident routing and recent changes, not only generated service descriptions.",
+      "relatedFailureModes": [
+        "ownership-drift",
+        "weak-operational-discipline",
+        "hero-trap"
+      ],
+      "relatedTechDecisions": [
+        "service-ownership-model",
+        "team-topologies"
+      ],
+      "relatedPlaybooks": [
+        "re-establish-service-ownership",
+        "re-establish-ownership-in-a-blurry-area"
+      ],
+      "relatedRedFlags": [
+        "ownership-is-claimed-but-not-visible",
+        "incidents-bounce-without-resolution"
+      ],
+      "exampleSignals": [
+        "Who owns this now?",
+        "The old team used to handle it.",
+        "It is in the service catalog, but the owner looks stale."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "incidents-bounce-without-resolution",
+      "title": "Incidents bounce without resolution",
+      "layer": "process",
+      "signalType": "operational",
+      "summary": "An incident moves between teams, channels, or owners because no one has clear authority over the failing end-to-end behavior.",
+      "decisionHeuristic": "An incident that bounces is often exposing an ownership boundary, not only a technical fault.",
+      "whatYouNotice": "Teams keep redirecting the incident to another owner, another service, or another queue while customer impact continues.",
+      "whyItMatters": "Bouncing incidents waste recovery time and reveal that ownership boundaries do not match runtime behavior.",
+      "whatItUsuallyIndicates": [
+        "ownership drift",
+        "service ownership gap",
+        "dependency fog",
+        "unclear operational contracts"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "a brief routing step is part of a clear incident triage model",
+        "ownership is explicit and the handoff includes evidence and next action"
+      ],
+      "commonContexts": [
+        "distributed services",
+        "shared platforms",
+        "third-party integrations",
+        "cross-team customer workflows"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "obvious",
+      "leadingIndicators": [
+        "incident channels include many observers and few decision owners",
+        "teams argue about whether the issue is upstream or downstream",
+        "handoffs lack a clear next action"
+      ],
+      "diagnosticQuestions": [
+        "Who owns customer impact right now?",
+        "Which service or workflow owner can coordinate the response?",
+        "What evidence is required before handing off?",
+        "Which boundary failed operationally?"
+      ],
+      "whatToCheckNext": [
+        "incident timeline",
+        "service ownership map",
+        "runbook handoff rules",
+        "dependency contracts",
+        "customer impact owner"
+      ],
+      "commonRootCauses": [
+        "service ownership ends at the API",
+        "shared dependencies lack operational owner",
+        "runbooks describe components, not workflows",
+        "teams optimize local availability"
+      ],
+      "likelyConsequences": [
+        "longer time to recovery",
+        "customer-visible confusion",
+        "post-incident blame",
+        "new governance added without ownership repair"
+      ],
+      "antiPatterns": [
+        "opening more incident channels instead of naming an owner",
+        "waiting for the perfect technical diagnosis before assigning customer-impact ownership",
+        "calling the incident resolved when only local symptoms are cleared"
+      ],
+      "falseFriends": [
+        "we need more experts in the room",
+        "it is probably another team's service",
+        "our dashboard is green"
+      ],
+      "ownerMostLikelyToNotice": [
+        "incident commander",
+        "support lead",
+        "on-call engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "incident commander",
+        "service owner",
+        "engineering manager"
+      ],
+      "timeHorizon": "immediate",
+      "aiAmplifies": [
+        "AI can summarize each team's local evidence while missing the unowned workflow failure."
+      ],
+      "aiMasks": [
+        "AI incident summaries can make a bounced response look like broad collaboration."
+      ],
+      "aiSpecificNotes": "Use AI to reconstruct handoffs and ownership gaps after the incident, not to blur them in the incident summary.",
+      "relatedFailureModes": [
+        "ownership-drift",
+        "dependency-fog",
+        "weak-operational-discipline"
+      ],
+      "relatedTechDecisions": [
+        "service-ownership-model",
+        "team-topologies"
+      ],
+      "relatedPlaybooks": [
+        "re-establish-service-ownership",
+        "run-cross-team-dependency-mapping",
+        "run-an-incident-review-that-actually-helps"
+      ],
+      "relatedRedFlags": [
+        "no-one-can-name-the-owner-of-a-live-service",
+        "no-one-owns-the-end-to-end-flow"
+      ],
+      "exampleSignals": [
+        "Our service is green, check with platform.",
+        "Platform says the product team owns the workflow.",
+        "No one is sure who can declare this resolved."
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

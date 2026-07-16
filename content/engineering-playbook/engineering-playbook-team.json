@@ -1596,6 +1596,194 @@
         "What priority channels need to be closed or controlled?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "align-authority-with-accountability",
+      "title": "Align authority with accountability",
+      "situation": "A person or team is being held responsible for outcomes they do not have enough authority, access, or influence to change.",
+      "category": "team",
+      "summary": "Compare responsibility against real decision rights and rebalance ownership, escalation, authority, or accountability so the system stops punishing powerless owners.",
+      "goal": "Make accountable owners capable of changing the outcomes they are judged on.",
+      "useWhen": [
+        "ownership and authority do not match",
+        "teams are accountable for cross-team outcomes they cannot influence",
+        "decision rights are unclear",
+        "governance asks teams to own risks without giving them control"
+      ],
+      "doNotUseWhen": [
+        "the accountable owner already has authority and is avoiding use of it",
+        "the issue is a temporary skill gap rather than a structural authority gap",
+        "leaders are unwilling to change decision rights"
+      ],
+      "whyThisMatters": "Accountability without authority creates learned helplessness, blame, and weak decision-making. Authority without accountability creates unmanaged risk.",
+      "whatGoodLooksLike": [
+        "owners can name the decisions they control",
+        "escalation paths exist for decisions outside their authority",
+        "accountability is tied to influence, not wishful assignment",
+        "governance forums know who can accept trade-offs",
+        "teams stop being blamed for outcomes they cannot change"
+      ],
+      "inputs": [
+        "ownership map",
+        "decision record",
+        "RACI or DRI model",
+        "recent escalation history",
+        "team responsibilities"
+      ],
+      "rolesInvolved": [
+        "engineering manager",
+        "team lead",
+        "product owner",
+        "decision sponsor",
+        "governance owner",
+        "affected team representatives"
+      ],
+      "primaryOwner": "engineering manager",
+      "estimatedTimeHorizon": "one to three weeks",
+      "difficulty": "medium-hard",
+      "prerequisites": [
+        "named accountability area",
+        "willingness to inspect decision rights",
+        "leadership access for authority changes"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Name the accountable outcome",
+          "purpose": "Clarify what the team or person is being judged on.",
+          "actions": [
+            "write the accountable outcome in plain language",
+            "list the decisions and dependencies that affect it",
+            "identify who currently controls each decision"
+          ],
+          "outputs": [
+            "accountability statement",
+            "decision influence map"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Find authority gaps",
+          "purpose": "Separate performance problems from structural control problems.",
+          "actions": [
+            "mark decisions the owner can make directly",
+            "mark decisions requiring approval or escalation",
+            "identify dependencies the owner cannot influence"
+          ],
+          "outputs": [
+            "authority gap list",
+            "escalation map"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Rebalance ownership or authority",
+          "purpose": "Make accountability fair and operational.",
+          "actions": [
+            "move authority closer to the accountable owner where possible",
+            "move accountability to the real decision owner where needed",
+            "define escalation rules for shared decisions"
+          ],
+          "outputs": [
+            "updated decision rights",
+            "rebalanced accountability map"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Make the model visible",
+          "purpose": "Ensure people use the new authority model during real work.",
+          "actions": [
+            "update ownership docs and decision records",
+            "review the next decision using the new model",
+            "check whether blocked decisions now route correctly"
+          ],
+          "outputs": [
+            "updated ownership record",
+            "decision review note"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Should authority move to the owner, or accountability move to the authority holder?",
+        "Which decisions require escalation?",
+        "What can the owner decide without approval?",
+        "How will shared accountability be handled?"
+      ],
+      "commonMistakes": [
+        "telling teams to take ownership without changing decision rights",
+        "creating shared accountability with no escalation path",
+        "treating authority gaps as attitude problems",
+        "documenting a RACI that nobody uses"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the same decisions still block on the same people",
+        "owners still cannot accept trade-offs",
+        "teams are accountable for metrics controlled elsewhere",
+        "decision records still use passive language"
+      ],
+      "artifactsToProduce": [
+        "accountability statement",
+        "decision influence map",
+        "authority gap list",
+        "updated decision rights",
+        "escalation map"
+      ],
+      "successSignals": [
+        "accountable owners can make or escalate required decisions",
+        "blocked decisions route faster",
+        "teams stop being blamed for unreachable outcomes",
+        "governance conversations name who can accept risk"
+      ],
+      "followUpActions": [
+        "review authority gaps after major team changes",
+        "audit decision records for named owners",
+        "connect service ownership to decision rights"
+      ],
+      "metricsOrSignals": [
+        "blocked decision age",
+        "escalation frequency",
+        "decisions without named owner",
+        "accountability/authority mismatch count"
+      ],
+      "aiCanHelpWith": [
+        "extracting decisions and owners from artifacts",
+        "summarizing escalation history",
+        "highlighting passive accountability language",
+        "drafting decision-rights maps"
+      ],
+      "aiCanMakeWorseBy": [
+        "creating ownership matrices that look complete but do not match operating reality",
+        "softening authority gaps into neutral coordination language",
+        "hiding unresolved accountability under polished summaries"
+      ],
+      "aiSpecificNotes": "AI can reveal mismatches in language and records, but leaders must make the authority trade-off explicit.",
+      "relatedFailureModes": [
+        "decision-diffusion",
+        "weak-governance-structures",
+        "ownership-drift"
+      ],
+      "relatedRedFlags": [
+        "ownership-and-authority-do-not-match",
+        "nobody-can-name-who-owns-a-key-decision",
+        "ownership-is-claimed-but-not-visible"
+      ],
+      "relatedTechDecisions": [
+        "service-ownership-model",
+        "team-topologies",
+        "strong-ownership-vs-shared-ownership"
+      ],
+      "relatedPlaybooks": [
+        "re-establish-service-ownership",
+        "re-establish-ownership-in-a-blurry-area"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which outcomes is this team accountable for but unable to change?",
+        "Who controls the decisions that affect this metric?",
+        "Where does this decision record name responsibility but not authority?"
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

@@ -1596,6 +1596,585 @@
         "Which current behaviors are already causing confusion or mistrust?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "build-a-task-grounded-evaluation-harness",
+      "title": "Build a task-grounded evaluation harness",
+      "situation": "You need AI evaluation evidence that reflects real user work, not only demos, benchmarks, or generic quality checks.",
+      "category": "ai",
+      "summary": "Turn real tasks, expected behaviors, known failures, and production feedback into a maintained evaluation harness that can guide model, prompt, and launch decisions.",
+      "goal": "Create evaluation evidence that helps the team decide whether the AI system works for the tasks users actually need.",
+      "useWhen": [
+        "an AI feature is moving beyond prototype",
+        "model or prompt choices are being made with weak evidence",
+        "production failures are not reflected in evaluation",
+        "stakeholders are relying on demos or benchmark scores"
+      ],
+      "doNotUseWhen": [
+        "the feature is still a throwaway exploration",
+        "the team cannot yet name the target user tasks",
+        "there is no owner for maintaining eval freshness"
+      ],
+      "whyThisMatters": "AI systems often fail in the gap between impressive examples and repeated task performance. A task-grounded harness makes that gap visible before users do.",
+      "whatGoodLooksLike": [
+        "the eval is organized around real tasks",
+        "known production failures become eval cases",
+        "results are reviewed by task slice, not only aggregate score",
+        "eval ownership and refresh cadence are explicit",
+        "launch decisions cite eval limits as well as eval wins"
+      ],
+      "inputs": [
+        "task inventory",
+        "support or user feedback",
+        "production traces or examples",
+        "known failure taxonomy",
+        "model or prompt change history"
+      ],
+      "rolesInvolved": [
+        "AI feature owner",
+        "ML engineer",
+        "product manager",
+        "domain expert",
+        "quality lead",
+        "support representative"
+      ],
+      "primaryOwner": "AI feature owner",
+      "estimatedTimeHorizon": "one to three weeks for first useful version",
+      "difficulty": "medium-hard",
+      "prerequisites": [
+        "named target tasks",
+        "access to realistic examples",
+        "agreement on what failures matter",
+        "owner for eval maintenance"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Name the real tasks",
+          "purpose": "Anchor evaluation in work users actually need done.",
+          "actions": [
+            "list the top user or operator tasks the system must support",
+            "group tasks by risk and frequency",
+            "mark which tasks are launch-critical"
+          ],
+          "outputs": [
+            "task inventory",
+            "launch-critical task list"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Define expected behavior",
+          "purpose": "Make pass, fail, and acceptable uncertainty visible.",
+          "actions": [
+            "write expected outcomes for each task",
+            "capture unacceptable failure modes",
+            "identify cases that require human review"
+          ],
+          "outputs": [
+            "task expectations",
+            "failure taxonomy"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Seed the harness with real cases",
+          "purpose": "Avoid evaluating only against invented or convenient examples.",
+          "actions": [
+            "pull examples from support, discovery, logs, and domain experts",
+            "include edge cases and recent failures",
+            "label each case with its source and task"
+          ],
+          "outputs": [
+            "eval case set",
+            "source traceability map"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Report by task slice",
+          "purpose": "Prevent aggregate scores from hiding important weaknesses.",
+          "actions": [
+            "run evaluations by task, risk tier, and failure class",
+            "separate regression checks from exploratory metrics",
+            "document known blind spots"
+          ],
+          "outputs": [
+            "task-sliced report",
+            "known eval limits"
+          ]
+        },
+        {
+          "step": 5,
+          "title": "Feed production learning back in",
+          "purpose": "Keep evaluation from going stale after launch.",
+          "actions": [
+            "review production failures on a regular cadence",
+            "add representative failures to the harness",
+            "retire cases that no longer reflect real behavior"
+          ],
+          "outputs": [
+            "eval refresh cadence",
+            "production feedback loop"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which tasks are launch blockers?",
+        "Which failures require human review rather than automated scoring?",
+        "How much production feedback is needed before expanding rollout?",
+        "Who can change the eval set?"
+      ],
+      "commonMistakes": [
+        "using generic benchmark tasks instead of product tasks",
+        "reporting one aggregate score",
+        "failing to add production misses to the harness",
+        "letting the same team that optimizes prompts silently own eval criteria"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the eval has many cases but nobody can name task coverage",
+        "scores improve while user satisfaction does not",
+        "failed production cases are discussed but never added",
+        "the eval set has no freshness owner"
+      ],
+      "artifactsToProduce": [
+        "task inventory",
+        "failure taxonomy",
+        "eval case set",
+        "task-sliced report",
+        "eval refresh plan"
+      ],
+      "successSignals": [
+        "launch decisions cite task-level evidence",
+        "production failures become eval cases quickly",
+        "model and prompt changes are compared against stable task slices",
+        "stakeholders understand what the eval does not prove"
+      ],
+      "followUpActions": [
+        "connect eval results to rollout decisions",
+        "review drift signals against the harness",
+        "update task coverage after major product changes"
+      ],
+      "metricsOrSignals": [
+        "task coverage",
+        "failure recurrence",
+        "production failures added to eval",
+        "score by risk tier",
+        "age of eval cases"
+      ],
+      "aiCanHelpWith": [
+        "clustering failures",
+        "drafting eval cases from real examples",
+        "summarizing task coverage gaps",
+        "comparing model outputs across versions"
+      ],
+      "aiCanMakeWorseBy": [
+        "generating many plausible but unrepresentative cases",
+        "smoothing hard failure distinctions into generic labels",
+        "making the harness look mature before domain review"
+      ],
+      "aiSpecificNotes": "Use AI to accelerate evaluation authoring and analysis, but keep task ownership and failure judgment human-owned.",
+      "relatedFailureModes": [
+        "weak-evaluation-discipline",
+        "benchmark-mirage",
+        "eval-goodhart"
+      ],
+      "relatedRedFlags": [
+        "no-task-level-evals-exist-before-launch",
+        "eval-scores-improving-while-user-satisfaction-is-flat-or-declining",
+        "benchmarks-are-discussed-more-than-real-user-outcomes"
+      ],
+      "relatedTechDecisions": [
+        "online-vs-batch-evaluation",
+        "synthetic-evaluation-vs-real-world-evaluation"
+      ],
+      "relatedPlaybooks": [
+        "evaluate-an-ai-feature-against-real-tasks",
+        "detect-ai-drift-before-users-do"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which real user tasks are missing from this eval set?",
+        "Which production failures should become regression cases?",
+        "What does this eval prove, and what does it not prove?"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "define-source-trust-model",
+      "title": "Define source trust model",
+      "situation": "A RAG or knowledge-backed AI system uses sources whose authority, freshness, and conflict rules are not explicit.",
+      "category": "ai",
+      "summary": "Classify sources by authority, freshness, allowed use, and conflict handling so retrieval behavior is grounded in material humans actually trust.",
+      "goal": "Make source trust explicit enough that retrieval quality can be governed, evaluated, and maintained.",
+      "useWhen": [
+        "RAG uses sources nobody fully trusts",
+        "source lists are informal or stale",
+        "documents conflict with each other",
+        "citations appear but users still do not trust answers"
+      ],
+      "doNotUseWhen": [
+        "the system is not source-grounded",
+        "the source corpus is intentionally exploratory",
+        "no one can own corpus curation"
+      ],
+      "whyThisMatters": "Retrieval systems inherit the quality and politics of their sources. Without a trust model, citations can create false confidence instead of grounded behavior.",
+      "whatGoodLooksLike": [
+        "sources are grouped by authority and allowed use",
+        "freshness expectations are explicit",
+        "conflict rules exist for disagreeing sources",
+        "source ownership is named",
+        "evaluation checks source trust, not only answer fluency"
+      ],
+      "inputs": [
+        "source inventory",
+        "domain authority rules",
+        "freshness requirements",
+        "known source conflicts",
+        "user trust feedback"
+      ],
+      "rolesInvolved": [
+        "AI feature owner",
+        "domain expert",
+        "knowledge owner",
+        "ML engineer",
+        "product manager",
+        "risk or compliance owner"
+      ],
+      "primaryOwner": "AI feature owner",
+      "estimatedTimeHorizon": "one to three weeks",
+      "difficulty": "medium",
+      "prerequisites": [
+        "inventory of candidate sources",
+        "domain expert availability",
+        "owner for source maintenance"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Inventory sources and owners",
+          "purpose": "Make the corpus visible before judging retrieval quality.",
+          "actions": [
+            "list source types and repositories",
+            "name the owner or steward for each source",
+            "mark sources with unclear authority"
+          ],
+          "outputs": [
+            "source inventory",
+            "source ownership map"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Define trust tiers",
+          "purpose": "Separate authoritative sources from merely available sources.",
+          "actions": [
+            "classify sources by authority, freshness, and allowed use",
+            "identify sources that should never answer certain tasks",
+            "define what makes a source stale"
+          ],
+          "outputs": [
+            "source trust tiers",
+            "freshness rules"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Define conflict behavior",
+          "purpose": "Avoid silent blending of contradictory sources.",
+          "actions": [
+            "identify common source conflicts",
+            "define precedence rules",
+            "decide when the system should refuse, escalate, or cite uncertainty"
+          ],
+          "outputs": [
+            "conflict rules",
+            "escalation behavior"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Connect trust to evaluation",
+          "purpose": "Ensure source quality is tested, not only response quality.",
+          "actions": [
+            "add source trust checks to eval cases",
+            "test stale and conflicting-source scenarios",
+            "review source failures after production incidents"
+          ],
+          "outputs": [
+            "source-trust eval cases",
+            "source failure review loop"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which sources are authoritative for each task?",
+        "What freshness is required for safe use?",
+        "What should happen when trusted sources conflict?",
+        "Who can add or retire sources?"
+      ],
+      "commonMistakes": [
+        "treating all indexed content as equally trustworthy",
+        "using citations as proof of authority",
+        "forgetting source freshness",
+        "letting model behavior resolve source conflicts implicitly"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "sources are cited but not trusted",
+        "source owners are unclear",
+        "users know which docs are wrong but the system does not",
+        "conflicting sources produce confident answers"
+      ],
+      "artifactsToProduce": [
+        "source inventory",
+        "trust-tier model",
+        "freshness rules",
+        "conflict rules",
+        "source-trust eval cases"
+      ],
+      "successSignals": [
+        "answers prefer authoritative sources",
+        "stale or low-trust sources are handled explicitly",
+        "source conflicts are visible",
+        "corpus changes have owners and review"
+      ],
+      "followUpActions": [
+        "review source trust after corpus changes",
+        "add production source failures to evals",
+        "curate or retire low-trust sources"
+      ],
+      "metricsOrSignals": [
+        "unowned sources",
+        "stale-source answer rate",
+        "conflict cases detected",
+        "source trust failures",
+        "user trust feedback"
+      ],
+      "aiCanHelpWith": [
+        "classifying sources",
+        "finding conflicting documents",
+        "summarizing source freshness",
+        "drafting source-trust eval cases"
+      ],
+      "aiCanMakeWorseBy": [
+        "making weak sources sound authoritative",
+        "hiding source conflicts in fluent synthesis",
+        "generating trust tiers without domain review"
+      ],
+      "aiSpecificNotes": "Source trust is a domain judgment. AI can organize evidence, but humans must define authority and acceptable use.",
+      "relatedFailureModes": [
+        "rag-without-ground-truth",
+        "weak-evaluation-discipline"
+      ],
+      "relatedRedFlags": [
+        "rag-uses-sources-nobody-actually-trusts",
+        "source-list-is-not-defined-or-maintained"
+      ],
+      "relatedTechDecisions": [
+        "rag-vs-fine-tuning",
+        "online-vs-batch-evaluation"
+      ],
+      "relatedPlaybooks": [
+        "build-a-grounded-rag-system",
+        "build-a-task-grounded-evaluation-harness"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which sources are authoritative for this task?",
+        "What should the system do when two trusted sources disagree?",
+        "Which indexed sources should never be used for user-facing answers?"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "monitor-model-behavior-in-production",
+      "title": "Monitor model behavior in production",
+      "situation": "An AI feature is live or near launch, and the team needs to notice behavior change before users or support discover it informally.",
+      "category": "ai",
+      "summary": "Monitor model and system behavior through task-level production signals, drift checks, review outcomes, and rollback triggers.",
+      "goal": "Detect harmful behavior changes early enough to intervene safely.",
+      "useWhen": [
+        "model or prompt behavior can change after launch",
+        "human review is part of the safety model",
+        "support sees patterns before metrics do",
+        "offline evals are not enough to represent production behavior"
+      ],
+      "doNotUseWhen": [
+        "the feature is not production-facing",
+        "there is no action the team can take when drift is detected",
+        "the team only wants dashboards without owners"
+      ],
+      "whyThisMatters": "AI quality can degrade without a deployment event. Production monitoring keeps behavior trust from depending on anecdotes, luck, or user complaints.",
+      "whatGoodLooksLike": [
+        "production signals are tied to tasks",
+        "known failure classes are monitored",
+        "human review catches are measured",
+        "rollback or containment triggers exist",
+        "monitoring feeds the eval harness"
+      ],
+      "inputs": [
+        "task inventory",
+        "offline eval results",
+        "production events",
+        "human review logs",
+        "support feedback",
+        "rollout plan"
+      ],
+      "rolesInvolved": [
+        "AI feature owner",
+        "ML engineer",
+        "product manager",
+        "operations owner",
+        "support lead",
+        "risk owner"
+      ],
+      "primaryOwner": "AI feature owner",
+      "estimatedTimeHorizon": "two to four weeks",
+      "difficulty": "medium-hard",
+      "prerequisites": [
+        "instrumented production behavior",
+        "named action owner for alerts",
+        "rollback or containment path",
+        "task-grounded baseline"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Choose task-level production signals",
+          "purpose": "Avoid monitoring only generic usage or satisfaction.",
+          "actions": [
+            "map launch-critical tasks to observable events",
+            "identify user, support, and operational signals",
+            "separate quality, safety, and adoption signals"
+          ],
+          "outputs": [
+            "production signal map",
+            "task-level monitoring plan"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Define drift and failure triggers",
+          "purpose": "Make response conditions clear before drift appears.",
+          "actions": [
+            "define expected baseline behavior",
+            "set thresholds or review triggers for known failure classes",
+            "name containment, rollback, or escalation actions"
+          ],
+          "outputs": [
+            "drift trigger list",
+            "response playbook"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Monitor human review quality",
+          "purpose": "Prevent human-in-the-loop controls from decaying silently.",
+          "actions": [
+            "track what human reviewers catch",
+            "review skipped or rushed approvals",
+            "sample approved outputs for judgment quality"
+          ],
+          "outputs": [
+            "review quality signals",
+            "human-review catch report"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Feed production learning back",
+          "purpose": "Keep offline evidence aligned with live behavior.",
+          "actions": [
+            "add production failures to eval cases",
+            "review monitoring gaps after incidents",
+            "update alerts and evals after behavior changes"
+          ],
+          "outputs": [
+            "production-to-eval loop",
+            "monitoring gap log"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which signals imply user harm or trust loss?",
+        "What behavior triggers rollback?",
+        "Which review failures indicate human-in-the-loop decay?",
+        "Who is paged or notified for model behavior drift?"
+      ],
+      "commonMistakes": [
+        "monitoring usage but not task quality",
+        "creating alerts with no response owner",
+        "assuming offline evals cover production drift",
+        "ignoring human review catch rates"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "support sees a pattern before metrics do",
+        "quality feels different but nobody can prove it",
+        "review is described as a formality",
+        "model drift is noticed informally, not measured"
+      ],
+      "artifactsToProduce": [
+        "production signal map",
+        "drift trigger list",
+        "response playbook",
+        "review quality report",
+        "monitoring gap log"
+      ],
+      "successSignals": [
+        "behavior changes are detected before broad user impact",
+        "alerts lead to action",
+        "human review catches are visible",
+        "production failures improve offline evaluation"
+      ],
+      "followUpActions": [
+        "review monitoring after each model or prompt change",
+        "sample production behavior regularly",
+        "rehearse rollback or containment paths"
+      ],
+      "metricsOrSignals": [
+        "task success by segment",
+        "known failure recurrence",
+        "human review catch rate",
+        "support pattern reports",
+        "rollback or containment events"
+      ],
+      "aiCanHelpWith": [
+        "clustering production failures",
+        "summarizing drift patterns",
+        "drafting monitoring checks",
+        "comparing live behavior against baseline examples"
+      ],
+      "aiCanMakeWorseBy": [
+        "summarizing drift too smoothly",
+        "generating dashboards without response design",
+        "masking rare high-severity failures behind averages"
+      ],
+      "aiSpecificNotes": "Production monitoring is only useful if it changes action. Do not let AI-generated dashboards become another passive artifact.",
+      "relatedFailureModes": [
+        "silent-model-drift",
+        "human-in-the-loop-decay",
+        "weak-evaluation-discipline"
+      ],
+      "relatedRedFlags": [
+        "model-drift-is-noticed-informally-not-measured",
+        "eval-scores-improving-while-user-satisfaction-is-flat-or-declining",
+        "review-is-described-as-a-formality"
+      ],
+      "relatedTechDecisions": [
+        "online-vs-batch-evaluation",
+        "human-in-the-loop-vs-full-automation"
+      ],
+      "relatedPlaybooks": [
+        "detect-ai-drift-before-users-do",
+        "build-a-task-grounded-evaluation-harness"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which production signals would reveal model drift for this task?",
+        "What user-visible failures are not represented in monitoring?",
+        "What should happen if human review catches fewer issues over time?"
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

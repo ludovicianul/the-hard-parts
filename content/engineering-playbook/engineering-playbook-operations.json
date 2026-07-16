@@ -1582,6 +1582,195 @@
         "What would most improve repeatable release safety in the next month?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "re-establish-service-ownership",
+      "title": "Re-establish service ownership",
+      "situation": "A live service exists, but ownership, operating responsibility, decision rights, or maintenance accountability have become unclear.",
+      "category": "operations",
+      "summary": "Rebuild service ownership around live behavior: who operates it, who can change it, who funds maintenance, and who is accountable when it fails.",
+      "goal": "Make service ownership observable in incidents, changes, maintenance, and stakeholder communication.",
+      "useWhen": [
+        "incidents bounce between teams",
+        "no one can name the live service owner",
+        "maintenance work is repeatedly deferred",
+        "ownership docs disagree with operating reality"
+      ],
+      "doNotUseWhen": [
+        "the service is being intentionally retired and has a funded retirement owner",
+        "the problem is a one-time staffing gap",
+        "leadership is unwilling to align authority with responsibility"
+      ],
+      "whyThisMatters": "A service without real ownership becomes operationally fragile, politically expensive, and difficult to evolve safely.",
+      "whatGoodLooksLike": [
+        "incident routing names a real owner",
+        "change authority and maintenance responsibility are clear",
+        "backup ownership works in practice",
+        "consumer communication has an owner",
+        "service ownership survives team changes"
+      ],
+      "inputs": [
+        "service inventory",
+        "incident history",
+        "deployment and change history",
+        "consumer list",
+        "maintenance backlog",
+        "current ownership docs"
+      ],
+      "rolesInvolved": [
+        "service owner",
+        "engineering manager",
+        "tech lead",
+        "operations or SRE representative",
+        "platform owner",
+        "consumer team representatives"
+      ],
+      "primaryOwner": "engineering manager",
+      "estimatedTimeHorizon": "two to six weeks",
+      "difficulty": "medium-hard",
+      "prerequisites": [
+        "service is still live",
+        "leadership can assign or confirm ownership",
+        "incident and change records are available enough to inspect"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Inspect ownership reality",
+          "purpose": "Compare declared ownership with actual operating behavior.",
+          "actions": [
+            "review incidents, deployments, and maintenance decisions",
+            "list who actually gets contacted for problems",
+            "compare reality against ownership docs"
+          ],
+          "outputs": [
+            "ownership reality report",
+            "declared-vs-actual owner map"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Define ownership responsibilities",
+          "purpose": "Make ownership more concrete than a name in a document.",
+          "actions": [
+            "define operating, change, maintenance, and communication responsibilities",
+            "name primary and backup owners",
+            "define what contributors can change without owner approval"
+          ],
+          "outputs": [
+            "service ownership charter",
+            "responsibility matrix"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Align authority and support",
+          "purpose": "Ensure the owner can actually influence the outcomes they are accountable for.",
+          "actions": [
+            "identify missing authority, staffing, access, or budget",
+            "assign escalation paths for consumer conflicts",
+            "fund the most urgent maintenance gaps"
+          ],
+          "outputs": [
+            "authority gap list",
+            "support and escalation plan"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Make ownership operational",
+          "purpose": "Embed ownership into the systems people use during real work.",
+          "actions": [
+            "update incident routing, runbooks, repositories, and service catalog entries",
+            "rehearse backup owner response",
+            "review service ownership in the next incident or change"
+          ],
+          "outputs": [
+            "updated operational records",
+            "backup-owner rehearsal note"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Is ownership assigned to a team, role, or individual?",
+        "What authority does the service owner need?",
+        "Which consumers need formal contracts or communication paths?",
+        "What maintenance work must be funded immediately?"
+      ],
+      "commonMistakes": [
+        "updating ownership docs without changing incident routing",
+        "naming an owner who lacks authority",
+        "assigning ownership to the team that complains least",
+        "forgetting backup ownership"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "people still route around the named owner",
+        "incidents bounce after ownership is supposedly clarified",
+        "maintenance work remains unfunded",
+        "backup owners cannot operate without the primary owner"
+      ],
+      "artifactsToProduce": [
+        "ownership reality report",
+        "service ownership charter",
+        "responsibility matrix",
+        "authority gap list",
+        "updated runbook and routing records"
+      ],
+      "successSignals": [
+        "incidents route to the right owner quickly",
+        "maintenance decisions have an accountable owner",
+        "consumer teams know how to request changes",
+        "backup owners can act without private context"
+      ],
+      "followUpActions": [
+        "review ownership after team reorgs",
+        "audit ownership against incident history quarterly",
+        "connect ownership changes to service catalog updates"
+      ],
+      "metricsOrSignals": [
+        "incident routing time",
+        "bounced incidents",
+        "maintenance backlog age",
+        "backup-owner readiness",
+        "owner documentation freshness"
+      ],
+      "aiCanHelpWith": [
+        "summarizing incident routing history",
+        "comparing ownership docs against repository and deployment records",
+        "drafting ownership charters",
+        "finding stale service catalog entries"
+      ],
+      "aiCanMakeWorseBy": [
+        "repeating outdated ownership docs as if they were current",
+        "generating ownership matrices without authority checks",
+        "making paper ownership look operationally real"
+      ],
+      "aiSpecificNotes": "Treat AI-generated ownership maps as leads to verify against incidents, changes, and actual escalation behavior.",
+      "relatedFailureModes": [
+        "ownership-drift",
+        "hero-trap",
+        "weak-operational-discipline"
+      ],
+      "relatedRedFlags": [
+        "ownership-is-claimed-but-not-visible",
+        "no-one-can-name-the-owner-of-a-live-service",
+        "incidents-bounce-without-resolution"
+      ],
+      "relatedTechDecisions": [
+        "service-ownership-model",
+        "strong-ownership-vs-shared-ownership"
+      ],
+      "relatedPlaybooks": [
+        "re-establish-ownership-in-a-blurry-area",
+        "reduce-operational-dependence-on-heroes"
+      ],
+      "examplePromptsOrQuestions": [
+        "Who actually resolved the last three incidents for this service?",
+        "Where do ownership docs disagree with deployment or incident records?",
+        "What authority is missing from the named service owner?"
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

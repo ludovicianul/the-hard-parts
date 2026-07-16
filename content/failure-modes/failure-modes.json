@@ -2134,7 +2134,7 @@
       ],
       "relatedTechDecisions": [
         "model-api-vs-self-hosted-model",
-        "fine-tuning-vs-prompting"
+        "rag-vs-fine-tuning"
       ],
       "relatedPlaybooks": [
         "build-a-task-grounded-evaluation-harness"
@@ -2263,7 +2263,7 @@
       ],
       "relatedTechDecisions": [
         "model-api-vs-self-hosted-model",
-        "fine-tuning-vs-prompting"
+        "rag-vs-fine-tuning"
       ],
       "relatedPlaybooks": [
         "build-grounded-retrieval-with-source-trust"
@@ -4087,6 +4087,832 @@
       "whoSaysThis": "engineering manager or delivery lead on a weekly basis",
       "counterMove": "Define done before you build, not after you finish.",
       "falsePositive": "Some pre-launch diligence is appropriate. The failure mode is treating every discovered issue as a launch blocker.",
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "weak-evaluation-discipline",
+      "title": "Weak Evaluation Discipline",
+      "alternativeNames": [
+        "eval theater",
+        "measurement without judgment",
+        "shallow evaluation"
+      ],
+      "category": "ai",
+      "summary": "Evaluation exists, but it is too shallow, stale, or disconnected from real tasks to guide decisions safely.",
+      "whoNoticesFirst": [
+        "machine learning engineer",
+        "product engineer",
+        "support lead"
+      ],
+      "mistakenFor": "moving fast with lightweight measurement",
+      "severity": "high",
+      "frequency": "increasing",
+      "lifecycleStages": [
+        "discovery",
+        "build",
+        "operate"
+      ],
+      "whatItIs": "A system has some evaluation artifacts, but they do not reflect the behavior the organization actually needs to trust.",
+      "bestMomentToIntervene": "before benchmark scores, demo results, or internal evals become launch evidence",
+      "blastRadius": [
+        "product quality",
+        "model behavior",
+        "customer trust",
+        "engineering judgment"
+      ],
+      "oftenMistakenAs": "sufficient evidence because numbers exist",
+      "looksHealthyBecause": [
+        "dashboards and eval reports exist",
+        "scores improve over time",
+        "the team can show examples where the system behaves well",
+        "review meetings discuss metrics instead of anecdotes"
+      ],
+      "easilyConfusedWith": [
+        {
+          "pattern": "benchmark-mirage",
+          "distinction": "Benchmark mirage is the visible bad decision. Weak evaluation discipline is the underlying capability gap that lets bad evidence become persuasive."
+        },
+        {
+          "pattern": "eval-goodhart",
+          "distinction": "Eval Goodhart appears when teams optimize against the eval. Weak evaluation discipline can exist even before anyone starts gaming it."
+        },
+        {
+          "pattern": "metric-myopia",
+          "distinction": "Metric myopia narrows attention to convenient numbers. Weak evaluation discipline fails to build trustworthy evidence in the first place."
+        }
+      ],
+      "starts": "The team needs a way to compare behavior quickly, so it creates a small eval set, a benchmark table, or a few representative examples.",
+      "feelsReasonableBecause": "Some evidence is better than no evidence, and the first version often catches obvious mistakes.",
+      "escalates": "The evaluation stops evolving while the product, users, and model behavior keep changing. The organization keeps treating the old evidence as current truth.",
+      "ends": "Teams ship changes with high internal confidence and low real-world reliability, then argue about whether the evaluation or the users are wrong.",
+      "warningSigns": {
+        "early": [
+          "Nobody can name which real tasks the eval covers.",
+          "The eval set is small, informal, or owned by nobody.",
+          "Edge cases are discussed in chat but never added to evaluation."
+        ],
+        "mid": [
+          "Scores improve while user complaints stay flat or rise.",
+          "Failed production cases are handled manually instead of becoming test cases.",
+          "The team debates model choice using benchmark language more than task language."
+        ],
+        "late": [
+          "Launch decisions depend on evidence nobody trusts deeply.",
+          "The system behaves well on curated examples and badly in live workflows.",
+          "Teams start tuning prompts or models to pass the eval instead of serving users."
+        ]
+      },
+      "whyItHappens": [
+        "evaluation ownership is unclear",
+        "real tasks are harder to encode than benchmark examples",
+        "teams want fast evidence before they have trustworthy evidence",
+        "production failures are not fed back into the eval harness",
+        "stakeholders treat numeric scores as more objective than they are"
+      ],
+      "immediateActions": [
+        "name the user tasks the current eval actually covers",
+        "collect recent production failures and classify which are missing from evaluation",
+        "separate launch-blocking evals from exploratory metrics"
+      ],
+      "structuralFixes": [
+        "assign ownership for eval freshness and coverage",
+        "build a task-grounded evaluation harness",
+        "review eval drift on the same cadence as model or prompt changes",
+        "connect production feedback into the evaluation set"
+      ],
+      "whatNotToDo": [
+        "do not add more benchmark charts before naming the task gaps",
+        "do not call an eval trusted just because it is automated",
+        "do not treat a single aggregate score as product truth"
+      ],
+      "firstMove": "write down the top five real tasks the system must perform and mark which are currently evaluated.",
+      "hardTradeoff": "slow down model or prompt decisions until the evaluation can represent the work that matters.",
+      "recoveryTrap": "adding a larger eval set with the same weak task grounding.",
+      "recoveryDifficulty": "medium-hard",
+      "aiCanHelpWith": [
+        "AI can cluster failure examples, draft task taxonomies, generate candidate eval cases, and summarize differences between production traces and test coverage."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can generate convincing eval cases that look broad while preserving the same blind spots.",
+        "AI can optimize prompts against stale examples faster than the team notices the evidence has gone bad."
+      ],
+      "aiFalseConfidence": "Generated eval suites look comprehensive because they contain many cases, creating the illusion that task coverage improved when only example volume increased.",
+      "aiSpecificNotes": "Use AI to expand and organize evaluation work, not to decide whether the evaluation is representative.",
+      "oftenLeadsTo": [
+        "benchmark-mirage",
+        "eval-goodhart",
+        "silent-model-drift"
+      ],
+      "oftenCausedBy": [
+        "metric-myopia",
+        "stakeholder-capture"
+      ],
+      "relatedRedFlags": [
+        "no-task-level-evals-exist-before-launch",
+        "eval-scores-improving-while-user-satisfaction-is-flat-or-declining",
+        "benchmarks-are-discussed-more-than-real-user-outcomes"
+      ],
+      "relatedTechDecisions": [
+        "online-vs-batch-evaluation",
+        "synthetic-evaluation-vs-real-world-evaluation"
+      ],
+      "relatedPlaybooks": [
+        "build-a-task-grounded-evaluation-harness",
+        "evaluate-an-ai-feature-against-real-tasks"
+      ],
+      "commonQuote": "The eval is green, so we should be fine.",
+      "whoSaysThis": "product or engineering lead",
+      "counterMove": "Ask which real task would fail if the eval were wrong, then inspect whether that task is represented.",
+      "falsePositive": "Early prototypes can use lightweight evals; the failure mode starts when lightweight evidence becomes authoritative evidence.",
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "weak-governance-structures",
+      "title": "Weak Governance Structures",
+      "alternativeNames": [
+        "ceremonial governance",
+        "authority fog",
+        "decision governance gap"
+      ],
+      "category": "leadership",
+      "summary": "Governance exists as meetings, forums, or approval paths, but authority, accountability, and escalation are too weak to change outcomes.",
+      "whoNoticesFirst": [
+        "engineering manager",
+        "staff engineer",
+        "program lead"
+      ],
+      "mistakenFor": "inclusive decision-making",
+      "severity": "high",
+      "frequency": "common",
+      "lifecycleStages": [
+        "planning",
+        "build",
+        "operate"
+      ],
+      "whatItIs": "A governance structure that consumes attention but cannot make clear decisions, assign ownership, price trade-offs, or resolve conflict.",
+      "bestMomentToIntervene": "when a forum is created or when a recurring decision keeps returning unresolved",
+      "blastRadius": [
+        "decision quality",
+        "delivery flow",
+        "team accountability",
+        "risk management"
+      ],
+      "oftenMistakenAs": "healthy stakeholder alignment",
+      "looksHealthyBecause": [
+        "the right people appear to be in the room",
+        "agendas, notes, and approval steps exist",
+        "decisions are discussed in structured forums",
+        "no single person appears to dominate"
+      ],
+      "easilyConfusedWith": [
+        {
+          "pattern": "consensus-trap",
+          "distinction": "Consensus trap is the behavior of seeking broad agreement. Weak governance structures are the missing decision rights that let the trap persist."
+        },
+        {
+          "pattern": "stakeholder-capture",
+          "distinction": "Stakeholder capture gives too much power to one group. Weak governance gives too little usable power to anyone."
+        },
+        {
+          "pattern": "ticket-theater",
+          "distinction": "Ticket theater makes process look like delivery. Weak governance makes governance look like control."
+        }
+      ],
+      "starts": "A team needs shared oversight, so it creates a steering group, architecture council, approval board, or operating forum.",
+      "feelsReasonableBecause": "The problem involves multiple teams, and a shared forum feels fairer than unilateral decision-making.",
+      "escalates": "The forum discusses issues repeatedly without naming a decision owner, a risk owner, or a forced trade-off. People leave with different interpretations.",
+      "ends": "Teams route around governance, decisions soften into advice, and unresolved conflicts reappear as delivery misses or architectural drift.",
+      "warningSigns": {
+        "early": [
+          "Nobody can name who owns a key decision.",
+          "Meeting notes record discussion but not decision rights.",
+          "Escalation paths depend on personal relationships."
+        ],
+        "mid": [
+          "The same decision returns to the same forum several times.",
+          "Proposals get softer after review instead of clearer.",
+          "Teams comply with process while privately ignoring the outcome."
+        ],
+        "late": [
+          "Governance is feared or bypassed but not respected.",
+          "Risks are acknowledged without being assigned.",
+          "Leadership cannot explain which controls changed actual outcomes."
+        ]
+      },
+      "whyItHappens": [
+        "organizations confuse representation with authority",
+        "leaders avoid naming decision rights because it creates conflict",
+        "forums are created faster than operating principles",
+        "accountability is social but not observable",
+        "governance artifacts substitute for governance choices"
+      ],
+      "immediateActions": [
+        "name the decision owner for the next disputed decision",
+        "write down what the forum can decide, advise, block, and escalate",
+        "separate risk acceptance from general discussion"
+      ],
+      "structuralFixes": [
+        "align authority with accountability",
+        "create clear escalation rules for unresolved decisions",
+        "retire governance steps that do not change decisions",
+        "review governance outcomes, not governance attendance"
+      ],
+      "whatNotToDo": [
+        "do not add another forum to compensate for unclear authority",
+        "do not use consensus language when a DRI decision is needed",
+        "do not call governance successful because artifacts are complete"
+      ],
+      "firstMove": "pick one recurring decision and write down who decides, who advises, who is consulted, and who is accountable for consequences.",
+      "hardTradeoff": "accept visible disagreement instead of preserving the appearance of alignment.",
+      "recoveryTrap": "creating a higher-level committee that inherits the same unclear authority.",
+      "recoveryDifficulty": "hard",
+      "aiCanHelpWith": [
+        "AI can summarize decision histories, extract unresolved questions, and compare governance artifacts against actual decision outcomes."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can produce polished decision logs that make unclear ownership look settled.",
+        "AI can compress dissent into neutral summaries that hide unresolved trade-offs."
+      ],
+      "aiFalseConfidence": "Generated meeting summaries create the appearance of decision clarity even when no accountable decision was made.",
+      "aiSpecificNotes": "Use AI to reveal unresolved decision state, not to smooth it into agreeable prose.",
+      "oftenLeadsTo": [
+        "consensus-trap",
+        "ownership-drift",
+        "stakeholder-capture"
+      ],
+      "oftenCausedBy": [
+        "decision-diffusion",
+        "metric-myopia"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-name-who-owns-a-key-decision",
+        "governance-exists-mainly-as-ceremony",
+        "ownership-and-authority-do-not-match"
+      ],
+      "relatedTechDecisions": [
+        "service-ownership-model",
+        "team-topologies"
+      ],
+      "relatedPlaybooks": [
+        "align-authority-with-accountability",
+        "re-establish-service-ownership"
+      ],
+      "commonQuote": "We need everyone aligned before we move.",
+      "whoSaysThis": "senior stakeholder or committee chair",
+      "counterMove": "Name what decision is being made and who is allowed to make it after consultation.",
+      "falsePositive": "Some decisions need broad consultation; the failure mode is consultation without decision rights.",
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "weak-operational-discipline",
+      "title": "Weak Operational Discipline",
+      "alternativeNames": [
+        "ops informality",
+        "run-time improvisation",
+        "undisciplined operations"
+      ],
+      "category": "process",
+      "summary": "Operational behavior depends on memory, informal habits, and local improvisation instead of repeatable controls.",
+      "whoNoticesFirst": [
+        "on-call engineer",
+        "SRE",
+        "support lead"
+      ],
+      "mistakenFor": "pragmatic flexibility",
+      "severity": "high",
+      "frequency": "common",
+      "lifecycleStages": [
+        "operate",
+        "build"
+      ],
+      "whatItIs": "A system keeps running because capable people remember how to operate it, not because the organization has durable operational controls.",
+      "bestMomentToIntervene": "after the first repeated incident, not after the third heroic recovery",
+      "blastRadius": [
+        "operations",
+        "reliability",
+        "customer trust",
+        "team health"
+      ],
+      "oftenMistakenAs": "experienced engineers handling reality",
+      "looksHealthyBecause": [
+        "incidents are resolved quickly by experienced people",
+        "teams can explain what happened after the fact",
+        "manual workarounds are known and accepted",
+        "formal process feels heavier than current pain"
+      ],
+      "easilyConfusedWith": [
+        {
+          "pattern": "hero-trap",
+          "distinction": "Hero trap centers on dependence on specific people. Weak operational discipline is the missing system of repeatable controls that creates that dependence."
+        },
+        {
+          "pattern": "prompt-ops-chaos",
+          "distinction": "Prompt ops chaos is an AI-specific version where prompts and model settings are not operated like production behavior."
+        },
+        {
+          "pattern": "ownership-drift",
+          "distinction": "Ownership drift blurs who is responsible. Weak operational discipline can exist even when ownership is named but operating practices are loose."
+        }
+      ],
+      "starts": "The team ships something useful before the operating model is fully mature, and early manual handling works well enough.",
+      "feelsReasonableBecause": "The team is close to the system, incidents are rare, and formal controls feel slower than direct expert judgment.",
+      "escalates": "Manual fixes, hidden runbooks, ad hoc changes, and undocumented deployment behavior become normal. Each recovery teaches people to trust improvisation more.",
+      "ends": "Incidents become harder to diagnose, new owners cannot operate safely, and reliability depends on who happens to be online.",
+      "warningSigns": {
+        "early": [
+          "The best runbook is still a person.",
+          "Deployment, rollback, or configuration changes have undocumented exceptions.",
+          "Incident reviews produce reminders rather than controls."
+        ],
+        "mid": [
+          "The same few people are pulled into every operational surprise.",
+          "Teams cannot reproduce the good version of a production behavior.",
+          "Operational changes happen outside deployment or audit logs."
+        ],
+        "late": [
+          "A routine change creates an incident nobody can explain quickly.",
+          "On-call confidence depends on who is available.",
+          "Customers notice operational drift before internal systems do."
+        ]
+      },
+      "whyItHappens": [
+        "early operational shortcuts keep working",
+        "manual expertise is rewarded more visibly than prevention",
+        "runbooks and controls lag behind product change",
+        "incident follow-up is treated as documentation rather than system change",
+        "ownership exists but operating standards are weak"
+      ],
+      "immediateActions": [
+        "capture the last three manual recoveries and identify which should become controls",
+        "move critical operational changes into deployment or audit logs",
+        "name one operational behavior that must become reproducible this week"
+      ],
+      "structuralFixes": [
+        "write and rehearse useful runbooks",
+        "create repeatable rollback and deployment controls",
+        "tie incident review actions to operating-system changes",
+        "rotate operational knowledge through real practice, not just documentation"
+      ],
+      "whatNotToDo": [
+        "do not treat more reminders as operational discipline",
+        "do not rely on expert availability as a reliability control",
+        "do not add process that nobody uses during real incidents"
+      ],
+      "firstMove": "choose one recurring operational action and make it logged, repeatable, and safe for a backup owner.",
+      "hardTradeoff": "spend delivery time on operational repeatability before the next incident proves it was needed.",
+      "recoveryTrap": "writing a runbook that describes expert intuition but does not change the operating system.",
+      "recoveryDifficulty": "medium-hard",
+      "aiCanHelpWith": [
+        "AI can summarize incidents, draft runbooks, identify repeated manual steps, and compare operational changes against deployment records."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can generate plausible operational instructions that have never been rehearsed.",
+        "AI can make undocumented behavior look documented by producing summaries after the fact."
+      ],
+      "aiFalseConfidence": "Generated runbooks look complete because they are well structured, creating the illusion that operations are repeatable when nobody has practiced the path.",
+      "aiSpecificNotes": "AI-generated operational artifacts must be rehearsed against real systems before they count as controls.",
+      "oftenLeadsTo": [
+        "prompt-ops-chaos",
+        "hero-trap",
+        "ownership-drift"
+      ],
+      "oftenCausedBy": [
+        "priority-inflation",
+        "weak-governance-structures"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-reproduce-the-good-version",
+        "prompt-changes-are-not-in-the-deployment-log",
+        "release-confidence-depends-on-luck-and-timing"
+      ],
+      "relatedTechDecisions": [
+        "service-ownership-model",
+        "one-way-door-vs-two-way-door-rollout"
+      ],
+      "relatedPlaybooks": [
+        "write-a-useful-runbook",
+        "build-a-practical-rollback-strategy",
+        "re-establish-service-ownership"
+      ],
+      "commonQuote": "We know how to handle it if it happens.",
+      "whoSaysThis": "senior engineer or service owner",
+      "counterMove": "Ask whether a backup owner can execute the same recovery without private context.",
+      "falsePositive": "Small systems can operate informally for a while; the failure mode appears when risk grows but operating discipline does not.",
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "priority-inflation",
+      "title": "Priority Inflation",
+      "alternativeNames": [
+        "everything is P0",
+        "urgent by default",
+        "priority dilution"
+      ],
+      "category": "leadership",
+      "summary": "Priority labels keep escalating until they no longer communicate trade-offs, sequencing, or what will stop.",
+      "whoNoticesFirst": [
+        "delivery lead",
+        "engineering manager",
+        "team lead"
+      ],
+      "mistakenFor": "ambition and responsiveness",
+      "severity": "medium-high",
+      "frequency": "very common",
+      "lifecycleStages": [
+        "planning",
+        "build"
+      ],
+      "whatItIs": "A planning environment where too many items are labeled urgent or critical, so teams lose the ability to reason about sequence, capacity, and opportunity cost.",
+      "bestMomentToIntervene": "as soon as two high-priority commitments compete for the same people or system capacity",
+      "blastRadius": [
+        "planning",
+        "team health",
+        "delivery predictability",
+        "decision quality"
+      ],
+      "oftenMistakenAs": "high standards",
+      "looksHealthyBecause": [
+        "leaders appear decisive and energetic",
+        "teams move quickly between urgent topics",
+        "stakeholders see their requests acknowledged",
+        "backlogs show many important initiatives"
+      ],
+      "easilyConfusedWith": [
+        {
+          "pattern": "invisible-deadline",
+          "distinction": "Invisible deadline hides a commitment date. Priority inflation hides commitment order."
+        },
+        {
+          "pattern": "stakeholder-capture",
+          "distinction": "Stakeholder capture lets one stakeholder dominate. Priority inflation lets many stakeholders inflate importance at once."
+        },
+        {
+          "pattern": "ticket-theater",
+          "distinction": "Ticket theater makes work tracking look like progress. Priority inflation makes labeling look like prioritization."
+        }
+      ],
+      "starts": "A real business pressure appears, and the organization uses high-priority labels to show seriousness.",
+      "feelsReasonableBecause": "The work genuinely matters, and lowering a priority can feel like dismissing the stakeholder or the risk.",
+      "escalates": "More work receives exceptional labels. Teams start treating priority as politics, not sequencing. Real trade-offs move into side conversations.",
+      "ends": "Everything is urgent, nothing is meaningfully prioritized, and the team burns capacity switching between commitments that were never actually compared.",
+      "warningSigns": {
+        "early": [
+          "Several items share the highest priority label.",
+          "Nobody can say what will stop if a new priority is accepted.",
+          "Priority changes happen without naming trade-offs."
+        ],
+        "mid": [
+          "Teams work on the loudest urgent item rather than the most important one.",
+          "Planning sessions produce priority labels but no sequencing choices.",
+          "People privately ignore formal priority because it no longer predicts action."
+        ],
+        "late": [
+          "Teams are constantly in motion but miss the commitments that matter most.",
+          "Leadership escalates more often because normal priority channels lost meaning.",
+          "Urgent work crowds out prevention, cleanup, and learning."
+        ]
+      },
+      "whyItHappens": [
+        "leaders avoid disappointing stakeholders",
+        "priority is used as a signal of importance instead of a capacity decision",
+        "teams lack visible constraints",
+        "intake is not capped",
+        "status pressure rewards escalation"
+      ],
+      "immediateActions": [
+        "separate importance from sequence in the current priority list",
+        "name the resource constraint behind each top-priority item",
+        "force every new urgent item to name the work it displaces"
+      ],
+      "structuralFixes": [
+        "define priority labels by decision rules, not emotion",
+        "make stopped or delayed work visible",
+        "review priority changes against capacity and outcomes",
+        "use explicit scope-time-quality framing for date-bound work"
+      ],
+      "whatNotToDo": [
+        "do not add more priority levels",
+        "do not let every stakeholder define urgency locally",
+        "do not treat backlog order as a substitute for trade-off decisions"
+      ],
+      "firstMove": "take the top-priority list and ask which two items cannot both be true priorities this week.",
+      "hardTradeoff": "make a visible deprioritization decision instead of preserving everyone's sense of importance.",
+      "recoveryTrap": "renaming priorities without changing who can add work or what gets stopped.",
+      "recoveryDifficulty": "medium",
+      "aiCanHelpWith": [
+        "AI can summarize competing commitments, identify duplicate asks, and draft trade-off statements from planning artifacts."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can turn vague stakeholder asks into polished urgent-looking plans faster than the team can compare them.",
+        "AI can make every item sound strategically important."
+      ],
+      "aiFalseConfidence": "Generated priority narratives make weak prioritization sound thoughtful because each item gets a coherent justification.",
+      "aiSpecificNotes": "AI is useful for clarifying priority trade-offs, but dangerous when used to justify all priorities equally.",
+      "oftenLeadsTo": [
+        "invisible-deadline",
+        "scope-negotiation-theater",
+        "weak-operational-discipline"
+      ],
+      "oftenCausedBy": [
+        "stakeholder-capture",
+        "weak-governance-structures"
+      ],
+      "relatedRedFlags": [
+        "everything-is-urgent",
+        "dates-are-fixed-but-trade-offs-are-implicit",
+        "nobody-can-say-what-the-company-will-stop-doing"
+      ],
+      "relatedTechDecisions": [
+        "date-driven-vs-scope-driven-delivery",
+        "okrs-vs-kpis"
+      ],
+      "relatedPlaybooks": [
+        "frame-scope-time-quality-explicitly",
+        "re-scope-without-lying"
+      ],
+      "commonQuote": "This is also critical.",
+      "whoSaysThis": "stakeholder or leadership sponsor",
+      "counterMove": "Ask what existing priority changes if this one becomes critical.",
+      "falsePositive": "Some periods genuinely contain several urgent risks; the failure mode is when priority labels stop forcing choices.",
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "intake-overload",
+      "title": "Intake Overload",
+      "alternativeNames": [
+        "demand flood",
+        "work intake saturation",
+        "unbounded intake"
+      ],
+      "category": "process",
+      "summary": "Work enters the system faster than it can be understood, sequenced, completed, or stopped.",
+      "whoNoticesFirst": [
+        "delivery lead",
+        "team lead",
+        "product manager"
+      ],
+      "mistakenFor": "strong demand",
+      "severity": "high",
+      "frequency": "very common",
+      "lifecycleStages": [
+        "planning",
+        "build",
+        "operate"
+      ],
+      "whatItIs": "A flow failure where the organization treats accepting work as cheap while completion, coordination, and abandonment remain expensive.",
+      "bestMomentToIntervene": "when new requests are accepted before the current exit rate is visible",
+      "blastRadius": [
+        "delivery",
+        "team focus",
+        "quality",
+        "stakeholder trust"
+      ],
+      "oftenMistakenAs": "a healthy pipeline of opportunities",
+      "looksHealthyBecause": [
+        "the backlog contains many valuable ideas",
+        "stakeholders feel heard when requests are accepted",
+        "planning artifacts show plenty of future work",
+        "teams appear busy and responsive"
+      ],
+      "easilyConfusedWith": [
+        {
+          "pattern": "priority-inflation",
+          "distinction": "Priority inflation weakens ordering. Intake overload overwhelms the system before ordering can even work."
+        },
+        {
+          "pattern": "feature-factory-trap",
+          "distinction": "Feature factory rewards shipping features. Intake overload rewards accepting work."
+        },
+        {
+          "pattern": "dependency-fog",
+          "distinction": "Dependency fog hides coordination needs. Intake overload creates too much incoming work to coordinate responsibly."
+        }
+      ],
+      "starts": "Demand is real, and the team wants to be helpful, so requests are captured, ticketed, or tentatively accepted.",
+      "feelsReasonableBecause": "Rejecting work feels wasteful or political, and a backlog seems like a harmless place to keep options.",
+      "escalates": "The team spends more time triaging, clarifying, re-prioritizing, and context-switching than finishing valuable work.",
+      "ends": "Work ages, stakeholders lose trust, teams normalize late delivery, and the backlog becomes a theater of commitments nobody believes.",
+      "warningSigns": {
+        "early": [
+          "New work is easier to add than old work is to close.",
+          "The backlog grows after every planning cycle.",
+          "Many items are accepted without a clear owner or exit condition."
+        ],
+        "mid": [
+          "Teams spend planning time re-sorting stale work.",
+          "Stakeholders escalate because accepted work does not move.",
+          "Important work is hidden among many plausible requests."
+        ],
+        "late": [
+          "Nobody believes backlog dates or priorities.",
+          "Teams feel constantly behind even when output is high.",
+          "Stopping work becomes harder than starting it."
+        ]
+      },
+      "whyItHappens": [
+        "intake decisions are socially easier than rejection decisions",
+        "capacity and exit rate are not visible",
+        "backlogs are treated as commitments rather than options",
+        "teams avoid saying no without a governance mechanism",
+        "stakeholder trust is managed through acceptance instead of truthfulness"
+      ],
+      "immediateActions": [
+        "pause new intake for one review cycle",
+        "separate committed work from captured ideas",
+        "calculate current exit rate and compare it to accepted intake"
+      ],
+      "structuralFixes": [
+        "cap intake against proven delivery capacity",
+        "create explicit stop, defer, and reject states",
+        "review aged work regularly",
+        "make stakeholder trade-offs visible at intake time"
+      ],
+      "whatNotToDo": [
+        "do not solve overload by adding more backlog fields",
+        "do not accept work just to avoid a hard conversation",
+        "do not confuse triage activity with flow improvement"
+      ],
+      "firstMove": "split the backlog into committed, candidate, and parking-lot work, then stop reporting them as one queue.",
+      "hardTradeoff": "disappoint some requesters now to protect delivery trust later.",
+      "recoveryTrap": "running a large reprioritization workshop that accepts the same volume under cleaner labels.",
+      "recoveryDifficulty": "medium-hard",
+      "aiCanHelpWith": [
+        "AI can cluster duplicate asks, summarize old backlog items, and identify requests with missing owners or stale assumptions."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can make intake cheaper by turning every idea into a well-formed ticket.",
+        "AI can produce plausible plans for work the organization still has no capacity to finish."
+      ],
+      "aiFalseConfidence": "Generated tickets make immature work look ready, creating the illusion that intake quality improved when only ticket shape improved.",
+      "aiSpecificNotes": "AI should help reduce intake noise, not make it easier to accept unlimited demand.",
+      "oftenLeadsTo": [
+        "ticket-theater",
+        "priority-inflation",
+        "long-tail-release"
+      ],
+      "oftenCausedBy": [
+        "stakeholder-capture",
+        "weak-governance-structures"
+      ],
+      "relatedRedFlags": [
+        "work-enters-faster-than-it-leaves",
+        "everything-is-urgent",
+        "nobody-can-say-what-the-company-will-stop-doing"
+      ],
+      "relatedTechDecisions": [
+        "kanban-vs-scrum",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "relatedPlaybooks": [
+        "turn-recurring-urgent-work-into-managed-work",
+        "recover-a-team-stuck-in-reactive-mode"
+      ],
+      "commonQuote": "Let's just put it in the backlog.",
+      "whoSaysThis": "product owner or stakeholder",
+      "counterMove": "Ask whether this is a commitment, a candidate, or merely a captured idea.",
+      "falsePositive": "Large idea backlogs are not inherently bad; the failure mode starts when captured ideas are treated like accepted work.",
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "decision-diffusion",
+      "title": "Decision Diffusion",
+      "alternativeNames": [
+        "distributed accountability gap",
+        "decision by atmosphere",
+        "blurred decision rights"
+      ],
+      "category": "people",
+      "summary": "Decisions appear to be made collectively, but no one can name who owned the call or who will absorb the consequences.",
+      "whoNoticesFirst": [
+        "staff engineer",
+        "engineering manager",
+        "product lead"
+      ],
+      "mistakenFor": "collaboration",
+      "severity": "high",
+      "frequency": "common",
+      "lifecycleStages": [
+        "discovery",
+        "planning",
+        "build"
+      ],
+      "whatItIs": "A decision-making pattern where many people influence direction but no accountable owner commits to a trade-off.",
+      "bestMomentToIntervene": "before a proposal leaves review without a named accountable decision owner",
+      "blastRadius": [
+        "architecture",
+        "delivery",
+        "governance",
+        "team trust"
+      ],
+      "oftenMistakenAs": "healthy participation",
+      "looksHealthyBecause": [
+        "many perspectives are included",
+        "meetings feel balanced and respectful",
+        "documents receive broad comments",
+        "nobody visibly blocks progress"
+      ],
+      "easilyConfusedWith": [
+        {
+          "pattern": "consensus-trap",
+          "distinction": "Consensus trap delays decisions while seeking agreement. Decision diffusion lets decisions appear to happen without a clear owner."
+        },
+        {
+          "pattern": "ownership-drift",
+          "distinction": "Ownership drift accumulates after responsibilities change. Decision diffusion creates unclear responsibility at the moment of choice."
+        },
+        {
+          "pattern": "weak-governance-structures",
+          "distinction": "Weak governance is the structural condition. Decision diffusion is the recurring decision behavior it permits."
+        }
+      ],
+      "starts": "A decision affects several teams, so ownership is softened to keep collaboration open and avoid power struggles.",
+      "feelsReasonableBecause": "The decision really does need input, and naming one accountable owner can feel too narrow or political.",
+      "escalates": "Documents gather comments, meetings gather opinions, and the final direction emerges from mood, fatigue, or the least objectionable option.",
+      "ends": "When consequences arrive, everyone can explain their input, but nobody owns the decision as a whole.",
+      "warningSigns": {
+        "early": [
+          "Nobody can name who owns a key decision.",
+          "Decision records list attendees but not a decision maker.",
+          "People say we agreed without being able to name the trade-off."
+        ],
+        "mid": [
+          "Open objections disappear from the document without being resolved.",
+          "The final choice is described as alignment rather than accountability.",
+          "Teams interpret the same decision differently."
+        ],
+        "late": [
+          "Delivery misses trigger debates about who approved what.",
+          "Architecture direction changes without a responsible owner.",
+          "Future decisions require more review because trust declined."
+        ]
+      },
+      "whyItHappens": [
+        "teams confuse consultation with decision ownership",
+        "leaders avoid assigning accountability for unpopular trade-offs",
+        "cross-team decisions lack a DRI model",
+        "decision records capture content but not authority",
+        "people value consensus language over decision clarity"
+      ],
+      "immediateActions": [
+        "name the accountable decision owner for the current decision",
+        "record the trade-off being accepted",
+        "capture unresolved objections separately from general comments"
+      ],
+      "structuralFixes": [
+        "use a clear DRI or decision-rights model",
+        "define when consultation ends and decision ownership begins",
+        "review major decisions by outcome, not only by approval path",
+        "align authority with accountability"
+      ],
+      "whatNotToDo": [
+        "do not keep adding reviewers to create safety",
+        "do not use passive language in decision records",
+        "do not treat silence as agreement"
+      ],
+      "firstMove": "rewrite the decision record so the sentence starts with an accountable owner and an accepted trade-off.",
+      "hardTradeoff": "make one person or role visibly accountable without excluding input from others.",
+      "recoveryTrap": "asking for one more round of comments to avoid naming the owner.",
+      "recoveryDifficulty": "medium-hard",
+      "aiCanHelpWith": [
+        "AI can extract unresolved objections, compare decision alternatives, and summarize who is assigned to what in decision artifacts."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can produce neutral summaries that hide disagreement.",
+        "AI can make a weak decision record sound complete without adding accountability."
+      ],
+      "aiFalseConfidence": "Generated decision summaries sound settled, creating the illusion that a decision was owned when it was only discussed.",
+      "aiSpecificNotes": "AI summaries should preserve named ownership, unresolved objections, and accepted trade-offs explicitly.",
+      "oftenLeadsTo": [
+        "consensus-trap",
+        "weak-governance-structures",
+        "ownership-drift"
+      ],
+      "oftenCausedBy": [
+        "stakeholder-capture"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-name-who-owns-a-key-decision",
+        "ownership-and-authority-do-not-match",
+        "no-one-disagrees-in-meetings-everyone-complains-later"
+      ],
+      "relatedTechDecisions": [
+        "team-topologies",
+        "service-ownership-model"
+      ],
+      "relatedPlaybooks": [
+        "align-authority-with-accountability",
+        "facilitate-a-difficult-technical-disagreement"
+      ],
+      "commonQuote": "We all agreed this was the best path.",
+      "whoSaysThis": "meeting facilitator or decision sponsor",
+      "counterMove": "Ask who is accountable if this choice turns out to be wrong.",
+      "falsePositive": "Collaborative decisions can be healthy; the failure mode is collaboration without accountable closure.",
       "patternConfidence": "high"
     }
   ]

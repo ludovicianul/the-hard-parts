@@ -7,63 +7,26 @@
 > produce broken links.
 
 
-## FM · Failure Modes  (3 pending)
+## FM · Failure Modes  (0 pending)
 
-- **`weak-evaluation-discipline`** — referenced 1×
-  - from `benchmark-mirage · oftenCausedBy`
-- **`weak-governance-structures`** — referenced 1×
-  - from `consensus-trap · oftenCausedBy`
-- **`weak-operational-discipline`** — referenced 1×
-  - from `prompt-ops-chaos · oftenCausedBy`
 
-## TD · Tech Decisions  (21 pending)
+## TD · Tech Decisions  (12 pending)
 
-- **`date-driven-vs-scope-driven-delivery`** — referenced 3×
-  - from `invisible-deadline · relatedTechDecisions`
-  - from `scope-negotiation-theater · relatedTechDecisions`
-  - from `long-tail-release · relatedTechDecisions`
-- **`online-vs-batch-evaluation`** — referenced 3×
-  - from `silent-model-drift · relatedTechDecisions`
-  - from `eval-goodhart · relatedTechDecisions`
-  - from `human-in-the-loop-decay · relatedTechDecisions`
-- **`service-ownership-model`** — referenced 3×
-  - from `hero-trap · relatedTechDecisions`
-  - from `ownership-drift · relatedTechDecisions`
-  - from `promotion-driven-architecture · relatedTechDecisions`
-- **`shared-platform-vs-team-owned-components`** — referenced 3×
-  - from `dependency-fog · relatedTechDecisions`
-  - from `platform-before-product · relatedTechDecisions`
-  - from `interface-contract-neglect · relatedTechDecisions`
-- **`team-topologies`** — referenced 3×
-  - from `hero-trap · relatedTechDecisions`
-  - from `local-optimization · relatedTechDecisions`
-  - from `ownership-drift · relatedTechDecisions`
-- **`where-to-allow-ai-assisted-development`** — referenced 3×
-  - from `synthetic-velocity · relatedTechDecisions`
-  - from `autocomplete-architecture · relatedTechDecisions`
-  - from `human-in-the-loop-decay · relatedTechDecisions`
-- **`fine-tuning-vs-prompting`** — referenced 2×
-  - from `benchmark-mirage · relatedTechDecisions`
-  - from `rag-without-ground-truth · relatedTechDecisions`
+- **`centralized-vs-distributed-product-ownership`** — referenced 2×
+  - from `stakeholder-capture · relatedTechDecisions`
+  - from `intake-overload · relatedTechDecisions`
 - **`framework-vs-library`** — referenced 2×
   - from `abstraction-addiction · relatedTechDecisions`
   - from `autocomplete-architecture · relatedTechDecisions`
-- **`okrs-vs-kpis`** — referenced 2×
-  - from `metric-myopia · relatedTechDecisions`
-  - from `feature-factory-trap · relatedTechDecisions`
-- **`team-health-vs-output-metrics`** — referenced 2×
-  - from `metric-myopia · relatedTechDecisions`
-  - from `quiet-quitter-team · relatedTechDecisions`
-- **`centralized-vs-distributed-product-ownership`** — referenced 1×
-  - from `stakeholder-capture · relatedTechDecisions`
+- **`kanban-vs-scrum`** — referenced 2×
+  - from `ticket-theater · relatedTechDecisions`
+  - from `intake-overload · relatedTechDecisions`
 - **`centralized-vs-team-owned-reporting`** — referenced 1×
   - from `ticket-theater · relatedTechDecisions`
 - **`continuous-delivery-vs-milestone-releases`** — referenced 1×
   - from `feature-factory-trap · relatedTechDecisions`
 - **`continuous-discovery-vs-project-based-research`** — referenced 1×
   - from `discovery-theater · relatedTechDecisions`
-- **`kanban-vs-scrum`** — referenced 1×
-  - from `ticket-theater · relatedTechDecisions`
 - **`platform-vs-stream-aligned-teams`** — referenced 1×
   - from `local-optimization · relatedTechDecisions`
 - **`rag-architecture-choices`** — referenced 1×
@@ -77,14 +40,48 @@
 - **`unit-vs-integration-test-balance`** — referenced 1×
   - from `test-theater · relatedTechDecisions`
 
-## RF · Red Flags  (123 pending)
+## RF · Red Flags  (114 pending)
 
-- **`nobody-can-say-what-is-fixed-vs-flexible`** — referenced 2×
-  - from `invisible-deadline · relatedRedFlags`
-  - from `scope-flexibility-vs-date-certainty · relatedRedFlags`
-- **`review-becomes-approval-shaped-instead-of-understanding-shaped`** — referenced 2×
+- **`review-becomes-approval-shaped-instead-of-understanding-shaped`** — referenced 3×
   - from `synthetic-velocity · relatedRedFlags`
   - from `ai-assisted-development-vs-manual-only-development · relatedRedFlags`
+  - from `where-to-allow-ai-assisted-development · relatedRedFlags`
+- **`consumer-teams-route-around-the-platform`** — referenced 2×
+  - from `platform-before-product · relatedRedFlags`
+  - from `shared-platform-vs-team-owned-components · relatedRedFlags`
+- **`demos-are-impressive-but-production-behavior-is-not-tested`** — referenced 2×
+  - from `rag-without-ground-truth · relatedRedFlags`
+  - from `no-task-level-evals-exist-before-launch · relatedRedFlags`
+- **`generated-patterns-spread-without-review`** — referenced 2×
+  - from `autocomplete-architecture · relatedRedFlags`
+  - from `where-to-allow-ai-assisted-development · relatedRedFlags`
+- **`no-pushback-in-planning-sessions`** — referenced 2×
+  - from `quiet-quitter-team · relatedRedFlags`
+  - from `team-health-vs-output-metrics · relatedRedFlags`
+- **`nobody-can-reproduce-the-good-version`** — referenced 2×
+  - from `prompt-ops-chaos · relatedRedFlags`
+  - from `weak-operational-discipline · relatedRedFlags`
+- **`platform-has-more-features-than-active-users`** — referenced 2×
+  - from `platform-before-product · relatedRedFlags`
+  - from `shared-platform-vs-team-owned-components · relatedRedFlags`
+- **`prompt-changes-are-not-in-the-deployment-log`** — referenced 2×
+  - from `prompt-ops-chaos · relatedRedFlags`
+  - from `weak-operational-discipline · relatedRedFlags`
+- **`reusability-is-discussed-more-than-actual-usage`** — referenced 2×
+  - from `platform-first-vs-product-first · relatedRedFlags`
+  - from `shared-platform-vs-team-owned-components · relatedRedFlags`
+- **`review-is-described-as-a-formality`** — referenced 2×
+  - from `monitor-model-behavior-in-production · relatedRedFlags`
+  - from `human-in-the-loop-decay · relatedRedFlags`
+- **`source-list-is-not-defined-or-maintained`** — referenced 2×
+  - from `define-source-trust-model · relatedRedFlags`
+  - from `rag-without-ground-truth · relatedRedFlags`
+- **`team-cannot-name-which-features-moved-key-metrics`** — referenced 2×
+  - from `feature-factory-trap · relatedRedFlags`
+  - from `okrs-vs-kpis · relatedRedFlags`
+- **`teams-look-independent-but-escalate-to-the-same-few-experts`** — referenced 2×
+  - from `specialist-teams-vs-cross-functional-teams · relatedRedFlags`
+  - from `team-topologies · relatedRedFlags`
 - **`architecture-diagrams-are-cleaner-than-the-code-experience`** — referenced 1×
   - from `abstraction-addiction · relatedRedFlags`
 - **`async-threads-multiply-without-decisions`** — referenced 1×
@@ -111,8 +108,6 @@
   - from `ci-gate-strictness-vs-developer-throughput · relatedRedFlags`
 - **`compensating-flows-are-undefined`** — referenced 1×
   - from `strong-consistency-vs-eventual-consistency · relatedRedFlags`
-- **`consumer-teams-route-around-the-platform`** — referenced 1×
-  - from `platform-before-product · relatedRedFlags`
 - **`consumers-discover-breakage-before-producers-announce-it`** — referenced 1×
   - from `backward-compatibility-vs-faster-evolution · relatedRedFlags`
 - **`context-additions-are-never-removed`** — referenced 1×
@@ -121,8 +116,6 @@
   - from `scope-negotiation-theater · relatedRedFlags`
 - **`demos-and-benchmarks-look-good-users-do-not-agree`** — referenced 1×
   - from `synthetic-evaluation-vs-real-world-evaluation · relatedRedFlags`
-- **`demos-are-impressive-but-production-behavior-is-not-tested`** — referenced 1×
-  - from `rag-without-ground-truth · relatedRedFlags`
 - **`developers-distrust-the-pipeline`** — referenced 1×
   - from `ci-gate-strictness-vs-developer-throughput · relatedRedFlags`
 - **`distributed-services-share-the-same-release-lifecycle-anyway`** — referenced 1×
@@ -131,12 +124,8 @@
   - from `documentation-first-vs-tacit-coordination · relatedRedFlags`
 - **`each-side-believes-it-behaved-correctly-in-a-delivery-miss`** — referenced 1×
   - from `scope-negotiation-theater · relatedRedFlags`
-- **`each-team-is-green-but-delivery-is-late`** — referenced 1×
-  - from `local-optimization · relatedRedFlags`
 - **`engineers-describe-tests-as-a-formality`** — referenced 1×
   - from `test-theater · relatedRedFlags`
-- **`eval-scores-improving-while-user-satisfaction-is-flat-or-declining`** — referenced 1×
-  - from `eval-goodhart · relatedRedFlags`
 - **`eval-set-has-not-been-updated-in-more-than-three-months`** — referenced 1×
   - from `eval-goodhart · relatedRedFlags`
 - **`events-are-emitted-without-clear-consumers-or-ownership`** — referenced 1×
@@ -153,16 +142,12 @@
   - from `generic-solution-vs-case-specific-solution · relatedRedFlags`
 - **`freshness-claims-are-not-tied-to-business-need`** — referenced 1×
   - from `batch-vs-real-time-processing · relatedRedFlags`
-- **`generated-patterns-spread-without-review`** — referenced 1×
-  - from `autocomplete-architecture · relatedRedFlags`
 - **`handoffs-dominate-delivery-time`** — referenced 1×
   - from `specialist-teams-vs-cross-functional-teams · relatedRedFlags`
 - **`hardening-is-always-postponed`** — referenced 1×
   - from `speed-vs-robustness · relatedRedFlags`
 - **`humans-approve-too-much-too-quickly`** — referenced 1×
   - from `human-in-the-loop-vs-full-automation · relatedRedFlags`
-- **`incidents-bounce-without-resolution`** — referenced 1×
-  - from `ownership-drift · relatedRedFlags`
 - **`infrastructure-complexity-exceeds-product-complexity`** — referenced 1×
   - from `premature-scaling · relatedRedFlags`
 - **`integration-breaks-at-release-but-works-in-isolation`** — referenced 1×
@@ -199,14 +184,6 @@
   - from `human-in-the-loop-decay · relatedRedFlags`
 - **`no-feature-has-ever-been-removed-or-rolled-back`** — referenced 1×
   - from `feature-factory-trap · relatedRedFlags`
-- **`no-one-can-name-the-owner-of-a-live-service`** — referenced 1×
-  - from `ownership-drift · relatedRedFlags`
-- **`no-one-owns-the-end-to-end-flow`** — referenced 1×
-  - from `local-optimization · relatedRedFlags`
-- **`no-pushback-in-planning-sessions`** — referenced 1×
-  - from `quiet-quitter-team · relatedRedFlags`
-- **`no-task-level-evals-exist-before-launch`** — referenced 1×
-  - from `benchmark-mirage · relatedRedFlags`
 - **`nobody-can-define-parity`** — referenced 1×
   - from `rewrite-vs-refactor · relatedRedFlags`
 - **`nobody-can-explain-service-boundaries-in-business-terms`** — referenced 1×
@@ -219,10 +196,6 @@
   - from `edge-logic-vs-centralized-backend-logic · relatedRedFlags`
 - **`nobody-can-explain-why-the-structure-is-shaped-this-way`** — referenced 1×
   - from `autocomplete-architecture · relatedRedFlags`
-- **`nobody-can-name-who-owns-a-key-decision`** — referenced 1×
-  - from `consensus-trap · relatedRedFlags`
-- **`nobody-can-reproduce-the-good-version`** — referenced 1×
-  - from `prompt-ops-chaos · relatedRedFlags`
 - **`nobody-knows-which-flags-are-still-live`** — referenced 1×
   - from `feature-flags-vs-branch-based-release-isolation · relatedRedFlags`
 - **`nobody-owns-the-interface-between-teams`** — referenced 1×
@@ -233,14 +206,10 @@
   - from `rest-vs-graphql · relatedRedFlags`
 - **`pipeline-is-slow-and-flaky`** — referenced 1×
   - from `test-pyramid-vs-heavy-end-to-end · relatedRedFlags`
-- **`platform-has-more-features-than-active-users`** — referenced 1×
-  - from `platform-before-product · relatedRedFlags`
 - **`platform-has-no-clear-adopters`** — referenced 1×
   - from `platform-first-vs-product-first · relatedRedFlags`
 - **`platform-success-is-measured-by-output-not-adoption`** — referenced 1×
   - from `central-platform-team-vs-embedded-enablement · relatedRedFlags`
-- **`prompt-changes-are-not-in-the-deployment-log`** — referenced 1×
-  - from `prompt-ops-chaos · relatedRedFlags`
 - **`prompts-keep-growing-but-quality-remains-unstable`** — referenced 1×
   - from `prompt-layer-vs-workflow-tooling-layer · relatedRedFlags`
 - **`proposals-get-softer-over-time`** — referenced 1×
@@ -259,10 +228,6 @@
   - from `discovery-theater · relatedRedFlags`
 - **`retrospectives-produce-only-small-safe-observations`** — referenced 1×
   - from `quiet-quitter-team · relatedRedFlags`
-- **`reusability-is-discussed-more-than-actual-usage`** — referenced 1×
-  - from `platform-first-vs-product-first · relatedRedFlags`
-- **`review-is-described-as-a-formality`** — referenced 1×
-  - from `human-in-the-loop-decay · relatedRedFlags`
 - **`reviews-approve-too-much-too-fast`** — referenced 1×
   - from `manual-review-depth-vs-automation-dependence · relatedRedFlags`
 - **`roadmap-changes-without-explanation`** — referenced 1×
@@ -283,16 +248,10 @@
   - from `shared-database-vs-service-owned-data · relatedRedFlags`
 - **`simple-work-requires-a-guided-tour`** — referenced 1×
   - from `abstraction-addiction · relatedRedFlags`
-- **`source-list-is-not-defined-or-maintained`** — referenced 1×
-  - from `rag-without-ground-truth · relatedRedFlags`
-- **`sources-are-cited-but-not-trusted`** — referenced 1×
-  - from `rag-vs-fine-tuning · relatedRedFlags`
 - **`support-sees-a-pattern-before-metrics-do`** — referenced 1×
   - from `silent-model-drift · relatedRedFlags`
 - **`systems-are-real-time-upstream-and-batch-downstream-without-explicit-design`** — referenced 1×
   - from `batch-vs-real-time-processing · relatedRedFlags`
-- **`team-cannot-name-which-features-moved-key-metrics`** — referenced 1×
-  - from `feature-factory-trap · relatedRedFlags`
 - **`team-is-constantly-in-meetings-but-still-unclear`** — referenced 1×
   - from `synchronous-collaboration-vs-async-first · relatedRedFlags`
 - **`teams-argue-about-scores-instead-of-task-outcomes`** — referenced 1×
@@ -309,8 +268,6 @@
   - from `ticket-theater · relatedRedFlags`
 - **`teams-keep-rebuilding-joins-in-application-code`** — referenced 1×
   - from `sql-vs-nosql · relatedRedFlags`
-- **`teams-look-independent-but-escalate-to-the-same-few-experts`** — referenced 1×
-  - from `specialist-teams-vs-cross-functional-teams · relatedRedFlags`
 - **`teams-optimize-for-the-review-not-the-outcome`** — referenced 1×
   - from `metric-myopia · relatedRedFlags`
 - **`teams-say-eventual-consistency-but-cannot-explain-user-visible-consequences`** — referenced 1×
@@ -328,49 +285,22 @@
 - **`we-are-aligned-is-said-more-than-alignment-is-demonstrated`** — referenced 1×
   - from `no-one-disagrees-in-meetings-everyone-complains-later · relatedRedFlags`
 
-## EP · Engineering Playbook  (106 pending)
+## EP · Engineering Playbook  (97 pending)
 
-- **`build-a-task-grounded-evaluation-harness`** — referenced 4×
-  - from `benchmark-mirage · relatedPlaybooks`
-  - from `eval-goodhart · relatedPlaybooks`
-  - from `rag-vs-fine-tuning · relatedPlaybooks`
-  - from `…and 1 more`
-- **`frame-scope-time-quality-explicitly`** — referenced 4×
-  - from `invisible-deadline · relatedPlaybooks`
-  - from `scope-negotiation-theater · relatedPlaybooks`
-  - from `long-tail-release · relatedPlaybooks`
-  - from `…and 1 more`
-- **`measure-durable-outcomes-not-artifact-volume`** — referenced 3×
-  - from `synthetic-velocity · relatedPlaybooks`
-  - from `test-theater · relatedPlaybooks`
-  - from `feature-factory-trap · relatedPlaybooks`
-- **`align-authority-with-accountability`** — referenced 2×
-  - from `ownership-is-claimed-but-not-visible · relatedPlaybooks`
-  - from `ownership-and-authority-do-not-match · relatedPlaybooks`
-- **`define-source-trust-model`** — referenced 2×
-  - from `rag-uses-sources-nobody-actually-trusts · relatedPlaybooks`
-  - from `rag-vs-fine-tuning · relatedPlaybooks`
-- **`monitor-model-behavior-in-production`** — referenced 2×
-  - from `silent-model-drift · relatedPlaybooks`
-  - from `human-in-the-loop-decay · relatedPlaybooks`
-- **`re-establish-service-ownership`** — referenced 2×
-  - from `ownership-drift · relatedPlaybooks`
-  - from `strong-ownership-vs-shared-ownership · relatedPlaybooks`
-- **`run-cross-team-dependency-mapping`** — referenced 2×
-  - from `dependency-fog · relatedPlaybooks`
-  - from `interface-contract-neglect · relatedPlaybooks`
+- **`validate-internal-platform-demand`** — referenced 3×
+  - from `platform-work-has-no-users-only-sponsors · relatedPlaybooks`
+  - from `platform-first-vs-product-first · relatedPlaybooks`
+  - from `shared-platform-vs-team-owned-components · relatedPlaybooks`
+- **`version-prompts-and-evaluations`** — referenced 3×
+  - from `prompt-ops-chaos · relatedPlaybooks`
+  - from `context-window-hoarding · relatedPlaybooks`
+  - from `prompt-layer-vs-workflow-tooling-layer · relatedPlaybooks`
 - **`simplify-before-scaling`** — referenced 2×
   - from `abstraction-addiction · relatedPlaybooks`
   - from `premature-scaling · relatedPlaybooks`
 - **`validate-demand-before-platforming`** — referenced 2×
   - from `platform-before-product · relatedPlaybooks`
   - from `promotion-driven-architecture · relatedPlaybooks`
-- **`validate-internal-platform-demand`** — referenced 2×
-  - from `platform-work-has-no-users-only-sponsors · relatedPlaybooks`
-  - from `platform-first-vs-product-first · relatedPlaybooks`
-- **`version-prompts-and-evaluations`** — referenced 2×
-  - from `prompt-ops-chaos · relatedPlaybooks`
-  - from `context-window-hoarding · relatedPlaybooks`
 - **`wait-for-second-real-consumer`** — referenced 2×
   - from `shared-utility-layer-grows-faster-than-products · relatedPlaybooks`
   - from `generic-solution-vs-case-specific-solution · relatedPlaybooks`
@@ -558,9 +488,7 @@
   - from `critical-knowledge-lives-in-chat-and-memory · relatedPlaybooks`
 - **`use-sync-for-ambiguity-async-for-memory`** — referenced 1×
   - from `synchronous-collaboration-vs-async-first · relatedPlaybooks`
-- **`version-prompts-and-workflows`** — referenced 1×
-  - from `prompt-layer-vs-workflow-tooling-layer · relatedPlaybooks`
 
 ---
 
-**Total pending unique slugs: 253**
+**Total pending unique slugs: 223**

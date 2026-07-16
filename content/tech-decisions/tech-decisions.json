@@ -5683,7 +5683,7 @@
         }
       ],
       "relatedRedFlags": [
-        "sources-are-cited-but-not-trusted",
+        "rag-uses-sources-nobody-actually-trusts",
         "behavior-quality-is-discussed-without-task-grounded-eval"
       ],
       "relatedPlaybooks": [
@@ -5852,7 +5852,7 @@
         "prompts-keep-growing-but-quality-remains-unstable"
       ],
       "relatedPlaybooks": [
-        "version-prompts-and-workflows"
+        "version-prompts-and-evaluations"
       ],
       "frequency": "increasing",
       "severityIfWrong": "medium-high",
@@ -6534,6 +6534,1551 @@
         "AI engineers",
         "ML evaluators",
         "AI product teams"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "date-driven-vs-scope-driven-delivery",
+      "title": "Date-Driven vs Scope-Driven Delivery",
+      "decisionQuestion": "Should this delivery be anchored around a fixed date or fixed scope?",
+      "category": "product-delivery",
+      "summary": "Usually a commitment-shape decision, not a scheduling preference.",
+      "decisionHeuristic": "Fix the date only when the date has external value; fix the scope only when the complete capability is the value.",
+      "whatThisIsReallyAbout": "Which constraint is real, which trade-offs are acceptable, and how honestly the team can communicate change.",
+      "notActuallyAbout": "Whether the team is agile, disciplined, or willing to work hard.",
+      "whyItFeelsHard": "Most stakeholders want both date certainty and scope certainty, while delivery reality usually makes one of them the adjustable constraint.",
+      "optionA": {
+        "name": "Date-driven delivery",
+        "bestWhen": [
+          "the date is tied to a regulatory, contractual, market, or event constraint",
+          "partial value is still valuable by the date",
+          "scope can be shaped without destroying the core outcome",
+          "the team can make trade-offs visibly"
+        ],
+        "strengths": [
+          "creates clear sequencing pressure",
+          "supports external coordination",
+          "forces early scope decisions",
+          "can protect time-sensitive value"
+        ],
+        "costs": [
+          "requires active scope management",
+          "quality and risk trade-offs can be hidden",
+          "stakeholders may treat date pressure as scope certainty"
+        ],
+        "hiddenCosts": [
+          "teams may preserve the date by silently lowering quality",
+          "cut scope often returns through side channels"
+        ],
+        "failureModesWhenMisused": [
+          "invisible-deadline",
+          "scope-negotiation-theater",
+          "priority-inflation"
+        ],
+        "realWorldFits": [
+          "regulatory changes with fixed enforcement dates",
+          "conference or campaign launches where partial value matters",
+          "migration windows with external shutdown dates"
+        ]
+      },
+      "optionB": {
+        "name": "Scope-driven delivery",
+        "bestWhen": [
+          "the full capability is needed before value exists",
+          "quality, completeness, or integration depth matters more than a specific date",
+          "the domain is still being discovered",
+          "delivery can be staged without external date pressure"
+        ],
+        "strengths": [
+          "protects capability completeness",
+          "allows deeper discovery and validation",
+          "reduces pressure to hide incomplete work",
+          "fits complex integration-heavy work"
+        ],
+        "costs": [
+          "dates become harder to promise",
+          "scope can expand without strong controls",
+          "stakeholders may lose confidence without visible progress"
+        ],
+        "hiddenCosts": [
+          "teams may avoid necessary cuts by calling the scope essential",
+          "delivery can drift if no interim checkpoints exist"
+        ],
+        "failureModesWhenMisused": [
+          "long-tail-release",
+          "friendly-rewrite",
+          "intake-overload"
+        ],
+        "realWorldFits": [
+          "platform foundations where partial behavior creates risk",
+          "security or compliance capabilities that must be complete",
+          "deep workflow changes where incomplete value is misleading"
+        ]
+      },
+      "keyFactors": [
+        "external date value",
+        "scope divisibility",
+        "quality tolerance",
+        "stakeholder appetite for explicit trade-offs",
+        "rollback options",
+        "team capacity"
+      ],
+      "questionsToAsk": [
+        "What breaks if the date moves?",
+        "What breaks if the scope changes?",
+        "Which part of the scope is the smallest honest promise?",
+        "What quality or risk trade-offs are not allowed?",
+        "Who is authorized to cut scope if the date stays fixed?"
+      ],
+      "evidenceNeeded": [
+        "external commitment map",
+        "scope decomposition",
+        "risk and quality guardrails",
+        "dependency map",
+        "cut-scope decision log"
+      ],
+      "defaultBias": "Default to explicit scope-time-quality framing before declaring either date or scope fixed.",
+      "reversibility": "medium",
+      "whenToRevisit": [
+        "the external date loses meaning",
+        "scope proves less divisible than expected",
+        "quality trade-offs become unacceptable",
+        "dependency delays change the constraint"
+      ],
+      "commonBadReasons": [
+        "leadership wants certainty on both axes",
+        "the team is afraid to say what will be cut",
+        "a date was mentioned socially and became real",
+        "scope is called mandatory without naming why"
+      ],
+      "antiPatterns": [
+        "fixed date and fixed scope with no explicit quality trade-off",
+        "cutting scope privately and reporting confidence publicly",
+        "using agile language to avoid commitment clarity"
+      ],
+      "goodSignalsForA": [
+        "external date has real consequence",
+        "scope can be sliced into valuable increments",
+        "scope cuts are named and accepted"
+      ],
+      "goodSignalsForB": [
+        "partial delivery creates more confusion than value",
+        "quality or completeness is the trust surface",
+        "stakeholders accept date uncertainty in exchange for capability certainty"
+      ],
+      "costBearer": {
+        "optionA": [
+          "delivery team",
+          "quality owners",
+          "stakeholders absorbing scope cuts"
+        ],
+        "optionB": [
+          "stakeholders waiting for value",
+          "sponsors carrying schedule uncertainty",
+          "teams maintaining interim work"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Wins when timing is part of the value and scope can flex without deception.",
+        "optionB": "Wins when the capability must be coherent before the date has any useful meaning."
+      },
+      "aiCanHelpWith": [
+        "AI can summarize scope options, draft trade-off records, and identify hidden dependencies across delivery artifacts."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can create confident plans that imply both date and scope certainty without exposing the constraint.",
+        "AI can turn ambiguous commitments into polished schedules."
+      ],
+      "aiFalseConfidence": "Generated delivery plans make impossible constraint combinations look thought through because the timeline is coherent on paper.",
+      "aiSpecificNotes": "Use AI to surface trade-offs and alternatives, not to make fixed-date fixed-scope plans appear credible.",
+      "oftenLeadsToFailureModes": [
+        "invisible-deadline",
+        "scope-negotiation-theater",
+        "long-tail-release",
+        "priority-inflation"
+      ],
+      "adjacentDecisions": [
+        "scope-flexibility-vs-date-certainty",
+        "speed-vs-robustness",
+        "one-way-door-vs-two-way-door-rollout"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "scope-flexibility-vs-date-certainty",
+          "distinction": "That decision frames how much certainty stakeholders need. This one asks which constraint should drive the delivery model."
+        },
+        {
+          "decision": "speed-vs-robustness",
+          "distinction": "Speed vs robustness is about quality posture. Date vs scope is about which commitment can honestly flex."
+        }
+      ],
+      "relatedRedFlags": [
+        "nobody-can-say-what-is-fixed-vs-flexible",
+        "dates-are-fixed-but-trade-offs-are-implicit"
+      ],
+      "relatedPlaybooks": [
+        "frame-scope-time-quality-explicitly",
+        "re-scope-without-lying"
+      ],
+      "frequency": "very common",
+      "severityIfWrong": "high",
+      "audiences": [
+        "engineering managers",
+        "product managers",
+        "delivery leads",
+        "stakeholders"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "online-vs-batch-evaluation",
+      "title": "Online vs Batch Evaluation",
+      "decisionQuestion": "Should behavior quality be evaluated continuously in production or through offline batch evaluation?",
+      "category": "ai-systems",
+      "summary": "Usually a feedback-timing and risk-surface decision, not an eval tooling preference.",
+      "decisionHeuristic": "Use batch evaluation for controlled comparison and online evaluation for real-world drift, impact, and safety signals.",
+      "whatThisIsReallyAbout": "How quickly the organization needs to learn from real behavior, and how much risk it can expose while learning.",
+      "notActuallyAbout": "Whether offline evals or production metrics are more scientific in the abstract.",
+      "whyItFeelsHard": "Batch evals are easier to control but can go stale; online evals are more realistic but carry operational and user-risk consequences.",
+      "optionA": {
+        "name": "Online evaluation",
+        "bestWhen": [
+          "real user behavior changes quickly",
+          "model or prompt behavior can drift after deployment",
+          "the system can segment traffic safely",
+          "production signals are observable and actionable"
+        ],
+        "strengths": [
+          "detects real-world drift",
+          "captures user and operational consequences",
+          "supports gradual rollout and monitoring",
+          "reveals behavior that offline tests missed"
+        ],
+        "costs": [
+          "requires instrumentation and governance",
+          "can expose users to bad behavior",
+          "signals may be noisy or delayed"
+        ],
+        "hiddenCosts": [
+          "teams may experiment on trust surfaces without explicit control",
+          "monitoring can create false confidence if thresholds are weak"
+        ],
+        "failureModesWhenMisused": [
+          "silent-model-drift",
+          "human-in-the-loop-decay",
+          "weak-evaluation-discipline"
+        ],
+        "realWorldFits": [
+          "AI assistants with changing user tasks",
+          "retrieval systems whose source quality changes over time",
+          "recommendation or classification systems with live feedback"
+        ]
+      },
+      "optionB": {
+        "name": "Batch evaluation",
+        "bestWhen": [
+          "changes need controlled comparison before exposure",
+          "failure cases can be represented as stable tasks",
+          "production experimentation is risky or expensive",
+          "the team needs repeatable regression checks"
+        ],
+        "strengths": [
+          "supports reproducible comparison",
+          "catches known regressions before launch",
+          "reduces production exposure",
+          "is easier to review and audit"
+        ],
+        "costs": [
+          "can drift away from real usage",
+          "misses emergent production behavior",
+          "requires ownership for freshness"
+        ],
+        "hiddenCosts": [
+          "teams may optimize to the eval set",
+          "passing offline tests can be mistaken for product safety"
+        ],
+        "failureModesWhenMisused": [
+          "benchmark-mirage",
+          "eval-goodhart",
+          "weak-evaluation-discipline"
+        ],
+        "realWorldFits": [
+          "pre-launch model comparison",
+          "prompt regression testing",
+          "high-risk workflows where known failures must never return"
+        ]
+      },
+      "keyFactors": [
+        "risk of production exposure",
+        "task stability",
+        "observability maturity",
+        "drift likelihood",
+        "feedback latency",
+        "governance expectations"
+      ],
+      "questionsToAsk": [
+        "What failures can we catch before launch?",
+        "What failures only appear in production?",
+        "Can we segment or rollback risky behavior quickly?",
+        "Who owns eval freshness and production monitoring?",
+        "What signal would make us stop or revert a change?"
+      ],
+      "evidenceNeeded": [
+        "task-grounded eval set",
+        "production signal map",
+        "known failure taxonomy",
+        "rollback criteria",
+        "monitoring ownership"
+      ],
+      "defaultBias": "Use both for serious AI systems: batch for repeatable confidence, online for drift and real-world truth.",
+      "reversibility": "medium",
+      "whenToRevisit": [
+        "production failures bypass offline tests",
+        "the eval set stops changing",
+        "live monitoring catches no meaningful issues",
+        "risk tier or user exposure changes"
+      ],
+      "commonBadReasons": [
+        "offline eval is cheaper so it must be enough",
+        "production metrics exist so batch coverage is unnecessary",
+        "the model vendor benchmark looks strong",
+        "human review will catch whatever eval misses"
+      ],
+      "antiPatterns": [
+        "launching with batch scores but no production behavior monitoring",
+        "running online eval without rollback criteria",
+        "treating aggregate satisfaction as the only behavior-quality measure"
+      ],
+      "goodSignalsForA": [
+        "safe rollout controls exist",
+        "production behavior is observable",
+        "drift risk is real and time-sensitive"
+      ],
+      "goodSignalsForB": [
+        "known failure cases are well understood",
+        "production exposure is high risk",
+        "repeatable comparison is needed before rollout"
+      ],
+      "costBearer": {
+        "optionA": [
+          "users exposed to experiments",
+          "operations team",
+          "product owners"
+        ],
+        "optionB": [
+          "evaluation owners",
+          "model or prompt developers",
+          "teams maintaining test freshness"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Wins after launch when behavior, users, or sources keep changing.",
+        "optionB": "Wins before launch and for regression confidence, but decays without active maintenance."
+      },
+      "aiCanHelpWith": [
+        "AI can cluster production failures, draft eval cases, compare outputs, and summarize drift patterns."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can generate many offline cases that look broad but miss real task distribution.",
+        "AI can produce monitoring summaries that smooth over rare but severe failures."
+      ],
+      "aiFalseConfidence": "Large generated eval sets create the illusion that offline coverage replaces production learning.",
+      "aiSpecificNotes": "AI evaluation strategy should treat offline and online evidence as complementary, not competing proof sources.",
+      "oftenLeadsToFailureModes": [
+        "silent-model-drift",
+        "eval-goodhart",
+        "human-in-the-loop-decay",
+        "weak-evaluation-discipline"
+      ],
+      "adjacentDecisions": [
+        "synthetic-evaluation-vs-real-world-evaluation",
+        "human-in-the-loop-vs-full-automation",
+        "rag-vs-fine-tuning"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "synthetic-evaluation-vs-real-world-evaluation",
+          "distinction": "That decision is about the realism of evidence. This one is about when and where the evidence is collected."
+        },
+        {
+          "decision": "human-in-the-loop-vs-full-automation",
+          "distinction": "Human review decides who judges behavior. Online vs batch decides where behavior is measured."
+        }
+      ],
+      "relatedRedFlags": [
+        "eval-scores-improving-while-user-satisfaction-is-flat-or-declining",
+        "model-drift-is-noticed-informally-not-measured"
+      ],
+      "relatedPlaybooks": [
+        "build-a-task-grounded-evaluation-harness",
+        "evaluate-an-ai-feature-against-real-tasks"
+      ],
+      "frequency": "increasing",
+      "severityIfWrong": "high",
+      "audiences": [
+        "AI product teams",
+        "ML engineers",
+        "platform teams",
+        "risk owners"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "service-ownership-model",
+      "title": "Service Ownership Model",
+      "decisionQuestion": "How should ownership of live services be assigned, operated, and changed over time?",
+      "category": "team-operations",
+      "summary": "Usually an accountability and operating-model decision, not an org-chart label.",
+      "decisionHeuristic": "Choose the ownership model that makes live behavior, incident response, change authority, and maintenance responsibility visible.",
+      "whatThisIsReallyAbout": "Who can change a service, who must operate it, who accepts risk, and how ownership survives team changes.",
+      "notActuallyAbout": "Who originally wrote the code or whose name appears in the repository.",
+      "whyItFeelsHard": "Strong ownership can feel rigid, while shared ownership can feel fair; both fail when authority and operational responsibility are mismatched.",
+      "optionA": {
+        "name": "Named service owner",
+        "bestWhen": [
+          "the service has clear business or platform responsibility",
+          "incidents need fast routing",
+          "changes require accountable stewardship",
+          "the service is important enough to need explicit lifecycle ownership"
+        ],
+        "strengths": [
+          "clear incident routing",
+          "visible accountability",
+          "easier roadmap and maintenance decisions",
+          "stronger operational memory"
+        ],
+        "costs": [
+          "can create bottlenecks",
+          "owner team may become overloaded",
+          "other teams may disengage from shared consequences"
+        ],
+        "hiddenCosts": [
+          "backup ownership can exist only on paper",
+          "the owner may lack authority over dependent teams"
+        ],
+        "failureModesWhenMisused": [
+          "hero-trap",
+          "ownership-drift"
+        ],
+        "realWorldFits": [
+          "customer-facing services with on-call responsibilities",
+          "platform capabilities with a stable consumer base",
+          "systems with regulatory or reliability obligations"
+        ]
+      },
+      "optionB": {
+        "name": "Shared or federated ownership",
+        "bestWhen": [
+          "multiple teams legitimately change the service",
+          "the service is a shared capability with distributed expertise",
+          "ownership can be divided by behavior or surface",
+          "shared standards and escalation paths are strong"
+        ],
+        "strengths": [
+          "reduces central bottlenecks",
+          "keeps expertise closer to consumers",
+          "supports flexible contribution",
+          "can scale better across teams"
+        ],
+        "costs": [
+          "incident routing can blur",
+          "maintenance can be nobody's first priority",
+          "decision rights require more explicit governance"
+        ],
+        "hiddenCosts": [
+          "everyone can change it but nobody improves it",
+          "interfaces become political instead of owned"
+        ],
+        "failureModesWhenMisused": [
+          "dependency-fog",
+          "decision-diffusion",
+          "ownership-drift"
+        ],
+        "realWorldFits": [
+          "internal shared libraries with clear maintainers and contributors",
+          "platform APIs with domain-owned extensions",
+          "cross-team workflows where behavior ownership is intentionally split"
+        ]
+      },
+      "keyFactors": [
+        "incident criticality",
+        "change frequency",
+        "consumer count",
+        "authority boundaries",
+        "operational burden",
+        "team topology"
+      ],
+      "questionsToAsk": [
+        "Who gets paged when the service fails?",
+        "Who can approve risky changes?",
+        "Who funds maintenance and deprecation work?",
+        "Who owns consumer communication?",
+        "How does ownership change when teams reorganize?"
+      ],
+      "evidenceNeeded": [
+        "incident routing history",
+        "change ownership map",
+        "consumer list",
+        "maintenance backlog",
+        "on-call and escalation model"
+      ],
+      "defaultBias": "Prefer named ownership for live services, with explicit contribution paths for other teams.",
+      "reversibility": "medium-hard",
+      "whenToRevisit": [
+        "incidents bounce between teams",
+        "consumer count changes materially",
+        "the service changes from product-specific to platform-like",
+        "team topology changes"
+      ],
+      "commonBadReasons": [
+        "the team that built it should own it forever",
+        "shared ownership sounds collaborative",
+        "nobody wants to fund maintenance",
+        "the service is too political to assign"
+      ],
+      "antiPatterns": [
+        "owner listed in documentation but not in incident routing",
+        "shared ownership without decision rights",
+        "service ownership ending at the API while data ownership stays unclear"
+      ],
+      "goodSignalsForA": [
+        "incidents need fast accountability",
+        "maintenance ownership is visible",
+        "authority matches responsibility"
+      ],
+      "goodSignalsForB": [
+        "clear contribution contracts exist",
+        "responsibility is split by behavior",
+        "governance can resolve conflicts quickly"
+      ],
+      "costBearer": {
+        "optionA": [
+          "owning team",
+          "service maintainers",
+          "backlog sponsors"
+        ],
+        "optionB": [
+          "consumer teams",
+          "coordination owners",
+          "governance forums"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Wins when accountability and operations matter more than maximum contribution flexibility.",
+        "optionB": "Wins only when shared contribution is backed by explicit contracts and escalation rules."
+      },
+      "aiCanHelpWith": [
+        "AI can summarize ownership evidence from incidents, repositories, runbooks, and deployment records."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can generate ownership maps that repeat stale documentation instead of current operating reality."
+      ],
+      "aiFalseConfidence": "Generated ownership summaries look authoritative even when they only mirror outdated documentation.",
+      "aiSpecificNotes": "Service ownership should be verified against incidents and changes, not just docs.",
+      "oftenLeadsToFailureModes": [
+        "ownership-drift",
+        "hero-trap",
+        "dependency-fog",
+        "decision-diffusion"
+      ],
+      "adjacentDecisions": [
+        "strong-ownership-vs-shared-ownership",
+        "team-topologies",
+        "shared-platform-vs-team-owned-components"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "strong-ownership-vs-shared-ownership",
+          "distinction": "That decision compares ownership philosophy. This one defines the operating model for live services."
+        },
+        {
+          "decision": "team-topologies",
+          "distinction": "Team topology shapes who owns work. Service ownership defines who is accountable for a specific live surface."
+        }
+      ],
+      "relatedRedFlags": [
+        "ownership-is-claimed-but-not-visible",
+        "ownership-and-authority-do-not-match",
+        "no-one-can-name-the-owner-of-a-live-service"
+      ],
+      "relatedPlaybooks": [
+        "re-establish-service-ownership",
+        "re-establish-ownership-in-a-blurry-area"
+      ],
+      "frequency": "very common",
+      "severityIfWrong": "high",
+      "audiences": [
+        "engineering managers",
+        "platform teams",
+        "service owners",
+        "SRE teams"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "shared-platform-vs-team-owned-components",
+      "title": "Shared Platform vs Team-Owned Components",
+      "decisionQuestion": "Should a capability become a shared platform component or remain owned by the team that uses it most directly?",
+      "category": "architecture",
+      "summary": "Usually a demand, ownership, and adoption decision disguised as reuse.",
+      "decisionHeuristic": "Platformize only after repeated real demand exists and ownership can support adoption, reliability, and evolution.",
+      "whatThisIsReallyAbout": "Whether shared leverage outweighs coordination cost, support burden, and loss of local flexibility.",
+      "notActuallyAbout": "Whether reuse is good or whether duplication is always waste.",
+      "whyItFeelsHard": "Duplication is visible immediately, while platform support cost and weak adoption show up later.",
+      "optionA": {
+        "name": "Shared platform component",
+        "bestWhen": [
+          "several teams have proven similar needs",
+          "the capability needs consistent behavior across products",
+          "support and evolution ownership are funded",
+          "consumer adoption paths are clear"
+        ],
+        "strengths": [
+          "reduces duplicated effort",
+          "creates consistent behavior",
+          "can improve reliability and governance",
+          "centralizes specialized expertise"
+        ],
+        "costs": [
+          "creates platform support burden",
+          "can slow consumers if adoption is heavy",
+          "requires roadmap and deprecation discipline"
+        ],
+        "hiddenCosts": [
+          "platform teams may optimize for features instead of adoption",
+          "consumer teams may route around the platform if it misses real needs"
+        ],
+        "failureModesWhenMisused": [
+          "platform-before-product",
+          "dependency-fog",
+          "promotion-driven-architecture"
+        ],
+        "realWorldFits": [
+          "authentication and identity services",
+          "deployment and observability capabilities",
+          "shared AI guardrail or evaluation infrastructure"
+        ]
+      },
+      "optionB": {
+        "name": "Team-owned component",
+        "bestWhen": [
+          "needs are still specific or changing",
+          "only one team has real demand",
+          "local speed matters more than consistency",
+          "shared ownership would create premature coordination"
+        ],
+        "strengths": [
+          "keeps decisions close to users",
+          "supports faster iteration",
+          "avoids premature platform support",
+          "lets behavior evolve with product reality"
+        ],
+        "costs": [
+          "can duplicate effort",
+          "behavior may diverge across teams",
+          "later extraction may be harder"
+        ],
+        "hiddenCosts": [
+          "local choices can become de facto standards accidentally",
+          "teams may delay convergence past the point of obvious waste"
+        ],
+        "failureModesWhenMisused": [
+          "local-optimization",
+          "interface-contract-neglect",
+          "abstraction-addiction"
+        ],
+        "realWorldFits": [
+          "new product workflows with uncertain needs",
+          "domain-specific logic close to one team",
+          "prototype capabilities not yet proven across consumers"
+        ]
+      },
+      "keyFactors": [
+        "number of real consumers",
+        "variation across use cases",
+        "support capacity",
+        "adoption cost",
+        "governance needs",
+        "change frequency"
+      ],
+      "questionsToAsk": [
+        "How many real consumers exist today?",
+        "What behavior must be consistent across teams?",
+        "Who funds support, documentation, and adoption?",
+        "What happens if a consumer needs a local exception?",
+        "How will we measure platform success?"
+      ],
+      "evidenceNeeded": [
+        "consumer demand evidence",
+        "usage and adoption map",
+        "variation analysis",
+        "support model",
+        "platform success metrics"
+      ],
+      "defaultBias": "Wait for repeated real consumers before creating shared platform ownership.",
+      "reversibility": "medium-hard",
+      "whenToRevisit": [
+        "a second or third real consumer appears",
+        "duplication creates operational risk",
+        "consumer needs converge",
+        "team-owned components become hard to govern"
+      ],
+      "commonBadReasons": [
+        "this could be reusable",
+        "a platform sounds more strategic",
+        "duplication feels embarrassing",
+        "a senior engineer wants a broader architecture surface"
+      ],
+      "antiPatterns": [
+        "building platform features before active consumers",
+        "making a component shared without support ownership",
+        "forcing adoption before product teams trust the platform"
+      ],
+      "goodSignalsForA": [
+        "multiple teams are already solving the same problem",
+        "shared behavior reduces risk",
+        "platform ownership is funded"
+      ],
+      "goodSignalsForB": [
+        "needs are local and evolving",
+        "consumer count is speculative",
+        "reuse would slow learning"
+      ],
+      "costBearer": {
+        "optionA": [
+          "platform team",
+          "consumer teams adopting shared behavior",
+          "operations"
+        ],
+        "optionB": [
+          "product teams",
+          "future maintainers",
+          "governance owners"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Wins after demand is real and support capacity exists.",
+        "optionB": "Wins early while needs are still being learned and variation is informative."
+      },
+      "aiCanHelpWith": [
+        "AI can compare similar components, summarize consumer needs, and identify duplicated behavior across repositories."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can generate shared abstractions before repeated use proves they are needed.",
+        "AI can make platform scaffolding cheap enough that demand validation is skipped."
+      ],
+      "aiFalseConfidence": "Generated platform scaffolding looks reusable before any real consumer has adopted it.",
+      "aiSpecificNotes": "AI lowers the cost of building shared components, which makes demand validation more important, not less.",
+      "oftenLeadsToFailureModes": [
+        "platform-before-product",
+        "dependency-fog",
+        "interface-contract-neglect"
+      ],
+      "adjacentDecisions": [
+        "platform-first-vs-product-first",
+        "central-platform-team-vs-embedded-enablement",
+        "service-ownership-model"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "platform-first-vs-product-first",
+          "distinction": "That decision is about strategic sequencing. This one is about ownership of a specific capability."
+        },
+        {
+          "decision": "service-ownership-model",
+          "distinction": "Service ownership asks who operates a live service. This asks whether the component should be shared in the first place."
+        }
+      ],
+      "relatedRedFlags": [
+        "platform-has-more-features-than-active-users",
+        "consumer-teams-route-around-the-platform",
+        "reusability-is-discussed-more-than-actual-usage"
+      ],
+      "relatedPlaybooks": [
+        "validate-internal-platform-demand",
+        "audit-a-shared-layer-for-accidental-complexity"
+      ],
+      "frequency": "very common",
+      "severityIfWrong": "high",
+      "audiences": [
+        "architects",
+        "platform teams",
+        "engineering managers",
+        "staff engineers"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "team-topologies",
+      "title": "Team Topologies",
+      "decisionQuestion": "What team shape should own, support, or enable this work?",
+      "category": "team-operations",
+      "summary": "Usually a flow, ownership, and cognitive-load decision, not a reporting-line preference.",
+      "decisionHeuristic": "Choose the topology that minimizes handoffs for the dominant flow of work while keeping ownership and support paths explicit.",
+      "whatThisIsReallyAbout": "How work moves through teams, where expertise sits, and who owns outcomes end to end.",
+      "notActuallyAbout": "Whether one named topology pattern is fashionable or universally correct.",
+      "whyItFeelsHard": "Team shapes solve one coordination problem while creating another, and org design often lags behind the work's real flow.",
+      "optionA": {
+        "name": "Stream-aligned ownership",
+        "bestWhen": [
+          "a team can own an outcome end to end",
+          "domain context matters deeply",
+          "handoffs slow delivery",
+          "platform and specialist support can enable rather than own the flow"
+        ],
+        "strengths": [
+          "clearer outcome ownership",
+          "lower handoff cost",
+          "faster domain learning",
+          "better alignment between product and engineering work"
+        ],
+        "costs": [
+          "teams may duplicate specialist work",
+          "local optimization can appear",
+          "cognitive load can become too high"
+        ],
+        "hiddenCosts": [
+          "platform needs can be underfunded",
+          "standards can diverge without light governance"
+        ],
+        "failureModesWhenMisused": [
+          "local-optimization",
+          "ownership-drift"
+        ],
+        "realWorldFits": [
+          "product squads owning a customer workflow",
+          "business capability teams with clear domains",
+          "service teams with direct operational accountability"
+        ]
+      },
+      "optionB": {
+        "name": "Specialist, platform, or enabling teams",
+        "bestWhen": [
+          "expertise is scarce and high leverage",
+          "shared capabilities need consistency",
+          "stream teams cannot carry the cognitive load alone",
+          "enablement can reduce friction without owning the outcome"
+        ],
+        "strengths": [
+          "concentrates scarce expertise",
+          "supports standardization",
+          "can reduce repeated local effort",
+          "helps stream teams learn"
+        ],
+        "costs": [
+          "creates handoffs",
+          "can blur outcome ownership",
+          "may become a bottleneck"
+        ],
+        "hiddenCosts": [
+          "enabling teams can quietly become approval teams",
+          "platform teams can optimize output instead of adoption"
+        ],
+        "failureModesWhenMisused": [
+          "dependency-fog",
+          "platform-before-product",
+          "hero-trap"
+        ],
+        "realWorldFits": [
+          "security enablement",
+          "platform infrastructure",
+          "specialized data or AI expertise used across product teams"
+        ]
+      },
+      "keyFactors": [
+        "dominant work flow",
+        "handoff cost",
+        "cognitive load",
+        "scarcity of expertise",
+        "ownership clarity",
+        "platform leverage"
+      ],
+      "questionsToAsk": [
+        "Which team owns the end-to-end outcome?",
+        "Where do handoffs dominate delivery time?",
+        "Which expertise is scarce enough to centralize?",
+        "What support should be enabling rather than approving?",
+        "What work is currently falling between teams?"
+      ],
+      "evidenceNeeded": [
+        "delivery handoff map",
+        "incident routing map",
+        "dependency map",
+        "team cognitive load assessment",
+        "platform adoption evidence"
+      ],
+      "defaultBias": "Prefer stream-aligned ownership for outcomes, with explicit enabling or platform support where cognitive load or repeated demand justifies it.",
+      "reversibility": "hard",
+      "whenToRevisit": [
+        "handoffs dominate delivery time",
+        "teams cannot own outcomes end to end",
+        "specialist bottlenecks appear",
+        "platform work has unclear consumers",
+        "team cognitive load becomes unsustainable"
+      ],
+      "commonBadReasons": [
+        "copying another company's topology",
+        "moving people without changing ownership",
+        "centralizing expertise because it is easier to manage",
+        "calling a team platform because it sounds strategic"
+      ],
+      "antiPatterns": [
+        "stream teams accountable for outcomes they cannot change",
+        "platform teams measured by shipped features instead of adoption",
+        "specialist teams becoming permanent handoff queues"
+      ],
+      "goodSignalsForA": [
+        "one team can own user-visible outcome and operations",
+        "handoffs are the main drag",
+        "domain learning matters more than central consistency"
+      ],
+      "goodSignalsForB": [
+        "expertise is scarce",
+        "shared capability has proven demand",
+        "enablement reduces cognitive load without stealing ownership"
+      ],
+      "costBearer": {
+        "optionA": [
+          "stream-aligned teams",
+          "engineering managers",
+          "local technical leads"
+        ],
+        "optionB": [
+          "platform or enabling teams",
+          "consumer teams",
+          "coordination owners"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Wins when the organization optimizes for product flow and clear outcome ownership.",
+        "optionB": "Wins when scarce expertise or shared capability creates leverage that outweighs handoff cost."
+      },
+      "aiCanHelpWith": [
+        "AI can summarize handoff patterns, incident routing, and repeated dependency paths across planning and operational records."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can produce clean topology diagrams that hide how work actually flows.",
+        "AI can make reorganizations sound coherent without validating ownership reality."
+      ],
+      "aiFalseConfidence": "Generated org-design narratives make topology choices look principled before flow evidence supports them.",
+      "aiSpecificNotes": "Use AI to inspect flow evidence, not to justify a preferred topology pattern.",
+      "oftenLeadsToFailureModes": [
+        "local-optimization",
+        "ownership-drift",
+        "dependency-fog",
+        "hero-trap"
+      ],
+      "adjacentDecisions": [
+        "service-ownership-model",
+        "specialist-teams-vs-cross-functional-teams",
+        "central-platform-team-vs-embedded-enablement"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "specialist-teams-vs-cross-functional-teams",
+          "distinction": "That decision compares team composition. This one frames the broader topology of ownership, enablement, and flow."
+        },
+        {
+          "decision": "platform-vs-stream-aligned-teams",
+          "distinction": "That is a narrower topology choice. This entry covers the broader decision model for team shape."
+        }
+      ],
+      "relatedRedFlags": [
+        "each-team-is-green-but-delivery-is-late",
+        "no-one-owns-the-end-to-end-flow",
+        "teams-look-independent-but-escalate-to-the-same-few-experts"
+      ],
+      "relatedPlaybooks": [
+        "run-cross-team-dependency-mapping",
+        "re-establish-service-ownership"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "high",
+      "audiences": [
+        "engineering leaders",
+        "engineering managers",
+        "platform leads",
+        "staff engineers"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "where-to-allow-ai-assisted-development",
+      "title": "Where to Allow AI-Assisted Development",
+      "decisionQuestion": "Where should AI-assisted development be allowed, restricted, or require stronger review?",
+      "category": "ai-systems",
+      "summary": "Usually a risk-tiering and verification decision, not a blanket productivity policy.",
+      "decisionHeuristic": "Allow AI assistance where review quality, blast radius, and ownership can absorb its failure modes; restrict it where generated confidence can outrun understanding.",
+      "whatThisIsReallyAbout": "Which surfaces need human judgment, stronger controls, or explicit boundaries before generated work enters the system.",
+      "notActuallyAbout": "Whether AI is good or bad for engineering productivity overall.",
+      "whyItFeelsHard": "Broad bans waste useful leverage, while broad permission spreads generated code into places where review and ownership are not ready.",
+      "optionA": {
+        "name": "Broad AI-assisted development",
+        "bestWhen": [
+          "work is low-risk or well bounded",
+          "review expectations are clear",
+          "teams have strong test and ownership discipline",
+          "generated work is treated as authored work"
+        ],
+        "strengths": [
+          "increases speed on routine work",
+          "helps with exploration and scaffolding",
+          "reduces some repetitive implementation effort",
+          "can make knowledge more accessible"
+        ],
+        "costs": [
+          "raises review burden",
+          "can spread weak patterns quickly",
+          "may blur authorship accountability"
+        ],
+        "hiddenCosts": [
+          "teams may trust generated structure because it looks conventional",
+          "output metrics can rise while understanding falls"
+        ],
+        "failureModesWhenMisused": [
+          "synthetic-velocity",
+          "autocomplete-architecture",
+          "human-in-the-loop-decay"
+        ],
+        "realWorldFits": [
+          "test scaffolding with clear expected behavior",
+          "documentation drafts verified against source material",
+          "low-risk internal tooling"
+        ]
+      },
+      "optionB": {
+        "name": "Risk-tiered or restricted AI assistance",
+        "bestWhen": [
+          "work touches high-trust surfaces",
+          "review capacity is limited",
+          "domain understanding is weak",
+          "security, safety, privacy, or architecture risk is material"
+        ],
+        "strengths": [
+          "protects high-risk surfaces",
+          "forces explicit review standards",
+          "makes adoption easier to govern",
+          "reduces accidental dependence on generated work"
+        ],
+        "costs": [
+          "slower adoption",
+          "some teams may route around restrictions",
+          "requires governance that changes real behavior"
+        ],
+        "hiddenCosts": [
+          "restrictions can become symbolic if official paths are too slow",
+          "teams may underreport AI use"
+        ],
+        "failureModesWhenMisused": [
+          "weak-governance-structures",
+          "ticket-theater",
+          "stakeholder-capture"
+        ],
+        "realWorldFits": [
+          "regulated domains",
+          "security-sensitive services",
+          "core architecture work with high blast radius"
+        ]
+      },
+      "keyFactors": [
+        "blast radius",
+        "review depth",
+        "test confidence",
+        "domain complexity",
+        "security and privacy risk",
+        "team norms"
+      ],
+      "questionsToAsk": [
+        "Which surfaces are low-risk enough for broad AI assistance?",
+        "Where can generated code change architecture without anyone noticing?",
+        "What review standard applies to AI-assisted work?",
+        "Who is accountable for generated code after merge?",
+        "Which uses should be blocked, logged, or escalated?"
+      ],
+      "evidenceNeeded": [
+        "risk-tier map",
+        "review capacity assessment",
+        "AI usage norms",
+        "incident or defect examples",
+        "ownership and authorship policy"
+      ],
+      "defaultBias": "Start with risk-tiered permission, then expand when review quality and evidence justify it.",
+      "reversibility": "medium",
+      "whenToRevisit": [
+        "review burden changes",
+        "AI tools become embedded in standard workflows",
+        "defects trace back to generated work",
+        "teams route around restrictions",
+        "new high-trust surfaces are added"
+      ],
+      "commonBadReasons": [
+        "everyone else is using it",
+        "we need productivity gains immediately",
+        "we can trust developers to figure it out locally",
+        "generated code passes tests"
+      ],
+      "antiPatterns": [
+        "blanket permission with no review upgrade",
+        "blanket ban with no viable official path",
+        "treating AI usage as a private developer preference"
+      ],
+      "goodSignalsForA": [
+        "low-risk work is well bounded",
+        "review expectations are explicit",
+        "generated work remains accountable to a human author"
+      ],
+      "goodSignalsForB": [
+        "blast radius varies sharply by surface",
+        "review capacity is uneven",
+        "critical systems need stronger controls"
+      ],
+      "costBearer": {
+        "optionA": [
+          "reviewers",
+          "future maintainers",
+          "service owners"
+        ],
+        "optionB": [
+          "governance owners",
+          "teams waiting for approved paths",
+          "tooling owners"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Wins where risk is low and review discipline is already strong.",
+        "optionB": "Wins while organizational norms, evidence, and controls are still forming."
+      },
+      "aiCanHelpWith": [
+        "AI can help classify work by risk tier, draft review checklists, and compare generated changes against known risky surfaces."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can make risky work appear routine by producing conventional-looking code.",
+        "AI can generate policy text that sounds complete without operational controls."
+      ],
+      "aiFalseConfidence": "Generated code and generated policies both create the illusion that AI use is governed because the artifacts look mature.",
+      "aiSpecificNotes": "The decision is not whether AI is allowed; it is where generated work can be verified well enough to be safe.",
+      "oftenLeadsToFailureModes": [
+        "synthetic-velocity",
+        "autocomplete-architecture",
+        "human-in-the-loop-decay"
+      ],
+      "adjacentDecisions": [
+        "ai-assisted-development-vs-manual-only-development",
+        "manual-review-depth-vs-automation-dependence",
+        "fast-ai-adoption-vs-governance-first"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "ai-assisted-development-vs-manual-only-development",
+          "distinction": "That decision asks whether AI assistance belongs in development at all. This one asks where it belongs and under what controls."
+        },
+        {
+          "decision": "manual-review-depth-vs-automation-dependence",
+          "distinction": "That decision is about review posture. This one is about AI usage boundaries that make review feasible."
+        }
+      ],
+      "relatedRedFlags": [
+        "review-becomes-approval-shaped-instead-of-understanding-shaped",
+        "generated-patterns-spread-without-review",
+        "ai-use-is-widespread-but-norms-are-unclear"
+      ],
+      "relatedPlaybooks": [
+        "define-safe-ai-development-zones",
+        "upgrade-code-review-for-ai-assisted-work"
+      ],
+      "frequency": "increasing",
+      "severityIfWrong": "high",
+      "audiences": [
+        "engineering leaders",
+        "security teams",
+        "platform teams",
+        "tech leads"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "okrs-vs-kpis",
+      "title": "OKRs vs KPIs",
+      "decisionQuestion": "Should this work be managed through outcome-oriented OKRs or monitored through stable KPIs?",
+      "category": "team-operations",
+      "summary": "Usually a learning-vs-control decision, not a metrics-format preference.",
+      "decisionHeuristic": "Use OKRs when the team is trying to change an outcome; use KPIs when the team must monitor an important operating condition.",
+      "whatThisIsReallyAbout": "Whether the organization needs ambition and learning, or stable visibility and control.",
+      "notActuallyAbout": "Whether one acronym is more modern or leadership-friendly.",
+      "whyItFeelsHard": "The same number can be used as an ambition target or an operating control, and mixing those roles distorts behavior.",
+      "optionA": {
+        "name": "OKRs",
+        "bestWhen": [
+          "the team is trying to change behavior or outcomes",
+          "learning and prioritization matter more than steady-state monitoring",
+          "the work needs focus across several activities",
+          "the organization can tolerate partial progress and honest misses"
+        ],
+        "strengths": [
+          "connects work to intended outcomes",
+          "supports prioritization",
+          "encourages ambition and learning",
+          "helps teams explain why work matters"
+        ],
+        "costs": [
+          "can become theater if objectives are vague",
+          "can encourage gaming if key results are weak proxies",
+          "requires regular review and judgment"
+        ],
+        "hiddenCosts": [
+          "teams may rewrite goals to match work already planned",
+          "ambitious targets can become disguised commitments"
+        ],
+        "failureModesWhenMisused": [
+          "metric-myopia",
+          "feature-factory-trap",
+          "priority-inflation"
+        ],
+        "realWorldFits": [
+          "improving activation for a product workflow",
+          "reducing incident impact over a quarter",
+          "changing engineering behavior around release confidence"
+        ]
+      },
+      "optionB": {
+        "name": "KPIs",
+        "bestWhen": [
+          "the organization needs stable monitoring",
+          "the metric represents an operating condition that should not drift",
+          "trend visibility matters more than ambitious change",
+          "leaders need a small set of health indicators"
+        ],
+        "strengths": [
+          "supports operational visibility",
+          "makes drift and degradation easier to notice",
+          "creates continuity across planning cycles",
+          "helps compare stable health over time"
+        ],
+        "costs": [
+          "can become passive reporting",
+          "may reward maintaining numbers instead of improving outcomes",
+          "can hide local problems behind aggregate health"
+        ],
+        "hiddenCosts": [
+          "teams may optimize the indicator instead of the system",
+          "old KPIs can survive after strategy changes"
+        ],
+        "failureModesWhenMisused": [
+          "metric-myopia",
+          "ticket-theater",
+          "local-optimization"
+        ],
+        "realWorldFits": [
+          "service reliability monitoring",
+          "support response health",
+          "delivery flow and incident trends"
+        ]
+      },
+      "keyFactors": [
+        "need for change",
+        "need for monitoring",
+        "metric maturity",
+        "incentive risk",
+        "review cadence",
+        "team control over outcome"
+      ],
+      "questionsToAsk": [
+        "Are we trying to change an outcome or monitor a condition?",
+        "Can the team influence this metric directly enough to be accountable?",
+        "What behavior would this metric reward?",
+        "What would we do if the number moved?",
+        "Is this target a commitment or a learning ambition?"
+      ],
+      "evidenceNeeded": [
+        "current metric behavior",
+        "work-to-outcome map",
+        "team influence map",
+        "review cadence",
+        "known proxy risks"
+      ],
+      "defaultBias": "Use KPIs for stable health signals and OKRs for intentional outcome change; do not force one mechanism to do both jobs.",
+      "reversibility": "medium",
+      "whenToRevisit": [
+        "metrics improve but outcomes do not",
+        "teams cannot explain which work moved the number",
+        "OKRs become status reporting",
+        "KPIs become targets with hidden incentives"
+      ],
+      "commonBadReasons": [
+        "leadership wants a dashboard",
+        "the company uses OKRs so everything needs one",
+        "the metric is easy to measure",
+        "a target sounds more accountable than a health signal"
+      ],
+      "antiPatterns": [
+        "turning every KPI into an OKR",
+        "using OKRs to bless already-planned feature output",
+        "rewarding teams for proxy movement without outcome review"
+      ],
+      "goodSignalsForA": [
+        "the team can influence the outcome",
+        "learning matters",
+        "trade-offs need focus"
+      ],
+      "goodSignalsForB": [
+        "the signal should remain stable over time",
+        "degradation matters more than ambition",
+        "the metric supports operational review"
+      ],
+      "costBearer": {
+        "optionA": [
+          "teams accountable for outcome change",
+          "managers facilitating review",
+          "stakeholders accepting learning"
+        ],
+        "optionB": [
+          "operators monitoring health",
+          "leaders interpreting trend signals",
+          "teams maintaining metric quality"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Wins over a planning cycle where focused change and learning are needed.",
+        "optionB": "Wins over longer horizons where health, stability, and drift matter."
+      },
+      "aiCanHelpWith": [
+        "AI can classify metrics by outcome, output, health signal, or vanity proxy.",
+        "AI can summarize whether proposed key results are actually influenced by the team."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can generate polished OKRs that sound outcome-oriented but still reward activity.",
+        "AI can create dashboards faster than teams can validate metric trust."
+      ],
+      "aiFalseConfidence": "Generated OKRs sound strategically coherent even when the underlying measures are weak proxies.",
+      "aiSpecificNotes": "Use AI to critique metric quality and incentive risk, not only to draft better-sounding goals.",
+      "oftenLeadsToFailureModes": [
+        "metric-myopia",
+        "feature-factory-trap",
+        "priority-inflation"
+      ],
+      "adjacentDecisions": [
+        "team-health-vs-output-metrics",
+        "date-driven-vs-scope-driven-delivery"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "team-health-vs-output-metrics",
+          "distinction": "That decision asks what kind of team signal to use. This one asks whether a metric is an ambition mechanism or a monitoring mechanism."
+        }
+      ],
+      "relatedRedFlags": [
+        "teams-are-measured-on-output-not-outcome",
+        "metrics-are-visible-but-not-trusted",
+        "team-cannot-name-which-features-moved-key-metrics"
+      ],
+      "relatedPlaybooks": [
+        "measure-durable-outcomes-not-artifact-volume"
+      ],
+      "frequency": "very common",
+      "severityIfWrong": "medium-high",
+      "audiences": [
+        "engineering managers",
+        "product managers",
+        "leadership teams",
+        "delivery leads"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-02",
+      "slug": "team-health-vs-output-metrics",
+      "title": "Team Health vs Output Metrics",
+      "decisionQuestion": "Should the team be assessed primarily through health signals or output metrics?",
+      "category": "team-operations",
+      "summary": "Usually a sustainability-and-truthfulness decision, not a people-vs-delivery trade-off.",
+      "decisionHeuristic": "Use output metrics to understand flow, team-health signals to understand sustainability, and outcome evidence to decide whether the work matters.",
+      "whatThisIsReallyAbout": "Whether measurement is helping the team improve delivery safely or pushing it to hide strain and optimize visible volume.",
+      "notActuallyAbout": "Whether team morale matters more than delivery.",
+      "whyItFeelsHard": "Output is easier to count and compare, while health signals require interpretation and can be misused as sentiment theater.",
+      "optionA": {
+        "name": "Team health signals",
+        "bestWhen": [
+          "retention, trust, burnout, or psychological safety risk is visible",
+          "delivery problems may be caused by system strain",
+          "leaders need to understand sustainability",
+          "the team is stuck in reactive mode"
+        ],
+        "strengths": [
+          "reveals sustainability problems",
+          "surfaces fear, overload, and disengagement",
+          "helps interpret output changes",
+          "supports better leadership intervention"
+        ],
+        "costs": [
+          "can become vague sentiment tracking",
+          "requires trust to collect honestly",
+          "may be dismissed if disconnected from delivery reality"
+        ],
+        "hiddenCosts": [
+          "people may stop answering honestly if nothing changes",
+          "health scores can become another performance metric"
+        ],
+        "failureModesWhenMisused": [
+          "quiet-quitter-team",
+          "weak-governance-structures"
+        ],
+        "realWorldFits": [
+          "teams after a painful incident",
+          "teams with high attrition or silence in planning",
+          "teams carrying chronic urgent work"
+        ]
+      },
+      "optionB": {
+        "name": "Output metrics",
+        "bestWhen": [
+          "flow needs diagnosis",
+          "work-in-progress and throughput are unclear",
+          "delivery predictability matters",
+          "the metrics are interpreted with context"
+        ],
+        "strengths": [
+          "makes delivery flow visible",
+          "helps identify bottlenecks",
+          "supports capacity and planning conversations",
+          "can reveal overload"
+        ],
+        "costs": [
+          "can reward volume over value",
+          "can be gamed",
+          "can hide burnout or disengagement"
+        ],
+        "hiddenCosts": [
+          "teams may optimize for review optics",
+          "leaders may compare teams without context"
+        ],
+        "failureModesWhenMisused": [
+          "metric-myopia",
+          "synthetic-velocity",
+          "ticket-theater"
+        ],
+        "realWorldFits": [
+          "delivery flow reviews",
+          "capacity planning",
+          "bottleneck diagnosis",
+          "release predictability analysis"
+        ]
+      },
+      "keyFactors": [
+        "measurement purpose",
+        "team trust",
+        "flow visibility",
+        "burnout risk",
+        "output/outcome link",
+        "incentive risk"
+      ],
+      "questionsToAsk": [
+        "What decision will this measurement inform?",
+        "Could this metric improve while the team becomes less healthy?",
+        "Could health feedback be honest without retaliation?",
+        "Are output metrics connected to durable outcomes?",
+        "What signal would make leadership change the system?"
+      ],
+      "evidenceNeeded": [
+        "delivery flow data",
+        "team health feedback",
+        "retention or burnout signals",
+        "workload and interruption data",
+        "outcome evidence"
+      ],
+      "defaultBias": "Use both, but never let output metrics stand alone as a proxy for team effectiveness.",
+      "reversibility": "medium",
+      "whenToRevisit": [
+        "output rises while confidence or morale falls",
+        "health surveys produce no system changes",
+        "teams start gaming flow metrics",
+        "delivery misses persist despite high output"
+      ],
+      "commonBadReasons": [
+        "output is objective and health is soft",
+        "health scores make us look caring",
+        "velocity is easy to compare",
+        "survey results are easier than changing workload"
+      ],
+      "antiPatterns": [
+        "ranking teams by output metrics",
+        "collecting health signals without action",
+        "treating busy teams as healthy teams",
+        "using AI artifact count as productivity evidence"
+      ],
+      "goodSignalsForA": [
+        "silence, burnout, or disengagement is visible",
+        "output metrics do not explain delivery behavior",
+        "leadership is willing to change workload or governance"
+      ],
+      "goodSignalsForB": [
+        "flow is unclear",
+        "the team trusts the measurement purpose",
+        "metrics are reviewed alongside context and outcomes"
+      ],
+      "costBearer": {
+        "optionA": [
+          "managers who must act on feedback",
+          "teams asked to be honest",
+          "leaders changing the system"
+        ],
+        "optionB": [
+          "teams being measured",
+          "delivery leads interpreting flow",
+          "stakeholders using reports"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Wins when sustainability and trust determine whether delivery can continue.",
+        "optionB": "Wins when the immediate problem is flow diagnosis, as long as it is not treated as value evidence."
+      },
+      "aiCanHelpWith": [
+        "AI can summarize themes from retrospectives, interruption logs, and delivery data.",
+        "AI can identify mismatches between output claims and health signals."
+      ],
+      "aiCanMakeWorseBy": [
+        "AI can increase output volume and make overloaded teams look more productive.",
+        "AI can sanitize team-health feedback into harmless summaries."
+      ],
+      "aiFalseConfidence": "AI-generated productivity reports can make strained teams look healthy because artifact volume rises.",
+      "aiSpecificNotes": "AI-era measurement must separate artifact volume from capacity, judgment, and sustainable flow.",
+      "oftenLeadsToFailureModes": [
+        "metric-myopia",
+        "synthetic-velocity",
+        "quiet-quitter-team"
+      ],
+      "adjacentDecisions": [
+        "okrs-vs-kpis",
+        "ai-assisted-development-vs-manual-only-development"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "okrs-vs-kpis",
+          "distinction": "OKRs vs KPIs decides how goals or health signals are structured. This decision asks which kind of team signal should be trusted."
+        }
+      ],
+      "relatedRedFlags": [
+        "teams-are-measured-on-output-not-outcome",
+        "no-pushback-in-planning-sessions",
+        "more-output-less-certainty"
+      ],
+      "relatedPlaybooks": [
+        "measure-durable-outcomes-not-artifact-volume",
+        "run-a-healthy-engineering-retrospective"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "medium-high",
+      "audiences": [
+        "engineering managers",
+        "delivery leads",
+        "leadership teams",
+        "team leads"
       ],
       "patternConfidence": "high"
     }
