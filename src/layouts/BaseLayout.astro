@@ -455,7 +455,7 @@ const CF_BEACON_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN as
          `0.95rem` override bumped the glyph a few pixels larger
          and pushed the whole pill ~3px taller than its siblings. */
 
-      /* Category label strategy — inverted on purpose.
+      /* Label strategy — inverted on purpose.
          --------------------------------------------------------------
          Earlier iteration showed BOTH the short code ("FM") and the
          full name ("FAILURE MODES") on wide screens. That doubled the
@@ -463,19 +463,18 @@ const CF_BEACON_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN as
          into overflow on common laptop widths even after EP was
          shortened.
 
-         The new rule:
+         The new rule (applies to category AND utility pills alike):
            · Wide  (> 1100px): show full name only, hide the code.
-             e.g. [ FAILURE MODES ][ TECH DECISIONS ][ RED FLAGS ][ PLAYBOOKS ]
+             e.g. [ FAILURE MODES ][ TECH DECISIONS ][ RED FLAGS ][ PLAYBOOKS ][ ESSAYS ][ SEARCH ][ ABOUT ]
            · Narrow (≤ 1100px): show code only, hide the name.
-             e.g. [ FM ][ TD ][ RF ][ EP ]
-
-         Utility links (Search, About) keep both glyph + label at all
-         widths — the glyph is ornamental (⌕ / §) and the label is
-         the actual affordance. */
-      .nsb-nav li:not(.nsb-nav__util) .nsb-nav__code { display: none; }
+             e.g. [ FM ][ TD ][ RF ][ EP ][ E ][ S ][ A ]
+         Utility pills collapse at the same breakpoint as categories so
+         the whole bar reads as one consistent family. Each link's
+         aria-label supplies its full accessible name at every width. */
+      .nsb-nav .nsb-nav__code { display: none; }
       @media (max-width: 1100px) {
-        .nsb-nav li:not(.nsb-nav__util) .nsb-nav__code { display: inline; }
-        .nsb-nav li:not(.nsb-nav__util) .nsb-nav__name { display: none; }
+        .nsb-nav .nsb-nav__code { display: inline; }
+        .nsb-nav .nsb-nav__name { display: none; }
       }
 
       @media (max-width: 640px) {
@@ -491,21 +490,14 @@ const CF_BEACON_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN as
         .nsb-nav li.nsb-nav__util {
           margin-left: 0;
         }
-        /* Mobile: collapse utility pills to clear initial-letter codes,
-           matching the category-code strategy at this width. E / S / A
-           remain distinguishable without relying on ambiguous symbols;
-           each link's aria-label supplies its full accessible name. */
-        .nsb-nav li.nsb-nav__util .nsb-nav__name {
-          display: none;
-        }
-        /* Utility pills now match the category pill chassis exactly:
-           inherit `--text-xs` from `.nsb-nav__code` above, same
-           padding, same border. The previous `--text-sm` upweight
-           on utility glyphs made the Search / About boxes visibly
-           taller than the FM / TD / RF / EP boxes next to them on
-           the wrapped mobile nav row, breaking the "siblings, not a
-           separate rail" reading. No override needed here — utility
-           glyphs inherit the same xs size as category codes. */
+        /* Utility pills match the category pill chassis exactly at this
+           width: inherit `--text-xs` from `.nsb-nav__code`, same padding,
+           same border. The previous `--text-sm` upweight on utility
+           glyphs made the Search / About boxes visibly taller than the
+           FM / TD / RF / EP boxes next to them on the wrapped mobile nav
+           row, breaking the "siblings, not a separate rail" reading. No
+           override needed here — utility glyphs inherit the same xs size
+           as category codes. */
 
         /* Utility initial letters use the same size and line-box as the
            category codes so all seven compact pills align exactly. */

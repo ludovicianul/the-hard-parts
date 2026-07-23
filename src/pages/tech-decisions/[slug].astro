@@ -145,6 +145,19 @@ const optionFacets = [
   .td-option > header span { font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-yellow); text-transform: uppercase; }
   .td-option > header h3 { margin: var(--space-2) 0 0; font-size: var(--text-xl); font-weight: 900; }
   .td-option > section { min-height: 9rem; padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-rule); }
+  /* Subgrid alignment — at widths where the two option columns sit
+     side by side, each column becomes a subgrid of the outer grid so
+     the six facet rows (Best when, Real-world fits, …) share the same
+     row tracks. Without this, each column flows independently and the
+     border-top rules between facets land at different y-offsets when
+     the two options have different content lengths — the horizontal
+     lines don't match. With subgrid, equivalent facets share an outer
+     row → same height → border-top rules align across both columns.
+     7 tracks: 1 option-head row + 6 facet rows. */
+  @media (min-width: 621px) {
+    .td-options { grid-template-rows: auto repeat(6, auto); row-gap: 0; }
+    .td-option { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 7; }
+  }
   .td-option h4, .td-comparison h3, .td-comparison h4, .td-questions h3, .td-signals h3, .td-signals h4, .td-confused h3, .td-confused h4 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
   .td-option ul { margin-bottom: 0; }
   .td-comparison { margin-bottom: var(--space-7); }

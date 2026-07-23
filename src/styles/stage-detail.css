@@ -67,6 +67,13 @@
   border-bottom: 1px solid var(--color-rule);
 }
 .sg-identity > div:nth-child(2n) { border-right: 0; }
+/* A lone last child (odd count) spans both columns so its bottom rule
+   reads as a full-width horizontal line and no right border dangles
+   into the empty track. */
+.sg-identity > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
 .sg-identity p {
   margin: var(--space-1) 0 0;
   font-family: var(--font-sans);
@@ -166,7 +173,6 @@
 .sg-card li { margin-bottom: var(--space-2); }
 .sg-card--warn {
   padding: var(--space-4);
-  border-top: 0;
   border-left: 5px solid var(--color-red);
   background: var(--color-red-soft);
 }

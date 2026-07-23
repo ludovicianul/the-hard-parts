@@ -297,6 +297,7 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
   .fm-identity { display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 3px solid var(--color-frame); }
   .fm-identity > div { padding: var(--space-4) var(--space-6); border-right: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
   .fm-identity > div:nth-child(2n) { border-right: 0; }
+  .fm-identity > div:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
   .fm-identity p { margin: var(--space-1) 0 0; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 650; }
   .fm-healthy { display: grid; grid-template-columns: 15rem 1fr; gap: var(--space-6); padding: var(--space-6); border-bottom: 3px solid var(--color-frame); }
   .fm-healthy header > span, .fm-stage-section__head > span { display: block; margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-current-deep); }
@@ -340,7 +341,7 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
   .fm-response-grid h3, .fm-ai-grid h3, .fm-confused h3, .fm-relationships h3 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
   .fm-response-grid ol, .fm-response-grid ul { margin-bottom: 0; }
   .fm-response-grid li { margin-bottom: var(--space-2); }
-  .fm-response-grid__avoid { padding: var(--space-4) !important; border-top: 0 !important; border-left: 5px solid var(--color-red); background: var(--color-red-soft); }
+  .fm-response-grid__avoid { padding: var(--space-4) !important; border-left: 5px solid var(--color-red); background: var(--color-red-soft); }
   .fm-ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
   .fm-ai-grid section { padding-top: var(--space-3); border-top: 3px solid var(--color-frame); }
   .fm-ai-grid li { margin-bottom: var(--space-2); }
