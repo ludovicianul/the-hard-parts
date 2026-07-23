@@ -71,6 +71,15 @@ const structuredData = [
     </header>
 
     <div class="fm-stage-body"><slot /></div>
+
+    {/* PEND legend (Fix 11) — persistent sitewide key explaining the
+        "pend" status tag that appears on unresolved cross-references
+        in every template's Connected [X] section. Sits at the foot of
+        every detail page so a reader never has to guess what it means. */}
+    <aside class="sg-pend-legend" aria-label="Status key">
+      <span class="sg-pend-legend__chip">pend</span>
+      <p>Cross-reference to an entry that has been drafted but not yet published. The link will go live when the entry ships.</p>
+    </aside>
   </article>
 
   <style is:global>
@@ -83,6 +92,9 @@ const structuredData = [
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-2);
+      /* Fixed vertical rhythm (Fix 15): the breadcrumb→eyebrow gap is
+         locked to --space-4 across all four templates so the hero
+         opening never varies by category. */
       margin-bottom: var(--space-4);
       font-family: var(--font-mono);
       font-size: var(--text-xs);
@@ -117,11 +129,15 @@ const structuredData = [
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-2);
+      /* Fixed eyebrow→stamps rhythm (Fix 15): locked to --space-5. */
       margin-top: var(--space-5);
     }
     .fm-stage-hero__stamps:empty { display: none; }
     .fm-stage-hero h1 {
       max-width: 12ch;
+      /* Fixed stamps→title rhythm (Fix 15): locked to --space-6 so the
+         title never sits closer to or further from the eyebrow row
+         depending on which template is rendering. */
       margin: var(--space-6) 0 0;
       color: var(--color-surface);
       font-size: clamp(3rem, 8vw, 6.5rem);
@@ -145,6 +161,35 @@ const structuredData = [
       background: var(--color-paper);
       border-inline: 3px solid var(--color-frame);
       border-bottom: 3px solid var(--color-frame);
+    }
+    /* PEND legend — small key at the foot of every detail page. */
+    .sg-pend-legend {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-5);
+      background: var(--color-paper-alt);
+      border-top: 1px solid var(--color-rule);
+    }
+    .sg-pend-legend__chip {
+      flex: 0 0 auto;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--color-surface);
+      background: var(--color-label);
+      padding: 2px 6px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .sg-pend-legend p {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      color: var(--color-ink-soft);
+      line-height: 1.4;
     }
     @media (max-width: 640px) {
       .fm-stage-shell { padding-inline: 0; padding-top: 0; }

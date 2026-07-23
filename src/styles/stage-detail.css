@@ -1,6 +1,10 @@
 .sg-entry-nav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Column count is driven by --nav-cols, set inline per page from the
+     actual section count so the grid always divides the items evenly —
+     no template ever shows empty trailing cells (e.g. 4 items → 4 cols,
+     6 → 3, 8 → 4, 9 → 3). Fallback 3 preserves the original look. */
+  grid-template-columns: repeat(var(--nav-cols, 3), minmax(0, 1fr));
   gap: 1px;
   background: var(--color-label);
 }
@@ -24,22 +28,35 @@
   color: var(--color-yellow);
 }
 .sg-orientation { background: var(--color-surface); }
+/* Metadata bar — fixed 4-slot structure shared by all four detail
+   templates: [severity-style alert] · [cadence] · [category-specific]
+   · [confidence]. Fixed column count + min-height so the bar height
+   never varies by content length, regardless of how many values a
+   field carries. Multi-value fields render as wrapped chips inside
+   their cell (capped to two rows) instead of a stacked list, so a
+   long "Audiences" list can't push the bar taller than a single value. */
 .sg-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: var(--space-9);
   margin: 0;
   border-bottom: 3px solid var(--color-frame);
 }
 .sg-facts div {
   min-width: 0;
-  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
   border-right: 1px solid var(--color-rule);
 }
 .sg-facts div:last-child { border-right: 0; }
 .sg-facts dt,
 .sg-identity span,
 .sg-inline-fact dt,
-.sg-pairs dt {
+.sg-pairs dt,
+.sg-takeaway dt {
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 800;
@@ -48,13 +65,38 @@
   color: var(--color-label);
 }
 .sg-facts dd {
-  margin: var(--space-1) 0 0;
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 800;
   text-transform: uppercase;
+  line-height: 1.2;
 }
 .sg-facts__alert dd { color: var(--color-red-deep); }
+/* Chip cluster for multi-value metadata fields (e.g. TD "Audiences").
+   Wraps inside the cell, capped to two rows so the bar height stays
+   bounded; further values are clipped. */
+.sg-facts__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: calc(var(--text-sm) * 2.4);
+  overflow: hidden;
+}
+.sg-facts__chips li {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 4px 6px;
+  background: var(--color-paper-alt);
+  color: var(--color-ink);
+}
 .sg-identity {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -144,7 +186,7 @@
   line-height: 1.5;
 }
 .sg-list li::before {
-  content: "—";
+  content: "·";
   position: absolute;
   left: 0;
   color: var(--accent-current);
@@ -176,7 +218,7 @@
 .sg-card ul { list-style: none; margin-left: 0; }
 .sg-card ul li { position: relative; padding-left: var(--space-5); }
 .sg-card ul li::before {
-  content: "—";
+  content: "·";
   position: absolute;
   left: 0;
   color: var(--accent-current);
@@ -228,6 +270,38 @@
   border-top: 1px solid var(--color-rule);
 }
 .sg-pairs dd { margin: 0; line-height: 1.55; }
+/* ── Distilled-takeaway label:value row ─────────────────────────────
+   Reusable component: bold small-caps label + plain sentence, no bullet,
+   no icon. The single shared treatment for each template's "distilled
+   takeaway" section so it isn't FM-exclusive:
+     · FM "Notes from practice"  (Best moment / Counter move / False positive)
+     · TD "AI synthesis"
+     · RF "Rule of thumb"
+     · EP "AI synthesis"
+   Shares the .sg-pairs chassis (same grid + rule) but is named
+   distinctly so callers and future entries read it as the takeaway
+   primitive, not a generic key/value dump. */
+.sg-takeaway { margin: var(--space-5) 0 0; }
+.sg-takeaway div {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: var(--space-5);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-rule);
+}
+.sg-takeaway dd { margin: 0; line-height: 1.55; }
+/* ── Soft numeral — for numbered lists with no real order ───────────
+   "Questions to ask", "What to check next" carry a number only as a
+   reference anchor, not as a sequence. They get a smaller, neutral-
+   weight, muted numeral — NOT the large bold category-accent numeral
+   reserved for genuinely sequential/procedural content (FM arc, FM
+   warning stages, EP procedure steps). */
+.sg-soft-numeral {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink-faint);
+}
 .sg-relationships {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -274,7 +348,7 @@
   color: var(--color-ink-soft);
 }
 .sg-relationships__pending::before {
-  content: "— —";
+  content: "· ·";
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -309,7 +383,7 @@
   color: var(--color-ink-soft);
 }
 .sg-confused h4.sg-relationships__pending::before {
-  content: "— —";
+  content: "· ·";
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -331,18 +405,17 @@
 }
 .sg-end a { color: var(--color-surface); }
 @media (max-width: 820px) {
-  .sg-entry-nav,
   .sg-facts,
   .sg-two-grid,
   .sg-three-grid,
   .sg-relationships { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sg-entry-nav a { grid-column: auto; }
-  .sg-entry-nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.sg-entry-nav a:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
-.sg-entry-nav a:last-child:nth-child(3n + 2) { grid-column: span 2; }
 @media (max-width: 640px) {
-  .sg-entry-nav,
+  /* ToC collapses to 2 columns on phone, with a lone last item spanning
+     full width so no empty cell dangles. --nav-cols is overridden here
+     because the count-derived desktop column count would be too thin
+     at phone widths. */
+  .sg-entry-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sg-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sg-identity,
   .sg-two-grid,
@@ -360,7 +433,8 @@
   .sg-identity > div { border-right: 0; }
   .sg-section { padding: var(--space-6) var(--gutter); }
   .sg-section__head h2 { font-size: clamp(1.9rem, 9vw, 2.8rem); }
-  .sg-pairs div { grid-template-columns: 1fr; gap: var(--space-2); }
+  .sg-pairs div,
+  .sg-takeaway div { grid-template-columns: 1fr; gap: var(--space-2); }
   .sg-end { flex-direction: column; padding-inline: var(--gutter); }
 }
 @media (max-width: 360px) {

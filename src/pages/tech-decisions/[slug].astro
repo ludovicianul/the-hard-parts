@@ -54,6 +54,13 @@ const sections = [
   { id: "relationships", label: "Connected decisions", shown: hasRelationships },
 ].filter((section) => section.shown).map((section, index) => ({ ...section, number: String(index + 1).padStart(2, "0") }));
 const numberFor = (id: string) => sections.find((section) => section.id === id)?.number ?? "";
+const navCols = (n: number): number => {
+  if (n <= 4) return n;
+  if (n % 4 === 0) return 4;
+  if (n % 3 === 0) return 3;
+  if (n % 2 === 0) return 2;
+  return n;
+};
 const optionFacets = [
   { key: "bestWhen", label: "Best when" },
   { key: "realWorldFits", label: "Real-world fits" },
@@ -68,17 +75,17 @@ const optionFacets = [
     {entry.severityIfWrong && <Tag label={`Severity if wrong ${entry.severityIfWrong}`} variant={severityVariant} size="sm" />}
     {entry.frequency && <Tag label={`Frequency ${entry.frequency}`} variant="yellow" size="sm" />}
   </Fragment>
-  <Fragment slot="entry-nav"><nav class="sg-entry-nav" aria-label="Sections in this decision">{sections.map((section) => <a href={`#${section.id}`}><span>{section.number}</span>{section.label}</a>)}</nav></Fragment>
+  <Fragment slot="entry-nav"><nav class="sg-entry-nav" aria-label="Sections in this decision" style={`--nav-cols:${navCols(sections.length)}`}>{sections.map((section) => <a href={`#${section.id}`}><span>{section.number}</span>{section.label}</a>)}</nav></Fragment>
 
   <section class="sg-orientation" aria-label="Decision orientation">
     <dl class="sg-facts">
       {entry.severityIfWrong && <div class="sg-facts__alert"><dt>Severity if wrong</dt><dd>{entry.severityIfWrong}</dd></div>}
       {entry.frequency && <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>}
-      {entry.audiences?.length && <div><dt>Audiences</dt><dd>{entry.audiences.join(" · ")}</dd></div>}
-      {entry.reversibility && <div><dt>Reversibility</dt><dd>{entry.reversibility}</dd></div>}
+      {entry.audiences?.length && <div><dt>Audiences</dt><dd><ul class="sg-facts__chips">{entry.audiences.map((item) => <li>{item}</li>)}</ul></dd></div>}
       <div><dt>Confidence</dt><dd>{entry.patternConfidence}</dd></div>
     </dl>
     <div class="sg-identity">
+      {entry.reversibility && <div><span>Reversibility</span><p>{entry.reversibility}</p></div>}
       {entry.whatThisIsReallyAbout && <div><span>Really about</span><p>{entry.whatThisIsReallyAbout}</p></div>}
       {entry.notActuallyAbout && <div><span>Not actually about</span><p>{entry.notActuallyAbout}</p></div>}
       {entry.whyItFeelsHard && <div><span>Why it feels hard</span><p>{entry.whyItFeelsHard}</p></div>}
@@ -115,7 +122,7 @@ const optionFacets = [
 
   <section class="sg-section sg-section--white" id="how-to-decide">
     <header class="sg-section__head"><span>{numberFor("how-to-decide")} · Decision procedure</span><h2>How to decide</h2></header>
-    <section class="td-questions"><h3>Questions to ask</h3><ol>{capItems(entry.questionsToAsk).map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol></section>
+    <section class="td-questions"><h3>Questions to ask</h3><ol>{capItems(entry.questionsToAsk).map((item, index) => <li><span class="sg-soft-numeral">{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol></section>
     <div class="sg-two-grid td-support">{entry.keyFactors?.length && <section class="sg-card"><h3>Key factors</h3><ul>{capItems(entry.keyFactors).map((item) => <li>{item}</li>)}</ul></section>}{entry.evidenceNeeded?.length && <section class="sg-card"><h3>Evidence needed</h3><ul>{capItems(entry.evidenceNeeded).map((item) => <li>{item}</li>)}</ul></section>}</div>
   </section>
 
@@ -127,7 +134,7 @@ const optionFacets = [
     </div>
   </section>}
 
-  {hasAi && <section class="sg-section" id="ai"><header class="sg-section__head"><span>{numberFor("ai")} · AI impact</span><h2>How AI affects the decision</h2></header><div class="sg-two-grid">{entry.aiCanHelpWith?.length && <section class="sg-card"><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>}{entry.aiCanMakeWorseBy?.length && <section class="sg-card"><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>}</div>{entry.aiFalseConfidence && <aside class="sg-callout sg-callout--red"><strong>AI false confidence</strong><p>{capFirst(entry.aiFalseConfidence)}</p></aside>}{entry.aiSpecificNotes && <aside class="sg-callout sg-callout--blue"><strong>AI synthesis</strong><p>{capFirst(entry.aiSpecificNotes)}</p></aside>}</section>}
+  {hasAi && <section class="sg-section" id="ai"><header class="sg-section__head"><span>{numberFor("ai")} · AI impact</span><h2>How AI affects the decision</h2></header><div class="sg-two-grid">{entry.aiCanHelpWith?.length && <section class="sg-card"><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>}{entry.aiCanMakeWorseBy?.length && <section class="sg-card"><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>}</div>{entry.aiFalseConfidence && <aside class="sg-callout sg-callout--red"><strong>AI false confidence</strong><p>{capFirst(entry.aiFalseConfidence)}</p></aside>}{entry.aiSpecificNotes && <dl class="sg-takeaway"><div><dt>AI synthesis</dt><dd>{capFirst(entry.aiSpecificNotes)}</dd></div></dl>}</section>}
 
   {hasRelationships && <section class="sg-section" id="relationships">
     <header class="sg-section__head"><span>{numberFor("relationships")} · References</span><h2>Connected decisions</h2></header>
@@ -161,7 +168,7 @@ const optionFacets = [
   .td-option h4, .td-comparison h3, .td-comparison h4, .td-questions h3, .td-signals h3, .td-signals h4, .td-confused h3, .td-confused h4 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
   .td-option ul { margin-bottom: 0; list-style: none; margin-left: 0; }
   .td-option li { position: relative; padding-left: var(--space-5); }
-  .td-option li::before { content: "—"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
+  .td-option li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
   .td-comparison { margin-bottom: var(--space-7); }
   .td-comparison > div { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--color-frame); }
   .td-comparison article { padding: var(--space-4); }
@@ -169,14 +176,14 @@ const optionFacets = [
   .td-comparison p, .td-comparison ul { margin-bottom: 0; }
   .td-comparison ul { list-style: none; margin-left: 0; }
   .td-comparison li { position: relative; padding-left: var(--space-5); }
-  .td-comparison li::before { content: "—"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
+  .td-comparison li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
   .td-revisit { margin-top: var(--space-5); }
   .td-revisit ul { margin-bottom: 0; list-style: none; margin-left: 0; }
   .td-revisit li { position: relative; padding-left: var(--space-5); }
-  .td-revisit li::before { content: "—"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
+  .td-revisit li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
   .td-questions ol { margin: 0; list-style: none; }
   .td-questions li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--color-rule); }
-  .td-questions li span { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 900; color: var(--accent-current-deep); }
+  .td-questions li span { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; color: var(--color-ink-faint); }
   .td-questions li p { margin: 0; }
   .td-support { margin-top: var(--space-7); }
   .td-signals { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--color-frame); }
@@ -186,7 +193,7 @@ const optionFacets = [
   .td-signals__bad h3::before { content: "▲ "; color: var(--color-red); }
   .td-signals ul { margin-bottom: 0; list-style: none; margin-left: 0; }
   .td-signals li { position: relative; padding-left: var(--space-5); }
-  .td-signals li::before { content: "—"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
+  .td-signals li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
   .td-signals > section > div + div { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-rule); }
   @media (max-width: 640px) { .td-options, .td-comparison > div, .td-signals, .sg-confused > div { grid-template-columns: 1fr; } .td-option + .td-option, .td-comparison article + article, .td-signals > section + section { border-left: 0; border-top: 2px solid var(--color-frame); } .td-option > section { min-height: 0; } }
 </style>

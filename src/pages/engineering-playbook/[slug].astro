@@ -56,13 +56,20 @@ const sections = [
   { id: "connected", label: "Connected playbooks", shown: relationshipGroups.length > 0 },
 ].filter((section) => section.shown).map((section, index) => ({ ...section, number: String(index + 1).padStart(2, "0") }));
 const numberFor = (id: string) => sections.find((section) => section.id === id)?.number ?? "";
+const navCols = (n: number): number => {
+  if (n <= 4) return n;
+  if (n % 4 === 0) return 4;
+  if (n % 3 === 0) return 3;
+  if (n % 2 === 0) return 2;
+  return n;
+};
 ---
 <EntryDetailLayout code="EP" title={entry.title} summary={entry.summary} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug}>
   <Fragment slot="header-stamp">
     {entry.difficulty && <Tag label={`Difficulty ${entry.difficulty}`} variant={difficultyVariant} size="sm" />}
     <Tag label={`Owner ${entry.primaryOwner}`} variant="yellow" size="sm" />
   </Fragment>
-  <Fragment slot="entry-nav"><nav class="sg-entry-nav" aria-label="Sections in this playbook">{sections.map((section) => <a href={`#${section.id}`}><span>{section.number}</span>{section.label}</a>)}</nav></Fragment>
+  <Fragment slot="entry-nav"><nav class="sg-entry-nav" aria-label="Sections in this playbook" style={`--nav-cols:${navCols(sections.length)}`}>{sections.map((section) => <a href={`#${section.id}`}><span>{section.number}</span>{section.label}</a>)}</nav></Fragment>
 
   <section class="sg-orientation" aria-label="Playbook orientation">
     <dl class="sg-facts">
@@ -120,7 +127,7 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
     </div>
   </section>}
 
-  {hasAi && <section class="sg-section" id="ai"><header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects this playbook</h2></header><div class="sg-two-grid">{entry.aiCanHelpWith?.length && <section class="sg-card"><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>}{entry.aiCanMakeWorseBy?.length && <section class="sg-card"><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>}</div>{entry.aiSpecificNotes && <aside class="sg-callout sg-callout--blue"><strong>AI synthesis</strong><p>{capFirst(entry.aiSpecificNotes)}</p></aside>}</section>}
+  {hasAi && <section class="sg-section" id="ai"><header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects this playbook</h2></header><div class="sg-two-grid">{entry.aiCanHelpWith?.length && <section class="sg-card"><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>}{entry.aiCanMakeWorseBy?.length && <section class="sg-card"><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>}</div>{entry.aiSpecificNotes && <dl class="sg-takeaway"><div><dt>AI synthesis</dt><dd>{capFirst(entry.aiSpecificNotes)}</dd></div></dl>}</section>}
 
   {relationshipGroups.length > 0 && <section class="sg-section" id="connected"><header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected playbooks</h2></header><div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>pend</small></li>)}</ul></section>)}</div></section>}
 
@@ -134,11 +141,11 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
   .ep-procedure__number { grid-row: span 2; font-family: var(--font-mono); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; color: var(--accent-current); }
   .ep-procedure > li > header { grid-column: 2 / -1; }
   .ep-procedure > li > header h3 { margin: 0; font-size: var(--text-xl); font-weight: 900; }
-  .ep-procedure > li > header p { max-width: 42rem; margin: var(--space-2) 0 0; font-style: italic; color: var(--color-ink-soft); }
+  .ep-procedure > li > header p { max-width: 42rem; margin: var(--space-2) 0 0; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-ink-soft); }
   .ep-procedure > li > section h4 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
   .ep-procedure > li > section ul { margin-bottom: 0; list-style: none; margin-left: 0; }
   .ep-procedure > li > section li { position: relative; padding-left: var(--space-5); }
-  .ep-procedure > li > section li::before { content: "—"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
+  .ep-procedure > li > section li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
   .ep-procedure__outputs h4 { color: var(--color-blue-deep); }
   .ep-procedure__outputs h4::before { content: "● "; color: var(--color-blue); }
   @media (max-width: 640px) { .ep-procedure > li { grid-template-columns: 3rem 1fr; } .ep-procedure > li > header, .ep-procedure > li > section { grid-column: 2; } .ep-procedure__number { grid-row: span 3; } }

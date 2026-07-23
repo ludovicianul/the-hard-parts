@@ -21,7 +21,7 @@
   --color-ink-dim:    #2a2a2c;
   --color-ink-soft:   #54545a;
   --color-label:      #3a3a40;   /* darker label — reads strong against pills */
-  --color-ink-faint:  #8a8a92;
+  --color-ink-faint:  #6b6b72;   /* darkened from #8a8a92 for WCAG AA on cream paper (#f7f4eb): old value gave ~3.07:1, fails AA for small caption/meta text; new value gives ~4.67:1 */
   --color-rule:       #c8c8cc;
   --color-rule-soft:  #e4e4e8;
   --color-rule-strong: #a8a8ad;
