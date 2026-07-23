@@ -1,11 +1,18 @@
 ---
 /**
- * CalloutBand — a bold tabloid "pull-quote" / imperative band.
+ * CalloutBand — a tinted "pull-quote" / imperative band.
  *
- * Inspired by the reference's "USE AI TO RECOVER HIDDEN SYSTEM TRUTH, NOT TO
- * DECORATE A FANTASY MIGRATION." panel: a saturated color block with a thick
- * black frame and heavy uppercase sans-serif body text. Used for single-
- * sentence imperatives, takeaways, or summary positions — not for long prose.
+ * A soft-tint color panel with a colored left accent border and bold
+ * sentence-case sans-serif body text. Used for single-sentence
+ * imperatives, takeaways, or summary positions — not for long prose.
+ * Body copy is sentence case (not shouted uppercase) so it stays
+ * readable when the imperative runs longer than a few words.
+ *
+ * Deliberately NOT a full-bleed saturated fill: when a page stacks two
+ * or three of these (e.g. a red warning followed by a blue synthesis),
+ * a solid-color block-on-block reads as competing alarms. A tint +
+ * accent border keeps the color meaningful without the page-to-page
+ * or band-to-band clash.
  *
  * Three variants:
  *   · yellow — the default, "pay attention", AI-stance, key takeaways
@@ -16,7 +23,7 @@
 export interface Props {
   /** Optional small label above the main line, e.g. "KEY TAKEAWAY". */
   label?: string;
-  /** The imperative / headline line. Rendered in heavy uppercase. */
+  /** The imperative / headline line. Rendered bold, sentence case. */
   children?: unknown;
   variant?: "yellow" | "red" | "blue";
   /** Render body as regular case serif instead of uppercase sans. */
@@ -42,13 +49,14 @@ const { label, variant = "yellow", serif = false, quiet = false } = Astro.props;
 
 <style>
   .nsb-callout {
-    border: 3px solid var(--color-frame);
-    padding: var(--space-5) var(--space-6);
+    border: 1px solid var(--color-rule);
+    border-left: 5px solid var(--color-frame);
+    padding: var(--space-4) var(--space-5);
     margin: var(--space-5) 0;
   }
-  .nsb-callout--yellow { background: var(--color-yellow); color: var(--color-yellow-ink); }
-  .nsb-callout--red    { background: var(--color-red);    color: var(--color-surface);    }
-  .nsb-callout--blue   { background: var(--color-blue);   color: var(--color-surface);    }
+  .nsb-callout--yellow { background: var(--color-yellow-soft); color: var(--color-yellow-ink); border-left-color: var(--color-yellow); }
+  .nsb-callout--red    { background: var(--color-red-soft);    color: var(--color-red-deep);   border-left-color: var(--color-red);    }
+  .nsb-callout--blue   { background: var(--color-blue-soft);   color: var(--color-blue-deep);  border-left-color: var(--color-blue);   }
 
   .nsb-callout__label {
     margin: 0 0 var(--space-2) 0;
@@ -58,15 +66,14 @@ const { label, variant = "yellow", serif = false, quiet = false } = Astro.props;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: inherit;
-    opacity: 0.85;
+    opacity: 0.75;
   }
   .nsb-callout__body {
     font-family: var(--font-sans);
-    font-weight: 800;
-    font-size: clamp(var(--text-lg), 2.2vw, var(--text-xl));
-    line-height: 1.2;
+    font-weight: 700;
+    font-size: clamp(var(--text-md), 1.8vw, var(--text-lg));
+    line-height: 1.35;
     letter-spacing: 0;
-    text-transform: uppercase;
     color: inherit;
   }
   .nsb-callout__body :global(p) { margin: 0; color: inherit; max-width: none; }

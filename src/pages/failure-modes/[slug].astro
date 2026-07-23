@@ -1,164 +1,81 @@
 ---
-import DetailLayout from "@/layouts/DetailLayout.astro";
-import AtAGlance from "@/components/AtAGlance.astro";
-import CalloutBand from "@/components/CalloutBand.astro";
-import HeardInTheWild from "@/components/HeardInTheWild.astro";
-import LabeledList from "@/components/LabeledList.astro";
-import MetaRail from "@/components/MetaRail.astro";
-import OperatorNotes from "@/components/OperatorNotes.astro";
-import RelatedEntries from "@/components/RelatedEntries.astro";
-import SectionHeader from "@/components/SectionHeader.astro";
-import SectionIndex from "@/components/SectionIndex.astro";
+import FailureModeLayout from "@/layouts/FailureModeLayout.astro";
 import Tag from "@/components/Tag.astro";
-import WarningSignsByStage from "@/components/WarningSignsByStage.astro";
 import { listEntries } from "@/lib/load";
-import { formatRefCode, resolveSlug } from "@/lib/resolve";
+import { formatRefCode, partitionRefs, resolveSlug } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
+import { severityTagVariant } from "@/lib/attribute-scales";
 import type { FailureModeEntry } from "@/content/schemas/failure-mode";
-import {
-  SEVERITY_SCALE,
-  FREQUENCY_SCALE,
-  RECOVERY_SCALE,
-  CONFIDENCE_SCALE,
-  barCounts,
-  isFrequencyTrend,
-  severityTagVariant,
-} from "@/lib/attribute-scales";
 
 export async function getStaticPaths() {
   ensureValidated();
-  return listEntries("FM").map((e) => ({ params: { slug: e.slug } }));
+  return listEntries("FM").map((entry) => ({ params: { slug: entry.slug } }));
 }
 
 const { slug } = Astro.params;
-const allFm = listEntries("FM") as FailureModeEntry[];
-const entry: FailureModeEntry | undefined = allFm.find(
-  (e) => e.slug === slug,
-);
-if (!entry) {
-  throw new Error(`Failure Mode not found for slug "${slug}"`);
-}
+const entries = listEntries("FM") as FailureModeEntry[];
+const entry = entries.find((item) => item.slug === slug);
+if (!entry) throw new Error(`Failure Mode not found for slug "${slug}"`);
 
-// Section visibility — each of these resolves independently so the page
-// never renders an empty section or an orphaned anchor.
-const hasAiBlock = Boolean(
-  (entry.aiCanHelpWith && entry.aiCanHelpWith.length > 0) ||
-    (entry.aiCanMakeWorseBy && entry.aiCanMakeWorseBy.length > 0) ||
-    entry.aiFalseConfidence ||
-    entry.aiSpecificNotes,
-);
+const entryIndex = entries.findIndex((item) => item.slug === entry.slug);
+const { refCode } = formatRefCode("FM", entryIndex, entries.length);
+const severityVariant = severityTagVariant(entry.severity);
 
-const hasVoice = Boolean(entry.commonQuote && entry.commonQuote.trim().length > 0);
-
-const hasOperatorNotes = Boolean(
-  entry.bestMomentToIntervene ||
-    entry.counterMove ||
-    entry.falsePositive,
-);
-
-// New FM-schema fields (all optional). Each of these drives a piece
-// of UI that only renders when the entry populates it — a pattern
-// we already use for AI / voice / operator notes.
-const hasLooksHealthy = Boolean(
-  entry.looksHealthyBecause && entry.looksHealthyBecause.length > 0,
-);
-const hasEasilyConfused = Boolean(
-  entry.easilyConfusedWith && entry.easilyConfusedWith.length > 0,
-);
-const hasInterventionStrip = Boolean(
-  entry.firstMove || entry.hardTradeoff || entry.recoveryTrap,
-);
-
-/**
- * `capFirst` — force a leading capital on body-prose strings rendered
- * on this page. A number of FM fields are authored mid-sentence
- * ("when the abstraction is proposed, not after it spreads", "name
- * the rewrite as a rewrite") because they conceptually continue the
- * section's lead-in. But on the page they render as standalone
- * sentences, so inconsistent casing reads as a bug. This helper is
- * idempotent — already-capitalized strings pass through unchanged —
- * and is applied only at render ingress points on THIS page, not in
- * the shared components (TD / RF / EP continue to render as authored).
- *
- * We leave `text-transform: uppercase`-driven UI (AtAGlance values,
- * MetaRail cells, eyebrows) alone — those normalize case via CSS
- * already, so `capFirst` would be a no-op for them.
- */
-function capFirst(s: string | undefined | null): string {
-  if (typeof s !== "string") return "";
-  const trimmed = s.trimStart();
-  if (trimmed.length === 0) return "";
-  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
-}
-function capItems(items: readonly string[] | undefined | null): string[] {
-  if (!Array.isArray(items)) return [];
-  return items.map((s) => capFirst(s));
-}
-
-// Pre-capitalized warningSigns: WarningSignsByStage renders each
-// bullet raw, so we normalize the three stage arrays here before
-// passing them in. Safe because the component only reads `early`,
-// `mid`, `late` arrays of strings.
-const warningSignsCapped = {
-  early: capItems(entry.warningSigns.early),
-  mid: capItems(entry.warningSigns.mid),
-  late: capItems(entry.warningSigns.late),
+const capFirst = (value: string | undefined | null): string => {
+  if (typeof value !== "string") return "";
+  const text = value.trimStart();
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
 };
+const capItems = (items: readonly string[] | undefined | null): string[] =>
+  Array.isArray(items) ? items.map(capFirst) : [];
+const pretty = (value: string): string =>
+  value.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 
-// Resolve each `easilyConfusedWith[].pattern` eagerly at build time.
-// `pattern` is allowed to be a FM slug OR a short human phrase; the
-// resolver returns a ResolvedRef for slugs and undefined for phrases.
-// The template uses the resolved ref to render a link + refCode pill
-// when possible, and falls back to the raw string as italic-serif
-// text otherwise. No runtime cost — this is a static map.
-const easilyConfusedResolved = (entry.easilyConfusedWith ?? []).map((item) => ({
-  raw: item.pattern,
-  distinction: item.distinction,
+const hasAi = Boolean(
+  entry.aiCanHelpWith?.length ||
+  entry.aiCanMakeWorseBy?.length ||
+  entry.aiFalseConfidence ||
+  entry.aiSpecificNotes,
+);
+const hasVoice = Boolean(entry.commonQuote?.trim());
+const hasPractice = Boolean(entry.bestMomentToIntervene || entry.counterMove || entry.falsePositive);
+const hasLooksHealthy = Boolean(entry.looksHealthyBecause?.length);
+const hasConfused = Boolean(entry.easilyConfusedWith?.length);
+const hasIntervention = Boolean(entry.firstMove || entry.hardTradeoff || entry.recoveryTrap);
+
+const confusedPatterns = (entry.easilyConfusedWith ?? []).map((item) => ({
+  ...item,
   ref: resolveSlug(item.pattern),
 }));
 
-// Reference code — stable catalog number for this FM. Comes from the
-// shared `formatRefCode` helper in `lib/resolve.ts`, which is the same
-// function that stamps cross-reference links elsewhere on the site, so
-// the pill on this masthead and the "FM-05 · Hero Trap" cell on every
-// page that links here are guaranteed to match. Rendered as the black
-// pill on the tabloid masthead and in the AT-A-GLANCE block below.
-const indexInFile = allFm.findIndex((e) => e.slug === entry.slug);
-const { refCode } = formatRefCode("FM", indexInFile, allFm.length);
+const relationshipGroups = [
+  { label: "Often leads to", refs: entry.oftenLeadsTo },
+  { label: "Often caused by", refs: entry.oftenCausedBy },
+  { label: "Related red flags", refs: entry.relatedRedFlags },
+  { label: "Related tech decisions", refs: entry.relatedTechDecisions },
+  { label: "Related playbooks", refs: entry.relatedPlaybooks },
+  { label: "Also see", refs: entry.relatedFailureModes },
+]
+  .map((group) => ({ ...group, ...partitionRefs(group.refs) }))
+  .filter((group) => group.resolved.length > 0 || group.unresolved.length > 0);
 
-// Severity → pill variant on the masthead. Uses the shared
-// `severityTagVariant` helper so the pill color matches the card fill
-// color a reader just saw on the FM landing grid — and so a future
-// rename of the `sev-*` Tag variants flows through one place only.
-const severityPillVariant = severityTagVariant(entry.severity);
-
-// Section index — only include sections that will actually render.
-// Step numbers are computed positionally so removing/adding a conditional
-// section keeps the remaining steps correctly sequenced.
-const sectionSpecs: Array<{ id: string; label: string; shown: boolean }> = [
-  { id: "sec-definition",      label: "Definition",        shown: true },
-  { id: "sec-arc",             label: "How it unfolds",    shown: true },
-  { id: "sec-recognition",     label: "Warning signs",     shown: true },
-  { id: "sec-causes",          label: "Why it happens",    shown: true },
-  { id: "sec-response",        label: "Response",          shown: true },
-  { id: "sec-ai",              label: "AI impact",         shown: hasAiBlock },
-  { id: "sec-relationships",   label: "Relationships",     shown: true },
-  { id: "sec-voice",           label: "Heard in the wild", shown: hasVoice },
-  { id: "sec-operator-notes",  label: "Notes from practice", shown: hasOperatorNotes },
+const sectionSpecs = [
+  { id: "definition", label: "What it is", shown: true },
+  { id: "arc", label: "How it unfolds", shown: true },
+  { id: "recognition", label: "Warning signs", shown: true },
+  { id: "causes", label: "Why it happens", shown: true },
+  { id: "response", label: "What to do", shown: true },
+  { id: "ai", label: "AI impact", shown: hasAi },
+  { id: "relationships", label: "Connected patterns", shown: true },
+  { id: "voice", label: "Heard in the wild", shown: hasVoice },
+  { id: "practice", label: "Notes from practice", shown: hasPractice },
 ];
 const sections = sectionSpecs
-  .filter((s) => s.shown)
-  .map((s, i) => ({
-    step: String(i + 1).padStart(2, "0"),
-    id: s.id,
-    label: s.label,
-  }));
-
-// Map step codes into the actual section headers.
-const stepFor = (id: string) => sections.find((s) => s.id === id)?.step ?? "";
-
+  .filter((section) => section.shown)
+  .map((section, index) => ({ ...section, number: String(index + 1).padStart(2, "0") }));
+const numberFor = (id: string) => sections.find((section) => section.id === id)?.number ?? "";
 ---
-<DetailLayout
+<FailureModeLayout
   code="FM"
   title={entry.title}
   summary={entry.summary}
@@ -166,912 +83,322 @@ const stepFor = (id: string) => sections.find((s) => s.id === id)?.step ?? "";
   refCode={refCode}
   slug={entry.slug}
 >
-  {/* Header meta-bar — tabloid pill row. Severity (color-coded) +
-      frequency (outline), matching the TD and RF detail mastheads so
-      all three categories carry the same two-pill rhythm at the top.
-      Lifecycle is NOT repeated here — it lives on the MetaRail below
-      as a first-class dimension, and a masthead pill would duplicate
-      the same information the reader sees immediately after. */}
   <Fragment slot="header-stamp">
-    <Tag label={`Severity ${entry.severity}`} variant={severityPillVariant} size="sm" />
-    {entry.frequency && <Tag label={`Freq ${entry.frequency}`} variant="outline" size="sm" />}
+    <Tag label={`Severity ${entry.severity}`} variant={severityVariant} size="sm" />
+    {entry.frequency && <Tag label={`Frequency ${entry.frequency}`} variant="yellow" size="sm" />}
   </Fragment>
 
-  {/* Local navigation rail (sticky on desktop, collapsible on mobile) */}
-  <Fragment slot="nav-rail">
-    <SectionIndex items={sections} eyebrow="In this entry" />
+  <Fragment slot="entry-nav">
+    <nav class="fm-entry-nav" aria-label="Sections in this entry">
+      {sections.map((section) => (
+        <a href={`#${section.id}`}><span>{section.number}</span>{section.label}</a>
+      ))}
+    </nav>
   </Fragment>
 
-  {/* 1. Snapshot metadata rail — the severity cell is filled with its own
-         ramp color so a reader's eye sees the same hue as the landing-grid
-         card and the masthead pill. Each ordinal attribute also carries a
-         rising-bar indicator computed from the shared scales (same ladders
-         used on the FM landing "reading guide" cards). Lifecycle is left
-         bar-less because it is a list of stage names, not an ordinal. */}
-  <MetaRail
-    items={[
-      {
-        label: "Severity",
-        value: entry.severity,
-        severity: entry.severity,
-        scale: barCounts(SEVERITY_SCALE, entry.severity),
-      },
-      {
-        label: "Frequency",
-        value: entry.frequency,
-        /* "increasing" is a trajectory, not a ladder position — render
-           it as a trend arrow instead of bars. Everything else uses
-           the 5-step ladder. */
-        ...(isFrequencyTrend(entry.frequency)
-          ? { trend: "increasing" as const }
-          : { scale: barCounts(FREQUENCY_SCALE, entry.frequency) }),
-      },
-      { label: "Lifecycle", value: entry.lifecycleStages },
-      {
-        label: "Recovery",
-        value: entry.recoveryDifficulty,
-        scale: barCounts(RECOVERY_SCALE, entry.recoveryDifficulty),
-      },
-      {
-        label: "Confidence",
-        value: entry.patternConfidence,
-        scale: barCounts(CONFIDENCE_SCALE, entry.patternConfidence),
-      },
-    ]}
-  />
+  <section class="fm-orientation" aria-label="Entry orientation">
+    <dl class="fm-facts">
+      <div class="fm-facts__severity"><dt>Severity</dt><dd>{entry.severity}</dd></div>
+      <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>
+      <div><dt>Lifecycle</dt><dd>{entry.lifecycleStages.join(" · ")}</dd></div>
+      <div><dt>Recovery</dt><dd>{entry.recoveryDifficulty}</dd></div>
+      <div><dt>Confidence</dt><dd>{entry.patternConfidence}</dd></div>
+    </dl>
 
-  {/* 2. AT A GLANCE — shared blue-fill identity panel. See
-      `@/components/AtAGlance.astro` for the visual contract; this page
-      just passes the FM-specific identity fields. Empty rows are
-      silently dropped by the component, so no outer guard is needed. */}
-  <AtAGlance
-    refCode={refCode}
-    rows={[
-      { label: "Also known as",     value: entry.alternativeNames },
-      { label: "First noticed by",  value: entry.whoNoticesFirst },
-      { label: "Mistaken for",      value: entry.mistakenFor },
-      { label: "Often mistaken as", value: entry.oftenMistakenAs },
-    ]}
-  />
-
-  {/* "Why it looks healthy" — the external, scannable recognition
-      axis. Sits directly below AT-A-GLANCE because it belongs to
-      identity / recognition, not to diagnosis. Rendered with the
-      boxed LabeledList variant so it reads as part of the same
-      identity strip as the blue glance panel above. Only renders
-      when populated — missing fields degrade silently. */}
-  {hasLooksHealthy && (
-    <div class="fm-looks-healthy">
-      <LabeledList
-        variant="boxed"
-        label="Why it looks healthy"
-        caption="Concrete external tells that make the pattern read as responsible behavior."
-        items={capItems(entry.looksHealthyBecause)}
-      />
-    </div>
-  )}
-
-  {/* 3. What it is — definition
-        Blast radius is rendered NOT as a serif note inside the section
-        header (where it disappears as a quiet caption) but as a stamped
-        operational strip beneath it: framed, FM-wash-fill, label divided
-        from chips by a vertical rule. Same tabloid vocabulary as the
-        intervention strip and the at-a-glance panel, so the reader sees
-        "how far does this damage reach?" as a first-class scope marker
-        before the definition prose. */}
-  <SectionHeader
-    id="sec-definition"
-    step={stepFor("sec-definition")}
-    eyebrow="Definition"
-    title="What it is"
-  />
-  {entry.blastRadius && entry.blastRadius.length > 0 && (
-    <p class="fm-blast" aria-label="Blast radius">
-      <span class="fm-blast__label">Blast radius</span>
-      <span class="fm-blast__chips">
-        {entry.blastRadius.map((scope, i) => (
-          <>
-            {i > 0 && <span class="fm-blast__sep" aria-hidden="true">·</span>}
-            <span class="fm-blast__chip">{scope}</span>
-          </>
-        ))}
-      </span>
-    </p>
-  )}
-  <p class="fm-prose">{capFirst(entry.whatItIs)}</p>
-
-  {/* 4. Story arc — the canonical four-beat narrative */}
-  <SectionHeader
-    id="sec-arc"
-    step={stepFor("sec-arc")}
-    eyebrow="How it unfolds"
-    title="The arc of the pattern"
-  />
-  {/* Story arc as a row ledger.
-
-      Grammar pass: the arc previously prefixed each beat with a
-      filled-black roman-numeral plate (i / ii / iii / iv). The
-      numerals didn't encode anything the labels don't already say
-      — `Starts → Feels reasonable because → Escalates → Ends`
-      carries the order semantically — so the badges read as
-      decorative chrome and gave the section its own private
-      grammar. The arc is now a Type-A row ledger sharing the same
-      skeleton as Notes from practice (§09) and Easy-to-confuse-with
-      (§07): 3px-framed panel, 2px row dividers, 2-col rows
-      (label stack on the left, serif body on the right). The
-      framed panel itself stays — it groups the four beats as one
-      narrative block, which is meaningful structure. */}
-  <ol class="fm-arc">
-    <li class="fm-arc__beat">
-      <p class="nsb-eyebrow fm-arc__code">Starts</p>
-      <p class="fm-prose">{capFirst(entry.starts)}</p>
-    </li>
-    <li class="fm-arc__beat">
-      <p class="nsb-eyebrow fm-arc__code">Feels reasonable because</p>
-      <p class="fm-prose">{capFirst(entry.feelsReasonableBecause)}</p>
-    </li>
-    <li class="fm-arc__beat">
-      <p class="nsb-eyebrow fm-arc__code">Escalates</p>
-      <p class="fm-prose">{capFirst(entry.escalates)}</p>
-    </li>
-    <li class="fm-arc__beat">
-      <p class="nsb-eyebrow fm-arc__code">Ends</p>
-      <p class="fm-prose">{capFirst(entry.ends)}</p>
-    </li>
-  </ol>
-
-  {/* 5. Warning signs by stage */}
-  <SectionHeader
-    id="sec-recognition"
-    step={stepFor("sec-recognition")}
-    eyebrow="Recognition"
-    title="Warning signs by stage"
-    note="Observable signals as the pattern progresses."
-  />
-  <WarningSignsByStage warningSigns={warningSignsCapped} />
-
-  {/* 6. Why it happens */}
-  <SectionHeader
-    id="sec-causes"
-    step={stepFor("sec-causes")}
-    eyebrow="Root causes"
-    title="Why it happens"
-  />
-  <ul class="fm-list">
-    {capItems(entry.whyItHappens).map((item) => <li>{item}</li>)}
-  </ul>
-
-  {/* 7. Response — immediate + structural + what not to do */}
-  <SectionHeader
-    id="sec-response"
-    step={stepFor("sec-response")}
-    eyebrow="Response"
-    title="What to do"
-    note="Immediate triage first, then structural fixes."
-  />
-
-  {/* Intervention strip — three short, pattern-specific cells above
-      the generic action lists. Exists to make this section feel like
-      intervention guidance (one move, one trade-off, one trap) rather
-      than another bag of advice. Each cell renders only when its
-      field is populated; the strip itself renders only if at least
-      one of the three is present. Visually matches the `.fm-response`
-      3-cell grid so the two blocks read as a stacked pair. */}
-  {hasInterventionStrip && (
-    <div class="fm-intervention" aria-label="Intervention">
-      {entry.firstMove && (
-        <div class="fm-intervention__cell">
-          <p class="nsb-eyebrow fm-intervention__label">First move</p>
-          <p class="fm-intervention__body">{capFirst(entry.firstMove)}</p>
-        </div>
+    <div class="fm-identity">
+      {entry.alternativeNames && entry.alternativeNames.length > 0 && (
+        <div><span>Also known as</span><p>{entry.alternativeNames.join(" · ")}</p></div>
       )}
-      {entry.hardTradeoff && (
-        <div class="fm-intervention__cell">
-          <p class="nsb-eyebrow fm-intervention__label">Hard trade-off</p>
-          <p class="fm-intervention__body">{capFirst(entry.hardTradeoff)}</p>
-        </div>
+      {entry.whoNoticesFirst && entry.whoNoticesFirst.length > 0 && (
+        <div><span>First noticed by</span><p>{entry.whoNoticesFirst.join(" · ")}</p></div>
       )}
-      {entry.recoveryTrap && (
-        <div class="fm-intervention__cell fm-intervention__cell--warn">
-          <p class="nsb-eyebrow fm-intervention__label">Recovery trap</p>
-          <p class="fm-intervention__body">{capFirst(entry.recoveryTrap)}</p>
-        </div>
-      )}
+      {entry.mistakenFor && <div><span>Mistaken for</span><p>{entry.mistakenFor}</p></div>}
+      {entry.oftenMistakenAs && <div><span>Often presented as</span><p>{entry.oftenMistakenAs}</p></div>}
     </div>
-  )}
 
-  <div class="fm-response">
-    <div class="fm-response__col">
-      <p class="nsb-eyebrow">Immediate actions</p>
-      <ul class="fm-list">
-        {capItems(entry.immediateActions).map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
-    <div class="fm-response__col">
-      <p class="nsb-eyebrow">Structural fixes</p>
-      <ul class="fm-list">
-        {capItems(entry.structuralFixes).map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
-    {entry.whatNotToDo && entry.whatNotToDo.length > 0 && (
-      <div class="fm-response__col fm-response__col--warn">
-        <p class="nsb-eyebrow">What not to do</p>
-        <ul class="fm-list fm-list--strike">
-          {capItems(entry.whatNotToDo).map((item) => <li>{item}</li>)}
-        </ul>
-      </div>
+    {hasLooksHealthy && (
+      <section class="fm-healthy">
+        <header><span>Recognition note</span><h2>Why it looks healthy</h2></header>
+        <ul>{capItems(entry.looksHealthyBecause).map((item) => <li>{item}</li>)}</ul>
+      </section>
     )}
-  </div>
+  </section>
 
-  {/* 8. AI impact */}
-  {hasAiBlock && (
-    <>
-      <SectionHeader
-        id="sec-ai"
-        step={stepFor("sec-ai")}
-        eyebrow="AI impact"
-        title="How AI distorts this pattern"
-        note="Where AI-assisted workflows accelerate, hide, or help with this failure mode."
-      />
-      {/* AI section — unified site-wide treatment: two boxed
-          LabeledLists side-by-side with equal row heights + blue-
-          serif synthesis band below. See docs/launch-readiness.md
-          §1 (shared primitives). `--equal` aligns the bottom edges
-          of the two boxes even when one list is longer than the
-          other. */}
-      <div class="nsb-two-col nsb-two-col--equal">
-        <LabeledList
-          variant="boxed"
-          label="AI can help with"
-          items={capItems(entry.aiCanHelpWith)}
-        />
-        <LabeledList
-          variant="boxed"
-          label="AI can make worse by"
-          items={capItems(entry.aiCanMakeWorseBy)}
-        />
-      </div>
-      {entry.aiFalseConfidence && (
-        /* Pattern-specific false-confidence warning. Red variant
-           because this is a warning (the specific illusion AI
-           creates inside this particular pattern), distinct from
-           the blue synthesis below which is the editorial
-           takeaway. The two bands are intentionally sequenced
-           warning → synthesis, not synthesis → warning, so a
-           reader sees the caution before the summary. */
-        <CalloutBand label="AI false confidence" variant="red" quiet>
-          <p>{capFirst(entry.aiFalseConfidence)}</p>
-        </CalloutBand>
+  <section class="fm-stage-section" id="definition">
+    <header class="fm-stage-section__head">
+      <span>{numberFor("definition")} · Definition</span>
+      <h2>What it is</h2>
+    </header>
+    {entry.blastRadius && entry.blastRadius.length > 0 && (
+      <dl class="fm-inline-fact"><dt>Blast radius</dt><dd>{entry.blastRadius.join(" · ")}</dd></dl>
+    )}
+    <p class="fm-lede">{capFirst(entry.whatItIs)}</p>
+  </section>
+
+  <section class="fm-stage-section" id="arc">
+    <header class="fm-stage-section__head">
+      <span>{numberFor("arc")} · How it unfolds</span>
+      <h2>The arc of the pattern</h2>
+    </header>
+    <ol class="fm-arc">
+      <li><span>01</span><div><h3>Starts</h3><p>{capFirst(entry.starts)}</p></div></li>
+      <li><span>02</span><div><h3>Feels reasonable because</h3><p>{capFirst(entry.feelsReasonableBecause)}</p></div></li>
+      <li><span>03</span><div><h3>Escalates</h3><p>{capFirst(entry.escalates)}</p></div></li>
+      <li><span>04</span><div><h3>Ends</h3><p>{capFirst(entry.ends)}</p></div></li>
+    </ol>
+  </section>
+
+  <section class="fm-stage-section" id="recognition">
+    <header class="fm-stage-section__head">
+      <span>{numberFor("recognition")} · Recognition</span>
+      <h2>Warning signs by stage</h2>
+      <p>Observable signals as the pattern progresses.</p>
+    </header>
+    <div class="fm-warning-stages">
+      {[
+        { number: "01", label: "Early", note: "The pattern still sounds responsible", items: entry.warningSigns.early },
+        { number: "02", label: "Mid", note: "Parallel work becomes normal", items: entry.warningSigns.mid },
+        { number: "03", label: "Late", note: "The landing zone disappears", items: entry.warningSigns.late },
+      ].map((stage, index) => (
+        <section class:list={["fm-warning-stage", `fm-warning-stage--${index + 1}`]}>
+          <header><span>{stage.number}</span><div><h3>{stage.label}</h3><p>{stage.note}</p></div></header>
+          <ul>{capItems(stage.items).map((item) => <li>{item}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="fm-stage-section" id="causes">
+    <header class="fm-stage-section__head">
+      <span>{numberFor("causes")} · Root causes</span>
+      <h2>Why it happens</h2>
+    </header>
+    <ul class="fm-plain-list">{capItems(entry.whyItHappens).map((item) => <li>{item}</li>)}</ul>
+  </section>
+
+  <section class="fm-stage-section fm-stage-section--response" id="response">
+    <header class="fm-stage-section__head">
+      <span>{numberFor("response")} · Response</span>
+      <h2>What to do</h2>
+      <p>Immediate triage first, then structural fixes.</p>
+    </header>
+
+    {hasIntervention && (
+      <dl class="fm-intervention">
+        {entry.firstMove && <div class="fm-intervention__first"><dt>First move</dt><dd>{capFirst(entry.firstMove)}</dd></div>}
+        {entry.hardTradeoff && <div><dt>Hard trade-off</dt><dd>{capFirst(entry.hardTradeoff)}</dd></div>}
+        {entry.recoveryTrap && <div class="fm-intervention__trap"><dt>Recovery trap</dt><dd>{capFirst(entry.recoveryTrap)}</dd></div>}
+      </dl>
+    )}
+
+    <div class="fm-response-grid">
+      <section><h3>Immediate actions</h3><ol>{capItems(entry.immediateActions).map((item) => <li>{item}</li>)}</ol></section>
+      <section><h3>Structural fixes</h3><ol>{capItems(entry.structuralFixes).map((item) => <li>{item}</li>)}</ol></section>
+      {entry.whatNotToDo && entry.whatNotToDo.length > 0 && (
+        <section class="fm-response-grid__avoid"><h3>What not to do</h3><ul>{capItems(entry.whatNotToDo).map((item) => <li>{item}</li>)}</ul></section>
       )}
-      {entry.aiSpecificNotes && (
-        /* Blue serif synthesis band — matches TD and RF. Site-wide
-           visual vocabulary: yellow = heuristic / imperative takeaway,
-           blue = synthesis / summary position. aiSpecificNotes is the
-           editorial synthesis of the two AI-effect lists above, so it
-           belongs in the blue-serif treatment, not the yellow one. */
-        <CalloutBand label="AI synthesis" variant="blue" serif>
-          <p>{capFirst(entry.aiSpecificNotes)}</p>
-        </CalloutBand>
-      )}
-    </>
-  )}
+    </div>
+  </section>
 
-  {/* 9. Relationships — causal (FM internal) and related (cross-category) */}
-  <SectionHeader
-    id="sec-relationships"
-    step={stepFor("sec-relationships")}
-    eyebrow="Relationships"
-    title="Connected patterns"
-    note="Causal flows inside Failure Modes, and related entries across the site."
-  />
-
-  {/* "Easy to confuse with" — recognition-boundary panel. Distinct
-      from `oftenLeadsTo` / `oftenCausedBy` (causal) and from the
-      cross-category related-entry grid (adjacency). This block is
-      specifically about disambiguation: nearby patterns + one-line
-      distinctions. Rendered at the TOP of the Relationships section
-      so a reader who still isn't sure "am I looking at the right
-      pattern?" reaches this before the cross-reference links. When
-      a pattern name resolves to a real FM slug, the cell links to
-      that detail page and shows its refCode pill; free-phrase
-      patterns render as italic-serif plain text. */}
-  {hasEasilyConfused && (
-    <section class="fm-confused" aria-label="Easy to confuse with">
-      <header class="fm-confused__head">
-        <h3 class="fm-confused__title">Easy to confuse with</h3>
-        <p class="fm-confused__note">
-          Nearby patterns and how this one differs.
-        </p>
+  {hasAi && (
+    <section class="fm-stage-section" id="ai">
+      <header class="fm-stage-section__head">
+        <span>{numberFor("ai")} · AI impact</span>
+        <h2>How AI distorts this pattern</h2>
+        <p>Where AI-assisted workflows accelerate, hide, or help with this failure mode.</p>
       </header>
-      <ul class="fm-confused__list">
-        {easilyConfusedResolved.map((item) => (
-          <li class="fm-confused__item">
-            <div class="fm-confused__pattern">
-              {item.ref ? (
-                <a class="fm-confused__link" href={item.ref.href}>
-                  <span class="fm-confused__ref">{item.ref.refCode}</span>
-                  <span class="fm-confused__name">{item.ref.title}</span>
-                </a>
-              ) : (
-                /* Free-phrase fallback — the `easilyConfusedWith[].pattern`
-                   field is intentionally polymorphic: either a FM slug
-                   (renders as a real link + refCode pill above) OR a short
-                   human phrase for an adjacent concept that isn't itself
-                   a failure mode (most often the "healthy twin" the FM is
-                   mistaken for, e.g. "regular refactoring work" next to
-                   the friendly rewrite). The small muted eyebrow here
-                   makes the distinction explicit so a reader never has
-                   to wonder whether a free phrase is a broken link. */
-                <span class="fm-confused__concept">
-                  <span class="fm-confused__concept-eyebrow">Adjacent concept</span>
-                  <span class="fm-confused__phrase">{capFirst(item.raw)}</span>
-                </span>
-              )}
-            </div>
-            <p class="fm-confused__distinction">{capFirst(item.distinction)}</p>
-          </li>
-        ))}
-      </ul>
+      <div class="fm-ai-grid">
+        {entry.aiCanHelpWith && entry.aiCanHelpWith.length > 0 && (
+          <section><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>
+        )}
+        {entry.aiCanMakeWorseBy && entry.aiCanMakeWorseBy.length > 0 && (
+          <section><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>
+        )}
+      </div>
+      {entry.aiFalseConfidence && <aside class="fm-ai-warning"><strong>AI false confidence</strong><p>{capFirst(entry.aiFalseConfidence)}</p></aside>}
+      {entry.aiSpecificNotes && <aside class="fm-ai-position"><strong>AI synthesis</strong><p>{capFirst(entry.aiSpecificNotes)}</p></aside>}
     </section>
   )}
 
-  <div class="nsb-two-col nsb-two-col--equal">
-    <RelatedEntries
-      eyebrow="Often leads to"
-      title="Often leads to"
-      refs={entry.oftenLeadsTo}
-      expectCategory="FM"
-      dense
-    />
-    <RelatedEntries
-      eyebrow="Often caused by"
-      title="Often caused by"
-      refs={entry.oftenCausedBy}
-      expectCategory="FM"
-      dense
-    />
-    <RelatedEntries
-      eyebrow="Related red flags"
-      title="Related red flags"
-      refs={entry.relatedRedFlags}
-      expectCategory="RF"
-      dense
-    />
-    <RelatedEntries
-      eyebrow="Related tech decisions"
-      title="Related tech decisions"
-      refs={entry.relatedTechDecisions}
-      expectCategory="TD"
-      dense
-    />
-    <RelatedEntries
-      eyebrow="Related playbooks"
-      title="Related playbooks"
-      refs={entry.relatedPlaybooks}
-      expectCategory="EP"
-      dense
-    />
-    {entry.relatedFailureModes && entry.relatedFailureModes.length > 0 && (
-      <RelatedEntries
-        eyebrow="Also see"
-        title="Also see"
-        refs={entry.relatedFailureModes}
-        expectCategory="FM"
-        dense
-      />
+  <section class="fm-stage-section" id="relationships">
+    <header class="fm-stage-section__head">
+      <span>{numberFor("relationships")} · Relationships</span>
+      <h2>Connected patterns</h2>
+      <p>Causal flows inside Failure Modes, and related entries across the site.</p>
+    </header>
+
+    {hasConfused && (
+      <section class="fm-confused">
+        <h3>Easy to confuse with</h3>
+        <div>
+          {confusedPatterns.map((item) => (
+            <article>
+              <h4>{item.ref ? <a href={item.ref.href}><span>{item.ref.refCode}</span>{item.ref.title}</a> : capFirst(item.pattern)}</h4>
+              <p>{capFirst(item.distinction)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     )}
-  </div>
 
-  {/* Heard in the wild — the entry's voice / recognition moment.
-      Holds commonQuote + whoSaysThis. One deliberate editorial beat on the
-      page; tabloid-adjacent but still serious. */}
+    <div class="fm-relationships">
+      {relationshipGroups.map((group) => (
+        <section>
+          <h3>{group.label}</h3>
+          <ul>
+            {group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}
+            {group.unresolved.map((item) => <li class="fm-relationships__pending">{pretty(item)} <small>pending</small></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
   {hasVoice && (
-    <>
-      <SectionHeader
-        id="sec-voice"
-        step={stepFor("sec-voice")}
-        eyebrow="Heard in the wild"
-        title="What it sounds like"
-        note="The phrase that signals the pattern is about to start, and who tends to say it."
-      />
-      <HeardInTheWild
-        quote={capFirst(entry.commonQuote)}
-        attribution={entry.whoSaysThis}
-      />
-    </>
+    <section class="fm-stage-section" id="voice">
+      <header class="fm-stage-section__head">
+        <span>{numberFor("voice")} · Heard in the wild</span>
+        <h2>What it sounds like</h2>
+      </header>
+      <blockquote class="fm-quote"><p>“{entry.commonQuote}”</p>{entry.whoSaysThis && <cite>{entry.whoSaysThis}</cite>}</blockquote>
+    </section>
   )}
 
-  {/* Notes from practice — hard-won practical annotations.
-      Holds bestMomentToIntervene + counterMove + falsePositive. Typed field-
-      manual register, not quote content. The internal section id and the
-      component class prefix (`fm-ops`) keep their original names so that
-      in-page anchors, scroll-spy, and existing CSS selectors aren't broken
-      by the editorial rename. */}
-  {hasOperatorNotes && (
-    <>
-      <SectionHeader
-        id="sec-operator-notes"
-        step={stepFor("sec-operator-notes")}
-        eyebrow="Notes from practice"
-        title="What experienced people notice"
-        note="Annotations from engineers who have worked this pattern before."
-      />
-      {/* `quiet` opts this panel into the page-wide Type-A row-ledger
-          family (same skeleton as §02 Arc and §07 Easy-to-confuse-
-          with). It drops the filled-black title bar (which duplicated
-          the SectionHeader above) and the per-row 01/02/03 step
-          badges (decorative — three labeled axes, not an ordered
-          sequence). TD's detail page does not pass `quiet`, so its
-          rendering is unchanged. */}
-      <OperatorNotes
-        quiet
-        items={[
-          {
-            label: "Best moment",
-            hint: "When intervention actually changes the trajectory.",
-            body: capFirst(entry.bestMomentToIntervene),
-          },
-          {
-            label: "Counter move",
-            hint: "The specific action that breaks the pattern.",
-            body: capFirst(entry.counterMove),
-          },
-          {
-            label: "False positive",
-            hint: "When this pattern is actually the correct call.",
-            body: capFirst(entry.falsePositive),
-          },
-        ]}
-      />
-    </>
+  {hasPractice && (
+    <section class="fm-stage-section" id="practice">
+      <header class="fm-stage-section__head">
+        <span>{numberFor("practice")} · Notes from practice</span>
+        <h2>What experienced people notice</h2>
+      </header>
+      <dl class="fm-practice">
+        {entry.bestMomentToIntervene && <div><dt>Best moment</dt><dd>{capFirst(entry.bestMomentToIntervene)}</dd></div>}
+        {entry.counterMove && <div><dt>Counter move</dt><dd>{capFirst(entry.counterMove)}</dd></div>}
+        {entry.falsePositive && <div><dt>False positive</dt><dd>{capFirst(entry.falsePositive)}</dd></div>}
+      </dl>
+    </section>
   )}
-</DetailLayout>
+
+  <footer class="fm-stage-end"><span>{refCode} · End of entry</span><a href="/failure-modes">All failure modes →</a></footer>
+</FailureModeLayout>
 
 <style>
-  /* =====================================================================
-     TABLOID BODY STYLES FOR THE FM DETAIL PAGE
-     --------------------------------------------------------------------- */
+  .fm-entry-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--color-label); }
+  .fm-entry-nav a { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-3); background: #171719; color: var(--color-surface); font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 750; text-decoration: none; }
+  .fm-entry-nav a:hover { background: var(--accent-current-deep); }
+  .fm-entry-nav span { font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-yellow); }
+  .fm-orientation { background: var(--color-surface); }
+  .fm-facts { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; border-bottom: 3px solid var(--color-frame); }
+  .fm-facts div { min-width: 0; padding: var(--space-4); border-right: 1px solid var(--color-rule); }
+  .fm-facts div:last-child { border-right: 0; }
+  .fm-facts dt, .fm-identity span, .fm-inline-fact dt, .fm-intervention dt, .fm-practice dt { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-label); }
+  .fm-facts dd { margin: var(--space-1) 0 0; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 800; text-transform: uppercase; }
+  .fm-facts__severity { background: var(--color-paper-alt); }
+  .fm-facts__severity dd { color: var(--color-red-deep); }
+  .fm-identity { display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 3px solid var(--color-frame); }
+  .fm-identity > div { padding: var(--space-4) var(--space-6); border-right: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+  .fm-identity > div:nth-child(2n) { border-right: 0; }
+  .fm-identity p { margin: var(--space-1) 0 0; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 650; }
+  .fm-healthy { display: grid; grid-template-columns: 15rem 1fr; gap: var(--space-6); padding: var(--space-6); border-bottom: 3px solid var(--color-frame); }
+  .fm-healthy header > span, .fm-stage-section__head > span { display: block; margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-current-deep); }
+  .fm-healthy h2 { margin: 0; font-size: var(--text-xl); font-weight: 900; }
+  .fm-healthy ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-6); margin: 0; list-style: none; }
+  .fm-healthy li { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); line-height: 1.5; }
+  .fm-stage-section { padding: var(--space-8); border-bottom: 3px solid var(--color-frame); scroll-margin-top: var(--space-5); }
+  .fm-stage-section__head { margin-bottom: var(--space-6); }
+  .fm-stage-section__head h2 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 0.95; letter-spacing: -0.05em; font-weight: 950; }
+  .fm-stage-section__head > p { max-width: 38rem; margin: var(--space-3) 0 0; color: var(--color-ink-soft); }
+  .fm-inline-fact { display: inline-flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-3); border-left: 4px solid var(--accent-current); background: var(--accent-current-wash); }
+  .fm-inline-fact dd { margin: 0; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 750; text-transform: uppercase; }
+  .fm-lede { max-width: 44rem; margin: 0; font-size: 1.25rem; line-height: 1.65; }
+  .fm-arc { margin: 0; list-style: none; }
+  .fm-arc li { position: relative; display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-5); padding-bottom: var(--space-6); }
+  .fm-arc li:not(:last-child)::before { content: ""; position: absolute; left: 1.35rem; top: 2.7rem; bottom: 0.2rem; border-left: 3px solid var(--color-rule-strong); }
+  .fm-arc > li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: var(--color-frame); color: var(--color-yellow); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 900; }
+  .fm-arc h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); font-weight: 900; }
+  .fm-arc p { max-width: 44rem; margin: 0; font-size: 1.08rem; line-height: 1.6; }
+  .fm-warning-stage { padding: var(--space-5) 0; border-top: 3px solid var(--color-frame); }
+  .fm-warning-stage--2 { border-color: #c48c18; }
+  .fm-warning-stage--3 { border-color: var(--color-red); }
+  .fm-warning-stage header { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); align-items: baseline; }
+  .fm-warning-stage header > span { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 900; color: var(--color-ink-faint); }
+  .fm-warning-stage h3 { display: inline; margin: 0; font-size: var(--text-xl); font-weight: 900; }
+  .fm-warning-stage header p { display: inline; margin: 0 0 0 var(--space-3); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-ink-soft); }
+  .fm-warning-stage ul { margin: var(--space-3) 0 0 4rem; }
+  .fm-warning-stage li { margin-bottom: var(--space-2); }
+  .fm-plain-list { max-width: 44rem; margin: 0; list-style: none; }
+  .fm-plain-list li { position: relative; padding: var(--space-3) 0 var(--space-3) var(--space-5); border-top: 1px solid var(--color-rule); }
+  .fm-plain-list li::before { content: "—"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
+  .fm-stage-section--response { background: var(--color-surface); }
+  .fm-intervention { margin: 0 0 var(--space-7); }
+  .fm-intervention div { display: grid; grid-template-columns: 11rem 1fr; gap: var(--space-5); padding: var(--space-4); border-top: 1px solid var(--color-rule); }
+  .fm-intervention dd { margin: 0; line-height: 1.55; }
+  .fm-intervention__first { background: var(--color-yellow); border-top: 0 !important; }
+  .fm-intervention__first dd { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 850; line-height: 1.35; }
+  .fm-intervention__trap { border-left: 5px solid var(--color-red); background: var(--color-red-soft); }
+  .fm-response-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .fm-response-grid section { padding-top: var(--space-3); border-top: 3px solid var(--color-frame); }
+  .fm-response-grid h3, .fm-ai-grid h3, .fm-confused h3, .fm-relationships h3 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
+  .fm-response-grid ol, .fm-response-grid ul { margin-bottom: 0; }
+  .fm-response-grid li { margin-bottom: var(--space-2); }
+  .fm-response-grid__avoid { padding: var(--space-4) !important; border-top: 0 !important; border-left: 5px solid var(--color-red); background: var(--color-red-soft); }
+  .fm-ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .fm-ai-grid section { padding-top: var(--space-3); border-top: 3px solid var(--color-frame); }
+  .fm-ai-grid li { margin-bottom: var(--space-2); }
+  .fm-ai-warning, .fm-ai-position { margin-top: var(--space-5); padding: var(--space-4); }
+  .fm-ai-warning { border-left: 5px solid var(--color-red); background: var(--color-red-soft); }
+  .fm-ai-position { border-left: 5px solid var(--color-blue); background: var(--color-blue-soft); }
+  .fm-ai-warning strong, .fm-ai-position strong { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .fm-ai-warning p, .fm-ai-position p { margin: var(--space-2) 0 0; }
+  .fm-confused { margin-bottom: var(--space-7); }
+  .fm-confused > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .fm-confused article { padding-top: var(--space-3); border-top: 2px solid var(--color-frame); }
+  .fm-confused h4 { margin: 0 0 var(--space-2); font-size: var(--text-base); font-weight: 850; }
+  .fm-confused h4 a { display: flex; gap: var(--space-2); }
+  .fm-confused h4 span { font-family: var(--font-mono); font-size: 0.62rem; color: var(--accent-current-deep); }
+  .fm-confused p { margin: 0; line-height: 1.5; }
+  .fm-relationships { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .fm-relationships section { min-width: 0; }
+  .fm-relationships ul { margin: 0; list-style: none; }
+  .fm-relationships li { padding: var(--space-2) 0; border-top: 1px solid var(--color-rule); font-family: var(--font-sans); font-size: var(--text-sm); }
+  .fm-relationships a { display: flex; gap: var(--space-2); font-weight: 700; }
+  .fm-relationships a span { flex: 0 0 auto; font-family: var(--font-mono); font-size: 0.62rem; color: var(--accent-current-deep); }
+  .fm-relationships__pending { color: var(--color-ink-soft); }
+  .fm-relationships small { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; }
+  .fm-quote { margin: 0; padding: var(--space-7); background: var(--color-frame); color: var(--color-surface); }
+  .fm-quote p { margin: 0; font-size: clamp(2rem, 6vw, 4rem); font-style: italic; line-height: 1.1; }
+  .fm-quote cite { display: block; margin-top: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); font-style: normal; text-transform: uppercase; color: var(--color-yellow); }
+  .fm-practice { margin: 0; }
+  .fm-practice div { display: grid; grid-template-columns: 12rem 1fr; gap: var(--space-5); padding: var(--space-4) 0; border-top: 1px solid var(--color-rule); }
+  .fm-practice dd { margin: 0; line-height: 1.55; }
+  .fm-stage-end { display: flex; justify-content: space-between; gap: var(--space-5); padding: var(--space-5) var(--space-8); background: var(--accent-current-deep); color: var(--color-surface); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .fm-stage-end a { color: var(--color-surface); }
 
-  /* AT A GLANCE blue panel moved to `@/components/AtAGlance.astro`
-     (shared with TD and RF). The component owns all `nsb-glance__*`
-     styles; no FM-local CSS is needed for that block. */
-
-  /* ---- Blast radius stamp ----------------------------------------
-     A framed operational strip that names which scopes the pattern
-     damages. Sits between the "What it is" section header and the
-     definition prose. The visual contract:
-       · 2px black frame on FM-wash background (the same wash used by
-         the AtAGlance panel and the looks-healthy box, so the strip
-         reads as part of the FM identity system, not a one-off chip).
-       · Inline-flex so the strip is exactly as wide as its content,
-         not a full-width band. A full-width band would compete with
-         the section header's rule above it.
-       · "BLAST RADIUS" label in heavy uppercase sans, separated from
-         the chips by a 2px vertical black rule (matches the heavy
-         frame so the divider reads as part of the same stamp).
-       · Each scope rendered as a small uppercase chip; chips dot-
-         separated to signal "list of dimensions", not a hierarchy. */
-  .fm-blast {
-    display: inline-flex;
-    align-items: stretch;
-    gap: 0;
-    margin: var(--space-3) 0 0 0;
-    padding: 0;
-    border: 2px solid var(--color-frame);
-    background: var(--accent-fm-wash);
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    line-height: 1;
-  }
-  .fm-blast__label {
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 12px;
-    background: var(--color-frame);
-    color: var(--color-yellow);
-    font-weight: 900;
-  }
-  .fm-blast__chips {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px 12px;
-    color: var(--color-ink);
-    font-weight: 800;
-  }
-  .fm-blast__chip {
-    color: var(--color-ink);
-  }
-  .fm-blast__sep {
-    color: var(--accent-fm);
-    font-weight: 900;
-  }
-  @media (max-width: 540px) {
-    .fm-blast {
-      /* On narrow widths the strip becomes its own row so a long
-         blast list can wrap without colliding with the section
-         header's step badge above. */
-      display: flex;
-      width: 100%;
-    }
-    .fm-blast__chips {
-      flex: 1 1 auto;
-    }
-  }
-
-  /* ---- prose body text in sections --------------------------------
-     Short reference-style paragraphs (1–3 sentences). NO `max-width`
-     cap here — the detail content column is ~800px, and any prose
-     cap narrower than that (previously 70ch ≈ 595px) produced the
-     "disciplined migration strategy." style dangling last line we
-     kept trying to balance away. With the cap removed the sentence
-     fits naturally inside its column and `text-wrap: balance` can
-     actually work. `pretty` stays as a fallback for older browsers. */
-  .fm-prose {
-    font-family: var(--font-serif);
-    font-size: var(--text-md);
-    line-height: var(--leading-relaxed);
-    color: var(--color-ink);
-    margin: var(--space-4) 0 0 0;
-    text-wrap: pretty;
-  }
-  @supports (text-wrap: balance) {
-    .fm-prose { text-wrap: balance; }
-  }
-
-  /* ---- Story arc — 2×2 box grid.
-     Four beats laid out as a 2×2 grid inside one black-bordered
-     panel. Each cell is a card with the stage label as an eyebrow
-     at the top and the serif body below. Reading order is the
-     CSS source order: top-left → top-right → bottom-left →
-     bottom-right (Starts / Feels reasonable / Escalates / Ends),
-     which matches the natural left-to-right then top-to-bottom
-     scan and reflects the canonical narrative progression.
-
-     Grammar-pass note: this previously rendered as four full-width
-     rows with a filled-black roman-numeral plate per row. The
-     numerals were purely decorative — the four labels already
-     encode the order semantically — so they were dropped. The
-     2×2 box layout reads more compactly than four stacked rows
-     (the two top cells balance against the two bottom cells) while
-     still reading as one framed narrative block. Below 720px the
-     grid collapses to a single column, which is just the four
-     cards stacked vertically. */
-  .fm-arc {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-5) 0 0 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border: 3px solid var(--color-frame);
-    background: var(--color-surface);
-  }
-  .fm-arc__beat {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-5);
-    /* Frame-stroke dividers between the four cells. Right border on
-       odd cells (1st and 3rd) draws the central vertical rule;
-       bottom border on the first two cells draws the central
-       horizontal rule. The border-rule helpers below collapse
-       cleanly when the grid stacks at narrow widths. */
-    border-right: 2px solid var(--color-frame);
-    border-bottom: 2px solid var(--color-frame);
-  }
-  .fm-arc__beat:nth-child(2n) { border-right: 0; }
-  .fm-arc__beat:nth-child(n + 3) { border-bottom: 0; }
-  .fm-arc__code {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    font-weight: 900;
-    color: var(--color-ink);
-  }
-  .fm-arc__beat .fm-prose {
-    margin: 0;
-    /* Slightly tighter than the page-default fm-prose so each card
-       reads as a dense narrative beat, not a freestanding paragraph.
-       Smaller than the previous row layout (1.05rem → 1rem) because
-       cells in a 2×2 grid are narrower than full-width rows. */
-    font-size: 1rem;
-    line-height: 1.45;
-  }
-  @media (max-width: 720px) {
-    .fm-arc {
-      grid-template-columns: 1fr;
-    }
-    /* In single-column mode the right-border rule is meaningless;
-       restore a uniform bottom rule between cells and clear it on
-       the last one. */
-    .fm-arc__beat {
-      border-right: 0;
-      border-bottom: 2px solid var(--color-frame);
-    }
-    .fm-arc__beat:last-child { border-bottom: 0; }
-  }
-
-  /* ---- plain bulleted lists (structural fixes, root causes, etc.) -- */
-  .fm-list {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-3) 0 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .fm-list li {
-    font-family: var(--font-serif);
-    font-size: var(--text-base);
-    line-height: var(--leading-snug);
-    padding-left: 1.25rem;
-    position: relative;
-  }
-  /* Solid black square bullet — matches the tabloid frames. Sits slightly
-     higher than the text baseline so it reads as a structural block, not a
-     typographic glyph. */
-  .fm-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 7px;
-    height: 7px;
-    background: var(--color-frame);
-  }
-  /* "What not to do" list — yellow square on red background. */
-  .fm-list--strike li { color: inherit; }
-  .fm-list--strike li::before {
-    background: var(--color-yellow);
-  }
-
-  /* ---- Response columns: three framed cells, what-not-to-do in RED - */
-  .fm-response {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 0;
-    margin-top: var(--space-5);
-    border: 3px solid var(--color-frame);
-    background: var(--color-surface);
-  }
-  .fm-response__col {
-    padding: var(--space-5);
-    background: var(--color-surface);
-    border-right: 2px solid var(--color-frame);
-  }
-  .fm-response__col:last-child { border-right: 0; }
-  .fm-response__col > .nsb-eyebrow {
-    margin: 0 0 var(--space-3) 0;
-    font-family: var(--font-sans);
-    font-weight: 900;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    font-size: var(--text-xs);
-    color: var(--color-ink);
-  }
-  .fm-response__col--warn {
-    background: var(--color-red);
-    color: var(--color-surface);
-  }
-  .fm-response__col--warn > .nsb-eyebrow { color: var(--color-yellow); }
-  .fm-response__col--warn .fm-list li { color: var(--color-surface); }
+  .fm-entry-nav a:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .fm-entry-nav a:last-child:nth-child(3n + 2) { grid-column: span 2; }
   @media (max-width: 820px) {
-    .fm-response__col {
-      border-right: 0;
-      border-bottom: 2px solid var(--color-frame);
-    }
-    .fm-response__col:last-child { border-bottom: 0; }
+    .fm-entry-nav { grid-template-columns: 1fr 1fr; }
+    .fm-entry-nav a { grid-column: auto; }
+    .fm-entry-nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .fm-facts { grid-template-columns: 1fr 1fr; }
+    .fm-facts div { border-bottom: 1px solid var(--color-rule); }
+    .fm-healthy { grid-template-columns: 1fr; }
+    .fm-response-grid, .fm-confused > div, .fm-relationships { grid-template-columns: 1fr 1fr; }
   }
-
-  /* AI block — uses the shared site-wide treatment now: two boxed
-     LabeledLists via `.nsb-two-col` + blue-serif CalloutBand below.
-     No FM-specific styling. */
-
-  /* Connected Patterns uses the shared `.nsb-two-col--equal` utility
-     (see globals.css). FM tends to render more panels than TD/RF/EP
-     (oftenLeadsTo, oftenCausedBy, relatedRedFlags,
-     relatedTechDecisions, relatedPlaybooks, sometimes
-     relatedFailureModes), so the grid naturally extends to 2×3 at
-     desktop — row-alignment rules apply per row regardless. The
-     `.nsb-related` `height: 100%` child rule lives in globals.css
-     and applies here automatically. */
-
-  /* ---- "Why it looks healthy" ---------------------------------------
-     Sits directly under the AtAGlance blue panel. Top margin uses
-     space-4 (not space-5) so the two identity blocks read as one
-     tight strip — this block is a recognition-adjacent extension
-     of AT-A-GLANCE, not a new section. */
-  .fm-looks-healthy {
-    margin-top: var(--space-4);
+  @media (max-width: 620px) {
+    .fm-identity, .fm-healthy ul, .fm-response-grid, .fm-ai-grid, .fm-confused > div, .fm-relationships { grid-template-columns: 1fr; }
+    .fm-entry-nav a { flex-direction: row; gap: var(--space-3); font-size: var(--text-xs); }
+    .fm-facts div:nth-child(2n) { border-right: 0; }
+    .fm-facts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .fm-identity > div { border-right: 0; }
+    .fm-healthy, .fm-stage-section { padding: var(--space-6) var(--gutter); }
+    .fm-stage-section__head h2 { font-size: clamp(1.9rem, 9vw, 2.8rem); }
+    .fm-warning-stage header p { display: block; margin: var(--space-1) 0 0; }
+    .fm-warning-stage ul { margin-left: var(--space-5); }
+    .fm-intervention div, .fm-practice div { grid-template-columns: 1fr; gap: var(--space-2); }
+    .fm-stage-end { flex-direction: column; padding-inline: var(--gutter); }
   }
-
-  /* ---- Intervention strip ------------------------------------------
-     Three cells above the existing `.fm-response` grid. Visually
-     mirrors `.fm-response` (same 3-column frame, same cell padding)
-     so the pair reads as a stacked intervention block. Bottom is
-     flush with `.fm-response` to make the stacked relationship
-     obvious. First-move / hard-trade-off cells use surface white;
-     recovery-trap uses red (same treatment as `whatNotToDo` below)
-     because it's a warning. */
-  .fm-intervention {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 0;
-    margin-top: var(--space-5);
-    border: 3px solid var(--color-frame);
-    border-bottom: 0;
-    background: var(--color-surface);
-  }
-  .fm-intervention__cell {
-    padding: var(--space-5);
-    background: var(--color-surface);
-    border-right: 2px solid var(--color-frame);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .fm-intervention__cell:last-child { border-right: 0; }
-  .fm-intervention__label {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-weight: 900;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    font-size: var(--text-xs);
-    color: var(--color-ink);
-  }
-  .fm-intervention__body {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: var(--text-base);
-    line-height: var(--leading-snug);
-    color: var(--color-ink);
-  }
-  /* Recovery-trap cell — same warning treatment as .fm-response__col--warn
-     so the two "danger" affordances read identically across the page. */
-  .fm-intervention__cell--warn {
-    background: var(--color-red);
-    color: var(--color-surface);
-  }
-  .fm-intervention__cell--warn .fm-intervention__label { color: var(--color-yellow); }
-  .fm-intervention__cell--warn .fm-intervention__body { color: var(--color-surface); }
-  /* When the strip is followed by the response grid, remove the
-     double-border between them and re-open the strip's bottom border
-     so the two frames appear joined. */
-  .fm-intervention + .fm-response { margin-top: 0; }
-  @media (max-width: 820px) {
-    .fm-intervention__cell {
-      border-right: 0;
-      border-bottom: 2px solid var(--color-frame);
-    }
-    .fm-intervention__cell:last-child { border-bottom: 0; }
-  }
-
-  /* ---- "Easy to confuse with" --------------------------------------
-     Sits at the top of the Relationships section, above the
-     cross-reference grid. Framed panel with a black eyebrow bar
-     (same anatomy as the boxed LabeledList variant) and a clean
-     two-column row layout inside: `pattern` cell on the left,
-     `distinction` prose on the right. Falls to stacked rows below
-     720px. */
-  .fm-confused {
-    margin-top: var(--space-5);
-    border: 3px solid var(--color-frame);
-    background: var(--color-surface);
-  }
-  .fm-confused__head {
-    padding: var(--space-3) var(--space-4);
-    background: var(--color-frame);
-    color: var(--color-surface);
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    flex-wrap: wrap;
-  }
-  .fm-confused__title {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-weight: 900;
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-yellow);
-  }
-  .fm-confused__note {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.78rem;
-    line-height: var(--leading-snug);
-    color: rgba(255, 255, 255, 0.7);
-  }
-  .fm-confused__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .fm-confused__item {
-    display: grid;
-    grid-template-columns: minmax(12rem, 16rem) 1fr;
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    border-bottom: 2px solid var(--color-frame);
-    align-items: baseline;
-  }
-  .fm-confused__item:last-child { border-bottom: 0; }
-  .fm-confused__pattern { min-width: 0; }
-  .fm-confused__link {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 2px;
-    text-decoration: none;
-    color: var(--color-ink);
-  }
-  .fm-confused__link:hover .fm-confused__name {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-decoration-color: var(--accent-fm);
-  }
-  .fm-confused__ref {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--color-ink-dim);
-    font-feature-settings: "tnum";
-  }
-  .fm-confused__name {
-    font-family: var(--font-sans);
-    font-weight: 900;
-    font-size: var(--text-base);
-    letter-spacing: -0.01em;
-    color: var(--color-ink);
-    line-height: 1.1;
-  }
-  /* Free-phrase adjacent-concept fallback. The stacked structure mirrors
-     the resolved-link cell (small eyebrow over a body label) so both
-     visual slots share the same vertical rhythm — you read either
-     "FM-23 / Migration Debt" or "Adjacent concept / Regular refactoring
-     work" in the same amount of space. The eyebrow uses the same mono,
-     dim-ink treatment as the refCode pill so the slot reads as the same
-     design element in two modes, not as two different things. */
-  .fm-confused__concept {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .fm-confused__concept-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-ink-dim);
-  }
-  .fm-confused__phrase {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: var(--text-base);
-    line-height: 1.15;
-    color: var(--color-ink);
-  }
-  .fm-confused__distinction {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: var(--text-base);
-    line-height: var(--leading-snug);
-    color: var(--color-ink);
-  }
-  @media (max-width: 720px) {
-    .fm-confused__item {
-      grid-template-columns: 1fr;
-      gap: var(--space-2);
-    }
+  @media (max-width: 360px) {
+    .fm-entry-nav { grid-template-columns: 1fr; }
+    .fm-entry-nav a:last-child { grid-column: auto; }
   }
 </style>

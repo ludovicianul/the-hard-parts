@@ -21,6 +21,10 @@
  *   title + summary. Same editorial voice as RelatedEntries.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { CATEGORY_ORDER } from "@/lib/categories";
+import { listEntries } from "@/lib/load";
+
+const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(code).length, 0);
 ---
 <BaseLayout
   title="Search"
@@ -54,8 +58,13 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         placeholder="e.g. rewrite, hero, migration, benchmark..."
         aria-controls="nsb-search-results"
       />
-      <p class="nsb-search__hint" aria-live="polite" id="nsb-search-hint">
-        Start typing to search across 156 entries.
+      <p
+        class="nsb-search__hint"
+        aria-live="polite"
+        id="nsb-search-hint"
+        data-entry-count={entryCount}
+      >
+        Start typing to search across {entryCount} entries.
       </p>
     </form>
 
@@ -249,7 +258,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           for (var i = 0; i < groups.length; i++) groups[i].hidden = true;
           zero.hidden = true;
           empty.hidden = false;
-          hint.textContent = "Start typing to search across 156 entries.";
+          hint.textContent = "Start typing to search across " + hint.dataset.entryCount + " entries.";
         }
 
         function handle() {

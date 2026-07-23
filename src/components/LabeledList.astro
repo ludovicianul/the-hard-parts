@@ -23,6 +23,10 @@
  *   · `variant="framed"` adds a thin accent rule above the label. Used
  *     when several LabeledLists stack inside one panel and need mild
  *     separation without boxing every one in a frame.
+ *   · `variant="boxed"` wraps label + caption + list in a thin frame
+ *     with a slim colored top rule (not a filled black masthead) —
+ *     enough to read as an equal-weight panel next to a sibling boxed
+ *     list, without adding another solid-black block to the page.
  */
 
 export interface Props {
@@ -91,16 +95,16 @@ const visible =
   }
   .nsb-labeled-list--dense { gap: 6px; }
 
-  /* Boxed variant — promotes the label from an inline eyebrow to a
-     full black title bar with a yellow uppercase code (same anatomy
-     as RelatedEntries' black-bar head and the landing groups' black
-     mastheads), and wraps label + caption + list in a single 3px
-     frame on white. Gap is cleared because the frame itself provides
-     the internal rhythm via padding. */
+  /* Boxed variant — wraps label + caption + list in a thin frame with
+     a slim colored top rule, so a pair of boxed lists still reads as
+     two equal-weight panels without either one being a solid-black
+     block. Gap is cleared because the frame itself provides the
+     internal rhythm via padding. */
   .nsb-labeled-list--boxed {
     gap: 0;
     background: var(--color-surface);
-    border: 3px solid var(--color-frame);
+    border: 1px solid var(--color-rule);
+    border-top: 3px solid var(--accent-current);
   }
 
   .nsb-labeled-list__label {
@@ -113,9 +117,7 @@ const visible =
     color: var(--color-ink);
   }
   .nsb-labeled-list--boxed .nsb-labeled-list__label {
-    padding: var(--space-3) var(--space-4);
-    background: var(--color-frame);
-    color: var(--color-yellow);
+    padding: var(--space-3) var(--space-4) 0;
   }
   .nsb-labeled-list__caption {
     margin: -2px 0 0 0;

@@ -1,0 +1,311 @@
+---
+/**
+ * PROTOTYPE — "annotated textbook" redesign of the Failure Modes detail
+ * page. FULL CONTENT PARITY with the live page: every field the live
+ * `/failure-modes/[slug].astro` renders is present here too (MetaRail's
+ * 5 ordinal fields, AtAGlance's 4 identity fields, blast radius, looks-
+ * healthy, easily-confused-with, the full arc, all three warning-sign
+ * stages, the full response block, both AI lists + both AI callouts,
+ * ALL FIVE relationship link groups, the voice quote, and Notes from
+ * practice) — only the styling and organization differ, not the data.
+ *
+ * Styling rules, revised after a legibility pass:
+ *   · plain serif "printed page" body, book measure, no card grids
+ *   · highlighter swipe / wavy underline / circled word as the only
+ *     emphasis devices
+ *   · ALL scalar identity/metadata lives in the margin as a plain
+ *     legible sans with a colored left rule ("pen" as color, not
+ *     typeface — a cursive font on jargon like "yak shaving at scale"
+ *     or a kebab-case slug is genuinely hard to read, so margin notes
+ *     dropped the handwriting font entirely)
+ *   · ALL relationship link groups live in the main column as a
+ *     "Connected patterns" section; pending/unresolved refs render
+ *     via `prettify()` (Title Case) instead of the raw slug, plus a
+ *     small "pending" tag — never a bare kebab-case string
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { listEntries } from "@/lib/load";
+import { partitionRefs, resolveSlug } from "@/lib/resolve";
+import { ensureValidated } from "@/lib/validate";
+import type { FailureModeEntry } from "@/content/schemas/failure-mode";
+
+ensureValidated();
+const allFm = listEntries("FM") as FailureModeEntry[];
+const entry = allFm.find((e) => e.slug === "abstraction-addiction") ?? allFm[0];
+
+const capFirst = (s: string | undefined | null): string => {
+  if (typeof s !== "string") return "";
+  const t = s.trimStart();
+  return t.length ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+};
+const lowerFirst = (s: string | undefined | null): string => {
+  if (typeof s !== "string") return "";
+  const t = s.trimStart();
+  if (!t.length) return "";
+  const firstWord = t.split(/\s/, 1)[0] ?? "";
+  if (firstWord.length > 1 && firstWord === firstWord.toUpperCase()) return t;
+  return t.charAt(0).toLowerCase() + t.slice(1);
+};
+const joinItems = (items: readonly string[] | undefined): string => {
+  if (!items || items.length === 0) return "";
+  const clean = items.map((s) => capFirst(s).replace(/[.;]\s*$/, ""));
+  return lowerFirst(clean.join("; ")) + ".";
+};
+/** Turns a raw kebab-case pending slug into a readable label — same
+ * helper as `search-index.json.ts` uses. Unresolved refs otherwise
+ * render as literal "simple-work-requires-a-guided-tour" text, which
+ * is unreadable regardless of typeface. */
+const prettify = (s: string): string =>
+  s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+const easilyConfused = (entry.easilyConfusedWith ?? []).map((item) => ({
+  ...item,
+  ref: resolveSlug(item.pattern),
+}));
+// `partitionRefs` keeps BOTH resolved links and unresolved/pending
+// slugs — dropping the unresolved half would silently lose content
+// the live page shows (pending entries render with a "pending" tag
+// there; here they render as plain italic text with the same label).
+const relGroups = [
+  { label: "Often leads to", ...partitionRefs(entry.oftenLeadsTo) },
+  { label: "Often caused by", ...partitionRefs(entry.oftenCausedBy) },
+  { label: "Related red flags", ...partitionRefs(entry.relatedRedFlags) },
+  { label: "Related tech decisions", ...partitionRefs(entry.relatedTechDecisions) },
+  { label: "Related playbooks", ...partitionRefs(entry.relatedPlaybooks) },
+  { label: "Also see", ...partitionRefs(entry.relatedFailureModes) },
+].filter((g) => g.resolved.length > 0 || g.unresolved.length > 0);
+
+const hasOperatorNotes = Boolean(entry.bestMomentToIntervene || entry.counterMove || entry.falsePositive);
+---
+<BaseLayout title={`[Prototype] ${entry.title}`} accent="fm" noIndex>
+  <article class="sk">
+    <p class="sk__crumb">Prototype — annotated textbook, full content parity. Compare against <a href={`/failure-modes/${entry.slug}`}>the live page</a>.</p>
+
+    {/* Jump nav — a reader landing on a full-length entry has no idea
+        how much page is ahead or whether it's navigable. A short list
+        of section anchors up front fixes that at zero content cost,
+        and lets someone skip straight to "What to do" without scrolling
+        past everything else. */}
+    <nav class="sk__jumpnav" aria-label="Sections in this entry">
+      <a href="#sec-what">What it is</a>
+      <a href="#sec-arc">How it plays out</a>
+      <a href="#sec-signs">Warning signs</a>
+      <a href="#sec-why">Why it happens</a>
+      <a href="#sec-do">What to do</a>
+      <a href="#sec-ai">AI impact</a>
+      <a href="#sec-notes">Notes from practice</a>
+      <a href="#sec-related">Connected patterns</a>
+    </nav>
+
+    <div class="sk__page">
+      <div class="sk__col">
+        <h1 class="sk__title">{entry.title}<span class="sk__title-underline" aria-hidden="true"></span></h1>
+        <p class="sk__dek">{entry.summary}</p>
+
+        <p class="sk__p" id="sec-what"><mark class="sk__hi">{capFirst(entry.whatItIs)}</mark></p>
+
+        {entry.looksHealthyBecause && entry.looksHealthyBecause.length > 0 && (
+          <p class="sk__p">It reads as healthy because {joinItems(entry.looksHealthyBecause)}</p>
+        )}
+
+        <h2 class="sk__h2" id="sec-arc">How it plays out</h2>
+        <p class="sk__p">
+          It starts when {lowerFirst(entry.starts)} It <span class="sk__underline">feels reasonable</span> because {lowerFirst(entry.feelsReasonableBecause)} Then it escalates: {lowerFirst(entry.escalates)} It ends when {lowerFirst(entry.ends)}
+        </p>
+
+        <h2 class="sk__h2" id="sec-signs">Warning signs by stage</h2>
+        <p class="sk__p">
+          <strong>Early:</strong> {joinItems(entry.warningSigns.early)}<br/>
+          <strong>Mid:</strong> {joinItems(entry.warningSigns.mid)}<br/>
+          <strong>Late:</strong> {joinItems(entry.warningSigns.late)}
+        </p>
+
+        <h2 class="sk__h2" id="sec-why">Why it happens</h2>
+        <ul class="sk__list">{entry.whyItHappens.map((i) => <li>{capFirst(i)}</li>)}</ul>
+
+        <h2 class="sk__h2" id="sec-do">What to do</h2>
+        {entry.firstMove && <p class="sk__p"><span class="sk__circle">First move</span> — {capFirst(entry.firstMove)}</p>}
+        {entry.hardTradeoff && <p class="sk__p">The hard trade-off: {capFirst(entry.hardTradeoff)}</p>}
+
+        <h3 class="sk__h3">Immediate actions</h3>
+        <ul class="sk__list">{entry.immediateActions.map((i) => <li>{capFirst(i)}</li>)}</ul>
+        <h3 class="sk__h3">Structural fixes</h3>
+        <ul class="sk__list">{entry.structuralFixes.map((i) => <li>{capFirst(i)}</li>)}</ul>
+
+        {entry.recoveryTrap && (
+          <p class="sk__p"><span class="sk__warn-underline">Recovery trap: {capFirst(entry.recoveryTrap)}</span></p>
+        )}
+        {entry.whatNotToDo && entry.whatNotToDo.length > 0 && (
+          <ul class="sk__list sk__list--warn">
+            {entry.whatNotToDo.map((i) => <li><span class="sk__warn-underline">{capFirst(i)}</span></li>)}
+          </ul>
+        )}
+
+        {(entry.aiCanHelpWith?.length || entry.aiCanMakeWorseBy?.length || entry.aiFalseConfidence || entry.aiSpecificNotes) && (
+          <>
+            <h2 class="sk__h2" id="sec-ai">How AI distorts this pattern</h2>
+            {entry.aiCanHelpWith && entry.aiCanHelpWith.length > 0 && (
+              <p class="sk__p">Where it helps: {joinItems(entry.aiCanHelpWith)}</p>
+            )}
+            {entry.aiCanMakeWorseBy && entry.aiCanMakeWorseBy.length > 0 && (
+              <p class="sk__p">Where it makes things worse: {joinItems(entry.aiCanMakeWorseBy)}</p>
+            )}
+            {entry.aiFalseConfidence && (
+              <p class="sk__p"><span class="sk__warn-underline">{capFirst(entry.aiFalseConfidence)}</span></p>
+            )}
+            {entry.aiSpecificNotes && <p class="sk__p sk__p--quiet">{capFirst(entry.aiSpecificNotes)}</p>}
+          </>
+        )}
+
+        {hasOperatorNotes && (
+          <>
+            <h2 class="sk__h2" id="sec-notes">Notes from practice</h2>
+            {entry.bestMomentToIntervene && <p class="sk__p"><strong>Best moment to intervene:</strong> {capFirst(entry.bestMomentToIntervene)}</p>}
+            {entry.counterMove && <p class="sk__p"><strong>Counter move:</strong> {capFirst(entry.counterMove)}</p>}
+            {entry.falsePositive && <p class="sk__p"><strong>False positive:</strong> {capFirst(entry.falsePositive)}</p>}
+          </>
+        )}
+
+        {/* Relationships move ahead of the quote deliberately — a wall
+            of cross-reference links is reference material, not payoff.
+            The quote is the entry's actual narrative close; ending on
+            it instead of a link list gives the page a real ending. */}
+        <h2 class="sk__h2" id="sec-related">Connected patterns</h2>
+        {easilyConfused.length > 0 && (
+          <p class="sk__p sk__p--quiet">
+            Easy to confuse with{" "}
+            {easilyConfused.map((item, i) => (
+              <>
+                {i > 0 && "; "}
+                {item.ref ? <a href={item.ref.href}>{item.ref.title}</a> : <em>{capFirst(item.pattern)}</em>} ({capFirst(item.distinction)})
+              </>
+            ))}
+          </p>
+        )}
+        {relGroups.map((g) => (
+          <p class="sk__rel-line">
+            <strong>{g.label}:</strong>{" "}
+            {g.resolved.map((r, i) => (
+              <>
+                {i > 0 && ", "}
+                <a href={r.href}>{r.title}</a>
+              </>
+            ))}
+            {g.resolved.length > 0 && g.unresolved.length > 0 && ", "}
+            {g.unresolved.map((slug, i) => (
+              <>
+                {i > 0 && ", "}
+                <em class="sk__pending">{prettify(slug)} <span class="sk__pending-tag">pending</span></em>
+              </>
+            ))}
+          </p>
+        ))}
+
+        {entry.commonQuote && (
+          <p class="sk__quote">
+            &ldquo;{entry.commonQuote}&rdquo;
+            {entry.whoSaysThis && <span class="sk__quote-who">— {entry.whoSaysThis}</span>}
+          </p>
+        )}
+      </div>
+
+      <aside class="sk__margin" aria-label="Margin notes">
+        <p class="sk__note sk__note--yellow">sev: {entry.severity} &middot; seen {entry.frequency}</p>
+        <p class="sk__note sk__note--yellow">
+          also called: {(entry.alternativeNames ?? []).join(", ")}
+        </p>
+        <p class="sk__note">lifecycle: {entry.lifecycleStages.join(", ")}</p>
+        <p class="sk__note">reversibility: {entry.recoveryDifficulty} &middot; confidence: {entry.patternConfidence}</p>
+        {entry.whoNoticesFirst && entry.whoNoticesFirst.length > 0 && (
+          <p class="sk__note">NB — first noticed by {entry.whoNoticesFirst.join(", ")}</p>
+        )}
+        {entry.mistakenFor && <p class="sk__note">mistaken for: {entry.mistakenFor}</p>}
+        {entry.oftenMistakenAs && <p class="sk__note">often mistaken AS: {entry.oftenMistakenAs}</p>}
+        {entry.blastRadius && entry.blastRadius.length > 0 && (
+          <p class="sk__note">touches: {entry.blastRadius.join(", ")}</p>
+        )}
+        <p class="sk__note sk__note--red">
+          ⚠ watch for the recovery trap below — it's the one people miss
+        </p>
+      </aside>
+    </div>
+  </article>
+
+  <style>
+    .sk { max-width: 78rem; margin-inline: auto; padding: var(--space-6) var(--gutter) var(--space-10); }
+    .sk__crumb { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--color-ink-soft); margin: 0 0 var(--space-6) 0; }
+    .sk__crumb a { text-decoration: underline; }
+
+    .sk__jumpnav {
+      display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+      margin: 0 0 var(--space-7) 0; padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-rule-soft);
+    }
+    .sk__jumpnav a {
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+      color: var(--color-ink-soft); text-decoration: none; white-space: nowrap;
+    }
+    .sk__jumpnav a:hover { color: var(--accent-current-deep); text-decoration: underline; }
+    .sk__jumpnav a::before { content: "→ "; color: var(--color-rule); }
+
+    .sk__page { display: grid; grid-template-columns: 1fr; gap: var(--space-7); }
+    @media (min-width: 960px) { .sk__page { grid-template-columns: minmax(0, 42rem) 15rem; } }
+
+    .sk__col { min-width: 0; }
+    .sk__title {
+      position: relative; display: inline-block; margin: 0 0 var(--space-4) 0;
+      font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.1; color: var(--color-ink);
+    }
+    .sk__title-underline {
+      position: absolute; left: -2%; right: -2%; bottom: -0.14em; height: 0.5em;
+      background: var(--color-yellow); opacity: 0.55; z-index: -1; transform: rotate(-1deg);
+      border-radius: 2px 6px 3px 8px;
+    }
+    .sk__dek { margin: 0 0 var(--space-6) 0; font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--color-ink-dim); }
+    .sk__h2 { margin: var(--space-7) 0 var(--space-3) 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--text-xl); color: var(--color-ink); }
+    .sk__h3 { margin: var(--space-5) 0 var(--space-2) 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--text-md); color: var(--color-ink-dim); }
+    .sk__p, .sk__rel-line { font-family: var(--font-serif); font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--color-ink); margin: 0 0 var(--space-4) 0; }
+    .sk__list { margin: 0 0 var(--space-4) var(--space-5); padding: 0; }
+    .sk__list li { font-family: var(--font-serif); font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--color-ink); margin-bottom: var(--space-2); }
+    .sk__p--quiet { color: var(--color-ink-soft); }
+
+    .sk__hi {
+      background: linear-gradient(100deg, transparent 0%, var(--color-yellow) 4%, var(--color-yellow) 96%, transparent 100%);
+      background-color: transparent; padding: 0.05em 0.15em; color: var(--color-ink);
+      box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    }
+    .sk__underline { text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--color-blue); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .sk__warn-underline { text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--color-red); text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--color-red-deep); }
+    .sk__circle { display: inline-block; border: 2px solid var(--color-ink); border-radius: 50%; padding: 0.05em 0.65em; transform: rotate(-2deg); font-weight: 600; }
+
+    .sk__quote { margin: 0 0 var(--space-6) 0; padding-left: var(--space-5); border-left: 3px solid var(--color-rule); font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--color-ink); }
+    .sk__quote-who { display: block; font-family: var(--font-sans); font-style: normal; font-size: var(--text-xs); color: var(--color-ink-soft); margin-top: var(--space-2); }
+
+    .sk__rel-line a { text-decoration: underline; text-decoration-color: var(--color-rule); }
+    .sk__rel-line a:hover { text-decoration-color: var(--accent-current); }
+    .sk__pending { color: var(--color-ink-soft); font-style: italic; }
+    .sk__pending-tag {
+      font-family: var(--font-sans); font-style: normal; font-size: 0.68rem; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--color-ink-faint); border: 1px solid var(--color-rule);
+      border-radius: 3px; padding: 1px 4px; vertical-align: 1px;
+    }
+
+    /* Margin notes read as a reader's tidy annotations, not a second
+       block of prose — so they stay in a plain, highly legible sans
+       (handwriting fonts are charming for a 2-word label but genuinely
+       hard to parse for technical terms like "yak shaving at scale" or
+       hyphenated slugs). The "pen" concept survives as a colored left
+       rule + tint, not as a typeface. */
+    .sk__margin { display: flex; flex-direction: column; gap: var(--space-4); }
+    @media (min-width: 960px) { .sk__margin { position: sticky; top: var(--space-6); align-self: start; } }
+    .sk__note {
+      margin: 0; padding: 6px 0 6px 10px; font-family: var(--font-sans); font-weight: 500;
+      font-size: 0.85rem; line-height: 1.4; color: var(--color-ink-dim);
+      border-left: 3px solid var(--color-rule);
+    }
+    .sk__note--yellow { border-left-color: var(--color-yellow); background: var(--color-yellow-soft); padding-right: 8px; }
+    .sk__note--red { border-left-color: var(--color-red); color: var(--color-red-deep); }
+    .sk__note--blue { border-left-color: var(--color-blue); color: var(--color-blue-deep); }
+  </style>
+</BaseLayout>

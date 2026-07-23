@@ -1,0 +1,208 @@
+---
+/**
+ * PROTOTYPE — "annotated textbook" treatment applied to a Tech Decisions
+ * entry, to see how the fm-sketch language generalizes to TD's signature
+ * content shape: an A/B option comparison instead of a single narrative.
+ *
+ * Same rules as /proto/fm-sketch.astro:
+ *   · plain serif "printed page" body, book measure, no card grids
+ *   · highlighter swipe / wavy underline / circled word as the only
+ *     emphasis devices — no boxes or fills
+ *   · metadata + cross-refs live in handwritten-style margin notes
+ *   · three "pens": yellow (identity/heuristic), red (warning), blue
+ *     (cross-reference)
+ *
+ * The A/B options render as two plain sub-columns inside the same
+ * printed page (not two boxed cards) — the comparison is structural
+ * (headings + measure), not decorative.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { listEntries } from "@/lib/load";
+import { resolveSlug } from "@/lib/resolve";
+import { ensureValidated } from "@/lib/validate";
+import type { TechDecisionEntry } from "@/content/schemas/tech-decision";
+
+ensureValidated();
+const allTd = listEntries("TD") as TechDecisionEntry[];
+const entry = allTd.find((e) => e.slug === "monolith-vs-microservices") ?? allTd[0];
+
+const capFirst = (s: string | undefined | null): string => {
+  if (typeof s !== "string") return "";
+  const t = s.trimStart();
+  return t.length ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+};
+const lowerFirst = (s: string | undefined | null): string => {
+  if (typeof s !== "string") return "";
+  const t = s.trimStart();
+  if (!t.length) return "";
+  const firstWord = t.split(/\s/, 1)[0] ?? "";
+  if (firstWord.length > 1 && firstWord === firstWord.toUpperCase()) return t;
+  return t.charAt(0).toLowerCase() + t.slice(1);
+};
+const joinItems = (items: readonly string[] | undefined): string => {
+  if (!items || items.length === 0) return "";
+  const clean = items.map((s) => capFirst(s).replace(/[.;]\s*$/, ""));
+  return lowerFirst(clean.join("; ")) + ".";
+};
+
+const oftenLeadsTo = (entry.oftenLeadsToFailureModes ?? []).map((s) => resolveSlug(s)).filter(Boolean);
+const adjacent = (entry.adjacentDecisions ?? []).map((s) => resolveSlug(s)).filter(Boolean);
+---
+<BaseLayout title={`[Prototype] ${entry.title}`} accent="td" noIndex>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+
+  <article class="sk">
+    <p class="sk__crumb">Prototype — annotated textbook, Tech Decisions. Compare against <a href={`/tech-decisions/${entry.slug}`}>the live page</a> and <a href="/proto/fm-sketch">the FM version</a>.</p>
+
+    <div class="sk__page">
+      <div class="sk__col">
+        <h1 class="sk__title">{entry.title}<span class="sk__title-underline" aria-hidden="true"></span></h1>
+        <p class="sk__dek">{entry.decisionQuestion}</p>
+
+        {entry.whatThisIsReallyAbout && (
+          <p class="sk__p"><mark class="sk__hi">{capFirst(entry.whatThisIsReallyAbout)}</mark></p>
+        )}
+        {entry.notActuallyAbout && (
+          <p class="sk__p sk__p--quiet">Not actually about: {lowerFirst(entry.notActuallyAbout)}</p>
+        )}
+        {entry.whyItFeelsHard && (
+          <p class="sk__p">It feels hard because {lowerFirst(entry.whyItFeelsHard)}</p>
+        )}
+        {entry.decisionHeuristic && (
+          <p class="sk__p"><span class="sk__circle">Rule of thumb</span> — {capFirst(entry.decisionHeuristic)}</p>
+        )}
+
+        <h2 class="sk__h2">Two options on the table</h2>
+        <div class="sk__options">
+          {[entry.optionA, entry.optionB].map((opt) => (
+            <div class="sk__option">
+              <h3 class="sk__h3">{opt.name}</h3>
+              {opt.bestWhen && opt.bestWhen.length > 0 && <p class="sk__p">Best when {joinItems(opt.bestWhen)}</p>}
+              {opt.strengths && opt.strengths.length > 0 && <p class="sk__p">Strengths: {joinItems(opt.strengths)}</p>}
+              {opt.costs && opt.costs.length > 0 && <p class="sk__p sk__p--quiet">Costs: {joinItems(opt.costs)}</p>}
+              {opt.hiddenCosts && opt.hiddenCosts.length > 0 && (
+                <p class="sk__p"><span class="sk__underline">Hidden costs:</span> {lowerFirst(joinItems(opt.hiddenCosts))}</p>
+              )}
+              {opt.failureModesWhenMisused && opt.failureModesWhenMisused.length > 0 && (
+                <p class="sk__p"><span class="sk__warn-underline">Breaks when misused: {lowerFirst(joinItems(opt.failureModesWhenMisused))}</span></p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {entry.keyFactors && entry.keyFactors.length > 0 && (
+          <>
+            <h2 class="sk__h2">Key factors</h2>
+            <ul class="sk__list">{entry.keyFactors.map((i) => <li>{capFirst(i)}</li>)}</ul>
+          </>
+        )}
+
+        <h2 class="sk__h2">Questions to ask</h2>
+        <ul class="sk__list">{entry.questionsToAsk.map((i) => <li>{capFirst(i)}</li>)}</ul>
+
+        {entry.commonBadReasons && entry.commonBadReasons.length > 0 && (
+          <p class="sk__p"><span class="sk__warn-underline">Bad reasons to pick either side: {lowerFirst(joinItems(entry.commonBadReasons))}</span></p>
+        )}
+
+        {(entry.aiCanHelpWith?.length || entry.aiCanMakeWorseBy?.length || entry.aiFalseConfidence || entry.aiSpecificNotes) && (
+          <>
+            <h2 class="sk__h2">How AI distorts this decision</h2>
+            {entry.aiCanHelpWith && entry.aiCanHelpWith.length > 0 && (
+              <p class="sk__p">Where it helps: {joinItems(entry.aiCanHelpWith)}</p>
+            )}
+            {entry.aiCanMakeWorseBy && entry.aiCanMakeWorseBy.length > 0 && (
+              <p class="sk__p">Where it makes things worse: {joinItems(entry.aiCanMakeWorseBy)}</p>
+            )}
+            {entry.aiFalseConfidence && (
+              <p class="sk__p"><span class="sk__warn-underline">{capFirst(entry.aiFalseConfidence)}</span></p>
+            )}
+            {entry.aiSpecificNotes && <p class="sk__p sk__p--quiet">{capFirst(entry.aiSpecificNotes)}</p>}
+          </>
+        )}
+
+        {entry.easilyConfusedWith && entry.easilyConfusedWith.length > 0 && (
+          <p class="sk__p sk__p--quiet">
+            Easy to confuse with{" "}
+            {entry.easilyConfusedWith.map((item, i) => {
+              const ref = resolveSlug(item.decision);
+              return (
+                <>
+                  {i > 0 && "; "}
+                  <em>{ref ? ref.title : item.decision}</em> ({capFirst(item.distinction)})
+                </>
+              );
+            })}
+          </p>
+        )}
+      </div>
+
+      <aside class="sk__margin" aria-label="Margin notes">
+        {entry.severityIfWrong && (
+          <p class="sk__note sk__note--yellow">cost if wrong: {entry.severityIfWrong} &middot; {entry.frequency ?? "n/a"}</p>
+        )}
+        {entry.reversibility && <p class="sk__note">reversibility: {entry.reversibility}</p>}
+        {entry.defaultBias && <p class="sk__note">default bias: {entry.defaultBias}</p>}
+        {entry.whenToRevisit && entry.whenToRevisit.length > 0 && (
+          <p class="sk__note sk__note--red">revisit when: {entry.whenToRevisit.join("; ")}</p>
+        )}
+        {oftenLeadsTo.length > 0 && (
+          <p class="sk__note sk__note--blue">cf. → often leads to {oftenLeadsTo.map((r) => r!.title).join(", ")}</p>
+        )}
+        {adjacent.length > 0 && (
+          <p class="sk__note sk__note--blue">also see: {adjacent.map((r) => r!.title).join(", ")}</p>
+        )}
+      </aside>
+    </div>
+  </article>
+
+  <style>
+    .sk { max-width: 68rem; margin-inline: auto; padding: var(--space-6) var(--gutter) var(--space-10); }
+    .sk__crumb { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--color-ink-soft); margin: 0 0 var(--space-7) 0; }
+    .sk__crumb a { text-decoration: underline; }
+
+    .sk__page { display: grid; grid-template-columns: 1fr; gap: var(--space-8); }
+    @media (min-width: 900px) { .sk__page { grid-template-columns: minmax(0, 34rem) 14rem; } }
+
+    .sk__col { min-width: 0; }
+    .sk__title {
+      position: relative; display: inline-block; margin: 0 0 var(--space-4) 0;
+      font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 4vw, 2.6rem);
+      line-height: 1.1; color: var(--color-ink);
+    }
+    .sk__title-underline {
+      position: absolute; left: -2%; right: -2%; bottom: -0.14em; height: 0.5em;
+      background: var(--color-yellow); opacity: 0.55; z-index: -1; transform: rotate(-1deg);
+      border-radius: 2px 6px 3px 8px;
+    }
+    .sk__dek { margin: 0 0 var(--space-6) 0; font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--color-ink-dim); }
+    .sk__h2 { margin: var(--space-7) 0 var(--space-3) 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--text-xl); color: var(--color-ink); }
+    .sk__h3 { margin: 0 0 var(--space-2) 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--text-lg); color: var(--accent-current-deep); }
+    .sk__p { margin: 0 0 var(--space-4) 0; font-family: var(--font-serif); font-size: var(--text-md); line-height: var(--leading-relaxed); color: var(--color-ink); }
+    .sk__p--quiet { color: var(--color-ink-soft); font-size: var(--text-sm); }
+    .sk__list { margin: 0 0 var(--space-4) var(--space-5); padding: 0; }
+    .sk__list li { font-family: var(--font-serif); font-size: var(--text-md); line-height: var(--leading-relaxed); color: var(--color-ink); margin-bottom: var(--space-2); }
+
+    .sk__options { display: flex; flex-direction: column; gap: var(--space-5); }
+    @media (min-width: 700px) { .sk__options { flex-direction: row; } }
+    .sk__option { flex: 1; min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--color-rule-soft); }
+    @media (min-width: 700px) { .sk__option + .sk__option { padding-left: var(--space-5); border-top: 0; border-left: 1px solid var(--color-rule-soft); } }
+
+    .sk__hi {
+      background: linear-gradient(100deg, transparent 0%, var(--color-yellow) 4%, var(--color-yellow) 96%, transparent 100%);
+      background-color: transparent; padding: 0.05em 0.15em; color: var(--color-ink);
+      box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    }
+    .sk__underline { text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--color-blue); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .sk__warn-underline { text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--color-red); text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--color-red-deep); }
+    .sk__circle { display: inline-block; border: 2px solid var(--color-ink); border-radius: 50%; padding: 0.05em 0.65em; transform: rotate(-2deg); font-weight: 600; }
+
+    .sk__margin { display: flex; flex-direction: column; gap: var(--space-5); }
+    @media (min-width: 900px) { .sk__margin { position: sticky; top: var(--space-6); align-self: start; } }
+    .sk__note { margin: 0; font-family: "Caveat", var(--font-serif); font-weight: 500; font-size: 1.25rem; line-height: 1.25; color: var(--color-ink-dim); transform: rotate(-0.8deg); }
+    .sk__note--yellow { background: linear-gradient(100deg, transparent 0%, var(--color-yellow-soft) 6%, var(--color-yellow-soft) 94%, transparent 100%); padding: 0.15em 0.3em; display: inline-block; }
+    .sk__note--red { color: var(--color-red-deep); }
+    .sk__note--blue { color: var(--color-blue-deep); }
+  </style>
+</BaseLayout>

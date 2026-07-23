@@ -14,9 +14,10 @@
  *                 they read like legitimate catalog entries still awaiting a
  *                 page — honest, not muted.
  *
- * No pills, no chips, no paper-alt box. The whole block is framed by a thin
- * accent rule and a bulletin eyebrow so it reads as part of a reference
- * system, not a soft aside.
+ * No pills, no chips, no paper-alt box. The whole block sits in a thin
+ * frame with a quiet uppercase title row (no filled black masthead) so
+ * a page with several of these (often leads to / often caused by /
+ * related …) doesn't stack another run of solid-black bars.
  */
 
 import { partitionRefs } from "@/lib/resolve";
@@ -150,27 +151,25 @@ const crossCategory = expectCategory
 )}
 
 <style>
-  /* Framed reference panel with black title bar + pill-tag codes.
-     Reads as a catalog subsection: black masthead + white list body.
+  /* Framed reference panel with a quiet title row + pill-tag codes.
+     Reads as a catalog subsection without a filled black masthead.
      Sizes to its own content; the box's bottom border hugs the last
      row regardless of what a sibling box renders. */
   .nsb-related {
     margin-top: var(--space-5);
     background: var(--color-surface);
-    border: 3px solid var(--color-frame);
+    border: 1px solid var(--color-rule);
   }
   .nsb-related--dense { margin-top: var(--space-4); }
 
-  /* --- Black title bar ------------------------------------------- */
+  /* --- Quiet title row --------------------------------------------- */
   .nsb-related__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
     padding: var(--space-3) var(--space-5);
-    background: var(--color-frame);
-    color: var(--color-surface);
-    border-bottom: 3px solid var(--color-frame);
+    border-bottom: 2px solid var(--color-frame);
     flex-wrap: wrap;
   }
   .nsb-related__title {
@@ -179,7 +178,7 @@ const crossCategory = expectCategory
     font-size: var(--text-sm);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
-    color: var(--color-yellow);
+    color: var(--color-ink);
     margin: 0;
     line-height: 1;
   }
@@ -193,8 +192,8 @@ const crossCategory = expectCategory
     text-transform: uppercase;
     font-feature-settings: "tnum";
   }
-  .nsb-related__count--resolved { color: var(--color-surface); }
-  .nsb-related__count--pending  { color: var(--color-yellow); opacity: 0.7; }
+  .nsb-related__count--resolved { color: var(--color-label); }
+  .nsb-related__count--pending  { color: var(--color-red-deep); opacity: 0.85; }
 
   /* --- Resolved list -------------------------------------------- */
   .nsb-related__list {
@@ -202,7 +201,7 @@ const crossCategory = expectCategory
     padding: 0;
     margin: 0;
   }
-  .nsb-related__item { border-top: 2px solid var(--color-frame); }
+  .nsb-related__item { border-top: 1px solid var(--color-rule-soft); }
   .nsb-related__item:first-child { border-top: 0; }
 
   .nsb-related__link {
@@ -272,7 +271,7 @@ const crossCategory = expectCategory
 
   /* --- Cross-category subgroup ---------------------------------- */
   .nsb-related__cross {
-    border-top: 3px solid var(--color-frame);
+    border-top: 2px solid var(--color-rule);
     background: var(--color-paper-alt);
   }
   .nsb-related__cross-label {
@@ -284,11 +283,11 @@ const crossCategory = expectCategory
     text-transform: uppercase;
     font-size: var(--text-xs);
     color: var(--color-ink);
-    border-bottom: 2px solid var(--color-frame);
+    border-bottom: 1px solid var(--color-rule);
   }
 
   /* --- Pending subgroup ----------------------------------------- */
-  .nsb-related__pending { border-top: 3px solid var(--color-frame); }
+  .nsb-related__pending { border-top: 2px solid var(--color-rule); }
   .nsb-related__pending-label {
     margin: 0;
     padding: var(--space-2) var(--space-5);
@@ -297,9 +296,8 @@ const crossCategory = expectCategory
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     font-size: var(--text-xs);
-    color: var(--color-ink);
-    background: var(--color-yellow);
-    border-bottom: 2px solid var(--color-frame);
+    color: var(--color-label);
+    border-bottom: 1px solid var(--color-rule);
   }
   .nsb-related__list--pending { }
   .nsb-related__item--pending {
@@ -308,7 +306,7 @@ const crossCategory = expectCategory
     gap: var(--space-4);
     align-items: center;
     padding: var(--space-3) var(--space-5);
-    border-top: 2px solid var(--color-frame);
+    border-top: 1px solid var(--color-rule-soft);
     background: var(--color-surface);
   }
   .nsb-related__item--pending:first-child { border-top: 0; }

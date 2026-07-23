@@ -25,11 +25,30 @@ export interface Props {
 
 const { ariaLabel = "Reading guide" } = Astro.props;
 ---
-<ul class="nsb-reading-guide" aria-label={ariaLabel}>
-  <slot />
-</ul>
+<details class="nsb-reading-guide-shell" open>
+  <summary class="nsb-reading-guide-summary">
+    <span>How to read this catalog</span>
+    <small>Scales and card-weight key</small>
+  </summary>
+  <ul class="nsb-reading-guide" aria-label={ariaLabel}>
+    <slot />
+  </ul>
+</details>
+
+<script>
+  const readingGuideMedia = window.matchMedia("(max-width: 639px)");
+  const syncReadingGuides = (event: MediaQueryList | MediaQueryListEvent) => {
+    for (const guide of document.querySelectorAll<HTMLDetailsElement>(".nsb-reading-guide-shell")) {
+      guide.open = !event.matches;
+    }
+  };
+  syncReadingGuides(readingGuideMedia);
+  readingGuideMedia.addEventListener("change", syncReadingGuides);
+</script>
 
 <style>
+  .nsb-reading-guide-shell { margin: 0; }
+  .nsb-reading-guide-summary { display: none; }
   .nsb-reading-guide {
     list-style: none;
     padding: 0;
@@ -42,5 +61,45 @@ const { ariaLabel = "Reading guide" } = Astro.props;
     .nsb-reading-guide {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+  @media (max-width: 639px) {
+    .nsb-reading-guide-shell {
+      border: 3px solid var(--color-frame);
+      background: var(--color-surface);
+    }
+    .nsb-reading-guide-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      cursor: pointer;
+      list-style: none;
+      background: var(--color-frame);
+      color: var(--color-surface);
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: 900;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+    }
+    .nsb-reading-guide-summary::-webkit-details-marker { display: none; }
+    .nsb-reading-guide-summary small {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--color-yellow);
+    }
+    .nsb-reading-guide-summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: var(--text-lg);
+      line-height: 1;
+      color: var(--color-yellow);
+    }
+    .nsb-reading-guide-shell[open] .nsb-reading-guide-summary::after { content: "−"; }
+    .nsb-reading-guide-shell[open] .nsb-reading-guide-summary { border-bottom: 3px solid var(--color-frame); }
+    .nsb-reading-guide { padding: var(--space-4); }
   }
 </style>

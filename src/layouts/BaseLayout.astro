@@ -227,19 +227,19 @@ const CF_BEACON_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN as
                 not as a separate utility rail. */}
             <li class="nsb-nav__util">
               <a href="/field-notes" aria-label="Essays">
-                <span class="nsb-nav__code" aria-hidden="true">&#x270e;</span>
+                <span class="nsb-nav__code" aria-hidden="true">E</span>
                 <span class="nsb-nav__name">Essays</span>
               </a>
             </li>
             <li class="nsb-nav__util">
               <a href="/search" aria-label="Search entries">
-                <span class="nsb-nav__code" aria-hidden="true">&#x2315;</span>
+                <span class="nsb-nav__code" aria-hidden="true">S</span>
                 <span class="nsb-nav__name">Search</span>
               </a>
             </li>
             <li class="nsb-nav__util">
               <a href="/about" aria-label="About this reference">
-                <span class="nsb-nav__code" aria-hidden="true">&sect;</span>
+                <span class="nsb-nav__code" aria-hidden="true">A</span>
                 <span class="nsb-nav__name">About</span>
               </a>
             </li>
@@ -491,13 +491,10 @@ const CF_BEACON_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN as
         .nsb-nav li.nsb-nav__util {
           margin-left: 0;
         }
-        /* Mobile: collapse utility pills (Search, About) to icon-only,
-           same compaction the category pills use at this width. The
-           nav glyph (⌕ / §) already sits in `.nsb-nav__code`; we just
-           hide the label so [⌕] [§] sit alongside [FM][TD][RF][EP]
-           in a tight, single-row-ish grid. The aria-label on the
-           Search link (and the visible "About" affordance on its own
-           page) keeps the meaning intact for assistive tech. */
+        /* Mobile: collapse utility pills to clear initial-letter codes,
+           matching the category-code strategy at this width. E / S / A
+           remain distinguishable without relying on ambiguous symbols;
+           each link's aria-label supplies its full accessible name. */
         .nsb-nav li.nsb-nav__util .nsb-nav__name {
           display: none;
         }
@@ -510,13 +507,11 @@ const CF_BEACON_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN as
            separate rail" reading. No override needed here — utility
            glyphs inherit the same xs size as category codes. */
 
-        /* Search pill (second utility): bump the magnifying-glass glyph for
-           stronger visual presence. `line-height: 1` keeps the line-box
-           bounded by the parent's xs line-height so the pill height matches
-           its siblings. About (§) stays at xs — secondary affordance. */
-        .nsb-nav li.nsb-nav__util:nth-of-type(2) .nsb-nav__code {
-          font-size: 1.1rem;
-          line-height: 1;
+        /* Utility initial letters use the same size and line-box as the
+           category codes so all seven compact pills align exactly. */
+        .nsb-nav li.nsb-nav__util .nsb-nav__code {
+          font-size: var(--text-xs);
+          line-height: inherit;
         }
       }
     </style>

@@ -2,19 +2,20 @@
 /**
  * SectionHeader — editorial / bulletin section marker used inside detail and
  * landing pages. Renders:
- *   · a thick accent rule (bulletin variant, default) or a thin soft rule (dense)
- *   · an optional large mono step number (e.g. "01") in accent color
- *   · small mono eyebrow (code or short label)
+ *   · a thin top rule
+ *   · an optional slim mono step number (e.g. "01") inline before the eyebrow
+ *   · small uppercase sans eyebrow (code or short label)
  *   · sans-serif title
  *   · optional note / hint line
  *
  * Keeps structural rhythm consistent across categories per
- * docs/design-direction.md ("section markers", "divider systems") and adds a
- * controlled tabloid/bulletin edge via the step number + accent rule.
+ * docs/design-direction.md ("section markers", "divider systems") while
+ * keeping each header to a single visual "weight" — no separate filled
+ * badge competing with the title for attention.
  */
 
 export interface Props {
-  /** Large mono step code ("01", "02", …). Renders as a bulletin marker. */
+  /** Slim mono step code ("01", "02", …), rendered inline before the eyebrow. */
   step?: string;
   eyebrow?: string;
   title: string;
@@ -37,27 +38,23 @@ const showStep = Boolean(step) && !dense;
 >
   {!dense && <hr class="nsb-section-header__rule" aria-hidden="true" />}
 
-  <div class="nsb-section-header__row">
-    {showStep && (
-      <p class="nsb-section-header__step" aria-hidden="true">{step}</p>
+  <div class="nsb-section-header__block">
+    {(showStep || eyebrow) && (
+      <p class:list={["nsb-eyebrow", "nsb-section-header__eyebrow", { "nsb-eyebrow--bulletin": showStep }]}>
+        {showStep && <span class="nsb-section-header__step" aria-hidden="true">{step}</span>}
+        {eyebrow}
+      </p>
     )}
-    <div class="nsb-section-header__block">
-      {eyebrow && (
-        <p class:list={["nsb-eyebrow", "nsb-section-header__eyebrow", { "nsb-eyebrow--bulletin": showStep }]}>
-          {eyebrow}
-        </p>
-      )}
-      <Heading class="nsb-section-header__title">{title}</Heading>
-      {note && <p class="nsb-section-header__note">{note}</p>}
-    </div>
+    <Heading class="nsb-section-header__title">{title}</Heading>
+    {note && <p class="nsb-section-header__note">{note}</p>}
   </div>
 </header>
 
 <style>
-  /* Bold tabloid section marker:
-     · thick 5px black top rule
-     · oversized step number in filled black square badge
-     · heavy uppercase title (inherits .nsb-display feel but slightly smaller)
+  /* Restrained section marker:
+     · thin top rule
+     · slim inline mono step prefix ahead of the eyebrow (no filled badge)
+     · uppercase title, one weight lighter than before
      · serif note beneath */
   .nsb-section-header {
     margin-top: var(--space-8);
@@ -71,36 +68,23 @@ const showStep = Boolean(step) && !dense;
   }
   .nsb-section-header__rule {
     border: 0;
-    border-top: 5px solid var(--color-frame);
+    border-top: 2px solid var(--color-frame);
     margin: 0 0 var(--space-4) 0;
     width: 100%;
   }
 
-  .nsb-section-header__row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-  .nsb-section-header--bulletin .nsb-section-header__row {
-    grid-template-columns: auto 1fr;
-    gap: var(--space-4);
-    align-items: start;
-  }
-  /* Step number as a filled black square badge (bulletin counter). */
-  .nsb-section-header__step {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-size: 1.5rem;
-    line-height: 1;
-    color: var(--color-surface);
-    background: var(--color-frame);
-    font-weight: 900;
-    font-feature-settings: "tnum";
-    padding: 10px 12px;
-    min-width: 3rem;
-    text-align: center;
-  }
   .nsb-section-header__block { min-width: 0; }
+  /* Step prefix — a slim mono numeral inline with the eyebrow label,
+     colored with the accent, instead of a separate filled-black
+     badge column. Keeps the bulletin numbering without adding a
+     second heavy black block per section. */
+  .nsb-section-header__step {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-feature-settings: "tnum";
+    color: var(--accent-current);
+    margin-right: var(--space-2);
+  }
   .nsb-section-header__eyebrow {
     margin: 0 0 var(--space-2) 0;
     font-family: var(--font-sans);
@@ -136,16 +120,4 @@ const showStep = Boolean(step) && !dense;
     line-height: var(--leading-snug);
   }
 
-  @media (max-width: 520px) {
-    .nsb-section-header--bulletin .nsb-section-header__row {
-      grid-template-columns: 1fr;
-      gap: var(--space-3);
-    }
-    .nsb-section-header__step {
-      font-size: var(--text-xl);
-      min-width: 2.5rem;
-      padding: 8px 10px;
-      justify-self: start;
-    }
-  }
 </style>

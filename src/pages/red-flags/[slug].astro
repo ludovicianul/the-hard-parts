@@ -1,928 +1,183 @@
 ---
-/**
- * /red-flags/[slug] — Red Flag detail page.
- *
- * Narrative structure is "scan-first, diagnostic":
- *
- *   1. THE SIGNAL                — what the reader would actually notice
- *                                   (SignalQuote hero + exampleSignals).
- *   2. WHAT IT USUALLY INDICATES — the primary diagnostic reading, paired
- *                                   with `notNecessarilyAProblemWhen` to
- *                                   calibrate false positives.
- *   3. WHY IT MATTERS            — short editorial beat + decisionHeuristic
- *                                   CalloutBand (the one-line verdict).
- *   4. WHAT TO CHECK NEXT        — the inspection steps, rendered as a
- *                                   numbered "field procedure" list, plus
- *                                   the diagnostic questions a reader can
- *                                   ask themselves. This is the load-
- *                                   bearing section for the whole page.
- *   5. UNDER THE SIGNAL          — 3-column progression:
- *                                   leading indicators  (what came before)
- *                                   common root causes  (what's underneath)
- *                                   likely consequences (what happens next).
- *                                   Renders as a before / under / after
- *                                   strip so the signal's "direction of
- *                                   travel" reads at a glance.
- *   6. NOT WHAT IT LOOKS LIKE    — falseFriends (prominent, because it's
- *                                   distinctive to RF) + antiPatterns.
- *   7. CONTEXT & OWNERSHIP       — commonContexts + owners + timeHorizon.
- *   8. AI EFFECTS                — aiAmplifies / aiMasks / aiSpecificNotes.
- *   9. CONNECTED                 — cross-refs to FM / TD / EP / RF.
- *
- * Shared primitives reused: `DetailLayout`, `SectionHeader`, `SectionIndex`,
- * `MetaRail`, `LabeledList`, `CalloutBand`, `FieldNote`, `RelatedEntries`,
- * `Tag`. RF-specific primitives: `SignalQuote` (hero field-guide quote).
- * All RF-only styling is class-scoped under `rf-*` so it can't leak into
- * FM/TD layouts.
- */
-import DetailLayout from "@/layouts/DetailLayout.astro";
-import AtAGlance from "@/components/AtAGlance.astro";
-import MetaRail from "@/components/MetaRail.astro";
-import SectionHeader from "@/components/SectionHeader.astro";
-import SectionIndex from "@/components/SectionIndex.astro";
-import SignalQuote from "@/components/SignalQuote.astro";
-import LabeledList from "@/components/LabeledList.astro";
-import CalloutBand from "@/components/CalloutBand.astro";
-import RelatedEntries from "@/components/RelatedEntries.astro";
+import FailureModeLayout from "@/layouts/FailureModeLayout.astro";
 import Tag from "@/components/Tag.astro";
 import { listEntries } from "@/lib/load";
+import { formatRefCode, partitionRefs } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
-import { formatRefCode } from "@/lib/resolve";
+import { severityTagVariant } from "@/lib/attribute-scales";
 import type { RedFlagEntry } from "@/content/schemas/red-flag";
-import {
-  SEVERITY_SCALE,
-  FREQUENCY_SCALE,
-  DETECTABILITY_SCALE,
-  CONFIDENCE_SCALE,
-  barCounts,
-  isFrequencyTrend,
-  severityTagVariant,
-} from "@/lib/attribute-scales";
+import "@/styles/stage-detail.css";
 
 export async function getStaticPaths() {
   ensureValidated();
-  return listEntries("RF").map((e) => ({ params: { slug: e.slug } }));
+  return listEntries("RF").map((entry) => ({ params: { slug: entry.slug } }));
 }
 
 const { slug } = Astro.params;
-const allRf = listEntries("RF") as RedFlagEntry[];
-const entry: RedFlagEntry | undefined = allRf.find((e) => e.slug === slug);
-if (!entry) {
-  throw new Error(`Red Flag not found for slug "${slug}"`);
-}
-const index = allRf.findIndex((e) => e.slug === slug);
-const { refCode } = formatRefCode("RF", index, allRf.length);
+const entries = listEntries("RF") as RedFlagEntry[];
+const entry = entries.find((item) => item.slug === slug);
+if (!entry) throw new Error(`Red Flag not found for slug "${slug}"`);
+const entryIndex = entries.findIndex((item) => item.slug === entry.slug);
+const { refCode } = formatRefCode("RF", entryIndex, entries.length);
+const severityVariant = severityTagVariant(entry.severity);
 
-const prettify = (s: string): string =>
-  s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+const capFirst = (value: string | undefined | null): string => {
+  if (typeof value !== "string") return "";
+  const text = value.trimStart();
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
+};
+const capItems = (items: readonly string[] | undefined | null): string[] =>
+  Array.isArray(items) ? items.map(capFirst) : [];
+const pretty = (value: string): string =>
+  value.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 
-// Severity pill on the masthead picks up the same color ramp used on
-// the landing-grid card fill, so a reader lands on "the same red-flag
-// they clicked". Uses the shared `severityTagVariant` helper so the
-// mapping between severity and Tag variant is single-source; a future
-// `sev-*` → other-name rename flows through one place.
-const severityPillVariant = severityTagVariant(entry.severity);
-
-// Section visibility — optional fields should hide entire sections when
-// empty. Content audit shows every RF entry carries every field today,
-// but the detail page must stay honest for future edits that remove
-// items from a single entry.
-const hasIndicates = Array.isArray(entry.whatItUsuallyIndicates) && entry.whatItUsuallyIndicates.length > 0;
-const hasNotAProblem = Array.isArray(entry.notNecessarilyAProblemWhen) && entry.notNecessarilyAProblemWhen.length > 0;
-const hasCheckNext = Array.isArray(entry.whatToCheckNext) && entry.whatToCheckNext.length > 0;
-const hasDiagnostic = Array.isArray(entry.diagnosticQuestions) && entry.diagnosticQuestions.length > 0;
-const hasLeading = Array.isArray(entry.leadingIndicators) && entry.leadingIndicators.length > 0;
-const hasRootCauses = Array.isArray(entry.commonRootCauses) && entry.commonRootCauses.length > 0;
-const hasConsequences = Array.isArray(entry.likelyConsequences) && entry.likelyConsequences.length > 0;
-const hasFalseFriends = Array.isArray(entry.falseFriends) && entry.falseFriends.length > 0;
-const hasAntiPatterns = Array.isArray(entry.antiPatterns) && entry.antiPatterns.length > 0;
-const hasContexts = Array.isArray(entry.commonContexts) && entry.commonContexts.length > 0;
-const hasOwners =
-  (Array.isArray(entry.ownerMostLikelyToNotice) && entry.ownerMostLikelyToNotice.length > 0) ||
-  (Array.isArray(entry.ownerBestPlacedToAct) && entry.ownerBestPlacedToAct.length > 0) ||
-  (typeof entry.timeHorizon === "string" && entry.timeHorizon.trim().length > 0);
-const hasAi =
-  (Array.isArray(entry.aiAmplifies) && entry.aiAmplifies.length > 0) ||
-  (Array.isArray(entry.aiMasks) && entry.aiMasks.length > 0) ||
-  (typeof entry.aiSpecificNotes === "string" && entry.aiSpecificNotes.trim().length > 0);
-const hasRelated =
-  (entry.relatedFailureModes && entry.relatedFailureModes.length > 0) ||
-  (entry.relatedTechDecisions && entry.relatedTechDecisions.length > 0) ||
-  (entry.relatedPlaybooks && entry.relatedPlaybooks.length > 0) ||
-  (entry.relatedRedFlags && entry.relatedRedFlags.length > 0);
+const hasIndicates = Boolean(entry.whatItUsuallyIndicates?.length || entry.notNecessarilyAProblemWhen?.length);
+const hasCheckNext = Boolean(entry.whatToCheckNext?.length || entry.diagnosticQuestions?.length);
+const hasUnder = Boolean(entry.leadingIndicators?.length || entry.commonRootCauses?.length || entry.likelyConsequences?.length);
+const hasLookAlikes = Boolean(entry.falseFriends?.length || entry.antiPatterns?.length);
+const hasOwnership = Boolean(entry.commonContexts?.length || entry.ownerMostLikelyToNotice?.length || entry.ownerBestPlacedToAct?.length || entry.timeHorizon);
+const hasAi = Boolean(entry.aiAmplifies?.length || entry.aiMasks?.length || entry.aiSpecificNotes);
+const relationshipGroups = [
+  { label: "Related failure modes", refs: entry.relatedFailureModes },
+  { label: "Related tech decisions", refs: entry.relatedTechDecisions },
+  { label: "Related playbooks", refs: entry.relatedPlaybooks },
+  { label: "Related red flags", refs: entry.relatedRedFlags },
+]
+  .map((group) => ({ ...group, ...partitionRefs(group.refs) }))
+  .filter((group) => group.resolved.length > 0 || group.unresolved.length > 0);
+const hasRelated = relationshipGroups.length > 0;
 
 const sectionSpecs = [
-  { id: "sec-signal",       label: "The signal",             shown: true },
-  { id: "sec-indicates",    label: "What it usually indicates", shown: hasIndicates || hasNotAProblem },
-  { id: "sec-why",          label: "Why it matters",         shown: true },
-  { id: "sec-check-next",   label: "What to check next",     shown: hasCheckNext || hasDiagnostic },
-  { id: "sec-under",        label: "Under the signal",       shown: hasLeading || hasRootCauses || hasConsequences },
-  { id: "sec-look-alikes",  label: "Not what it looks like", shown: hasFalseFriends || hasAntiPatterns },
-  { id: "sec-ownership",    label: "Context and ownership",  shown: hasContexts || hasOwners },
-  { id: "sec-ai",           label: "AI effects",             shown: hasAi },
-  { id: "sec-connected",    label: "Connected",              shown: hasRelated },
+  { id: "signal", label: "The signal", shown: true },
+  { id: "indicates", label: "What it indicates", shown: hasIndicates },
+  { id: "why", label: "Why it matters", shown: true },
+  { id: "check-next", label: "What to check next", shown: hasCheckNext },
+  { id: "under", label: "Under the signal", shown: hasUnder },
+  { id: "look-alikes", label: "Not what it looks like", shown: hasLookAlikes },
+  { id: "ownership", label: "Context and ownership", shown: hasOwnership },
+  { id: "ai", label: "AI effects", shown: hasAi },
+  { id: "connected", label: "Connected", shown: hasRelated },
 ];
-const sections = sectionSpecs
-  .filter((s) => s.shown)
-  .map((s, i) => ({ step: String(i + 1).padStart(2, "0"), id: s.id, label: s.label }));
-const stepFor = (id: string) => sections.find((s) => s.id === id)?.step ?? "";
+const sections = sectionSpecs.filter((section) => section.shown).map((section, index) => ({ ...section, number: String(index + 1).padStart(2, "0") }));
+const numberFor = (id: string) => sections.find((section) => section.id === id)?.number ?? "";
 ---
-<DetailLayout
+<FailureModeLayout
   code="RF"
   title={entry.title}
   summary={entry.summary}
-  subcategory={`${prettify(entry.layer)} · ${prettify(entry.signalType)}`}
+  subcategory={`${pretty(entry.layer)} · ${pretty(entry.signalType)}`}
   refCode={refCode}
   slug={entry.slug}
 >
-  {/* Masthead pill row — severity carries the ramp color (same ink
-      the landing grid card used) and frequency rides as a plain outline
-      pill. Detectability is deliberately NOT repeated here: it lives as
-      a first-class dimension on the MetaRail below with its own bar
-      ladder, and a masthead pill would be redundant signal. Mirrors
-      the FM masthead (severity colored, frequency outlined) so the
-      three categories' detail pages open with the same title-bar rhythm. */}
   <Fragment slot="header-stamp">
-    <Tag label={`Severity ${entry.severity}`} variant={severityPillVariant} size="sm" />
-    {entry.frequency && <Tag label={`Freq ${entry.frequency}`} variant="outline" size="sm" />}
+    <Tag label={`Severity ${entry.severity}`} variant={severityVariant} size="sm" />
+    <Tag label={`Frequency ${entry.frequency}`} variant="yellow" size="sm" />
+  </Fragment>
+  <Fragment slot="entry-nav">
+    <nav class="sg-entry-nav" aria-label="Sections in this signal">
+      {sections.map((section) => <a href={`#${section.id}`}><span>{section.number}</span>{section.label}</a>)}
+    </nav>
   </Fragment>
 
-  <Fragment slot="nav-rail">
-    <SectionIndex items={sections} eyebrow="In this signal" />
-  </Fragment>
+  <section class="sg-orientation" aria-label="Signal orientation">
+    <dl class="sg-facts">
+      <div class="sg-facts__alert"><dt>Severity</dt><dd>{entry.severity}</dd></div>
+      <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>
+      <div><dt>Detectability</dt><dd>{entry.detectability}</dd></div>
+      <div><dt>Confidence</dt><dd>{entry.patternConfidence}</dd></div>
+    </dl>
+    <div class="sg-identity">
+      {entry.commonContexts?.length && <div><span>Where you see this</span><p>{entry.commonContexts.join(" · ")}</p></div>}
+      {entry.ownerMostLikelyToNotice?.length && <div><span>First noticed by</span><p>{entry.ownerMostLikelyToNotice.join(" · ")}</p></div>}
+      {entry.ownerBestPlacedToAct?.length && <div><span>Best placed to act</span><p>{entry.ownerBestPlacedToAct.join(" · ")}</p></div>}
+      {entry.timeHorizon && <div><span>Time horizon</span><p>{entry.timeHorizon}</p></div>}
+      {entry.notNecessarilyAProblemWhen?.[0] && <div><span>Not necessarily a problem when</span><p>{capFirst(entry.notNecessarilyAProblemWhen[0])}</p></div>}
+      {entry.falseFriends?.[0] && <div><span>Common false friend</span><p>{capFirst(entry.falseFriends[0])}</p></div>}
+    </div>
+  </section>
 
-  {/* Snapshot metadata rail — same cadence as FM/TD (ordinal → ordinal →
-      list → ordinal → ordinal). `ownerMostLikelyToNotice` plays the
-      bar-less "list" role that Lifecycle plays on FM and Audiences plays
-      on TD. Detectability is the RF-specific ladder, placed in position
-      4 so it mirrors where TD surfaces Reversibility. */}
-  <MetaRail
-    items={[
-      {
-        label: "Severity",
-        value: entry.severity,
-        severity: entry.severity,
-        scale: barCounts(SEVERITY_SCALE, entry.severity),
-      },
-      {
-        label: "Frequency",
-        value: entry.frequency,
-        ...(isFrequencyTrend(entry.frequency)
-          ? { trend: "increasing" as const }
-          : { scale: barCounts(FREQUENCY_SCALE, entry.frequency) }),
-      },
-      ...(entry.ownerMostLikelyToNotice && entry.ownerMostLikelyToNotice.length > 0
-        ? [{ label: "First noticed by", value: entry.ownerMostLikelyToNotice }]
-        : []),
-      {
-        label: "Detectability",
-        value: entry.detectability,
-        scale: barCounts(DETECTABILITY_SCALE, entry.detectability),
-      },
-      {
-        label: "Confidence",
-        value: entry.patternConfidence,
-        scale: barCounts(CONFIDENCE_SCALE, entry.patternConfidence),
-      },
-    ]}
-  />
+  <section class="sg-section sg-section--white" id="signal">
+    <header class="sg-section__head"><span>{numberFor("signal")} · Field observation</span><h2>The signal</h2><p>{capFirst(entry.whyItMatters)}</p></header>
+    <blockquote class="rf-signal"><p>{capFirst(entry.whatYouNotice)}</p></blockquote>
+    {entry.exampleSignals?.length && <div class="rf-observed"><h3>Also observed</h3><ul>{capItems(entry.exampleSignals).map((item) => <li>{item}</li>)}</ul></div>}
+  </section>
 
-  {/* AT A GLANCE — shared blue-fill identity panel. Surfaces the
-      "quickly-did-I-land-on-the-right-signal" fields ABOVE the
-      SignalQuote hero so a reader calibrates context before reading
-      the quoted observation:
-        · Where you see this        — `commonContexts`
-        · Not necessarily a problem — first of `notNecessarilyAProblemWhen`
-                                      (calibration gate that PREVENTS over-
-                                      reading the signal; full list still
-                                      has its own section below)
-        · Often mistaken for        — first of `falseFriends` (full list
-                                      still has its own section below)
-        · Time horizon              — `timeHorizon`
-        · Best placed to act        — `ownerBestPlacedToAct` (the "who
-                                      actually moves on it" role; the
-                                      "first-noticed-by" role is already
-                                      on the MetaRail above, so we don't
-                                      duplicate it here).
-      Row order is deliberate: context → calibration → disambiguation →
-      urgency → escalation pointer. A reader lands on the page and gets
-      the "don't overreact" cue before any of the primary reading.
-      Empty rows drop out silently via the component. */}
-  <AtAGlance
-    refCode={refCode}
-    rows={[
-      { label: "Where you see this",         value: entry.commonContexts },
-      { label: "Not necessarily a problem when", value: entry.notNecessarilyAProblemWhen && entry.notNecessarilyAProblemWhen.length > 0 ? entry.notNecessarilyAProblemWhen[0] : undefined },
-      { label: "Often mistaken for",         value: entry.falseFriends && entry.falseFriends.length > 0 ? entry.falseFriends[0] : undefined },
-      { label: "Time horizon",               value: entry.timeHorizon },
-      { label: "Best placed to act",         value: entry.ownerBestPlacedToAct },
-    ]}
-  />
+  {hasIndicates && <section class="sg-section" id="indicates">
+    <header class="sg-section__head"><span>{numberFor("indicates")} · Diagnosis</span><h2>What it usually indicates</h2></header>
+    <div class="sg-two-grid">
+      {entry.whatItUsuallyIndicates?.length && <section class="sg-card"><h3>Likely reading</h3><ul>{capItems(entry.whatItUsuallyIndicates).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.notNecessarilyAProblemWhen?.length && <section class="sg-card sg-card--warn"><h3>Not necessarily a problem when</h3><ul>{capItems(entry.notNecessarilyAProblemWhen).map((item) => <li>{item}</li>)}</ul></section>}
+    </div>
+  </section>}
 
-  {/* 1. THE SIGNAL — the hero beat of the whole page. `whatYouNotice` is
-        the required one-line observation and is promoted to a crimson-
-        ruled field-report quote. `exampleSignals` provides concrete
-        "also observed" phrasings beneath. */}
-  <SectionHeader
-    id="sec-signal"
-    step={stepFor("sec-signal")}
-    eyebrow="The signal"
-    title="What you would actually notice"
-    note={entry.whyItMatters}
-  />
-  <SignalQuote
-    eyebrow="Field observation"
-    text={entry.whatYouNotice}
-    examples={entry.exampleSignals}
-    examplesLabel="Also observed"
-  />
+  <section class="sg-section" id="why">
+    <header class="sg-section__head"><span>{numberFor("why")} · Consequence</span><h2>Why it matters</h2></header>
+    <p class="sg-lede">{capFirst(entry.whyItMatters)}</p>
+    {entry.decisionHeuristic && <aside class="sg-callout sg-callout--yellow"><strong>Rule of thumb</strong><p>{capFirst(entry.decisionHeuristic)}</p></aside>}
+  </section>
 
-  {/* 2. WHAT IT USUALLY INDICATES — the primary diagnostic reading.
-        Paired with "Not necessarily a problem when" so false positives
-        are visible right next to the reading. The pairing is the point:
-        no signal is 100%, and the calibration line matters. */}
-  {(hasIndicates || hasNotAProblem) && (
-    <>
-      <SectionHeader
-        id="sec-indicates"
-        step={stepFor("sec-indicates")}
-        eyebrow="Primary reading"
-        title="What it usually indicates"
-        note="Most likely underlying patterns when this signal shows up. Not a diagnosis, a starting hypothesis."
-      />
-      <div class="rf-indicates">
-        {hasIndicates && (
-          <LabeledList
-            label="Usually indicates"
-            caption="Most likely underlying patterns when this signal shows up."
-            items={entry.whatItUsuallyIndicates}
-          />
-        )}
-        {/* "Not necessarily a problem when" is a calibration line that
-           prevents reading the signal as a diagnosis. Rendered with the
-           same square-bullet LabeledList primitive the rest of the page
-           uses, but set off by a yellow left rule + paper-alt fill so
-           it reads as a caveat, not a co-equal list. No dashes or
-           custom bullets — consistent with FM/TD. */}
-        {hasNotAProblem && (
-          <aside class="rf-indicates__caveat" aria-label="Not necessarily a problem when">
-            <LabeledList
-              label="Not necessarily a problem when"
-              caption="Contexts where this signal is expected and does not indicate a deeper issue."
-              items={entry.notNecessarilyAProblemWhen}
-              dense
-            />
-          </aside>
-        )}
-      </div>
-    </>
-  )}
+  {hasCheckNext && <section class="sg-section sg-section--white" id="check-next">
+    <header class="sg-section__head"><span>{numberFor("check-next")} · Field procedure</span><h2>What to check next</h2></header>
+    {entry.whatToCheckNext?.length && <ol class="rf-procedure">{capItems(entry.whatToCheckNext).map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol>}
+    {entry.diagnosticQuestions?.length && <section class="rf-questions"><h3>Questions to ask</h3><ul>{capItems(entry.diagnosticQuestions).map((item) => <li>{item}</li>)}</ul></section>}
+  </section>}
 
-  {/* 3. WHY IT MATTERS — short editorial beat. `decisionHeuristic` is the
-        one-line verdict and gets a yellow CalloutBand (same treatment FM
-        and TD use for key-takeaway bands) so it reads as an imperative,
-        not body prose. */}
-  <SectionHeader
-    id="sec-why"
-    step={stepFor("sec-why")}
-    eyebrow="Stakes"
-    title="Why it matters"
-  />
-  <p class="rf-prose">{entry.whyItMatters}</p>
-  {entry.decisionHeuristic && (
-    /* Italic serif body — matches TD's Heuristic band. The field is a
-       prose sentence ("If a module cannot be explained simply…"),
-       which reads as an aphorism, not a headline; the default
-       uppercase-sans treatment would shout it. */
-    <CalloutBand label="Heuristic" variant="yellow" serif>
-      <p>{entry.decisionHeuristic}</p>
-    </CalloutBand>
-  )}
+  {hasUnder && <section class="sg-section" id="under">
+    <header class="sg-section__head"><span>{numberFor("under")} · Direction of travel</span><h2>Under the signal</h2></header>
+    <div class="sg-three-grid rf-direction">
+      {entry.leadingIndicators?.length && <section class="sg-card"><h3>← Before</h3><ul>{capItems(entry.leadingIndicators).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.commonRootCauses?.length && <section class="sg-card"><h3>↓ Under</h3><ul>{capItems(entry.commonRootCauses).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.likelyConsequences?.length && <section class="sg-card rf-direction__after"><h3>→ After</h3><ul>{capItems(entry.likelyConsequences).map((item) => <li>{item}</li>)}</ul></section>}
+    </div>
+  </section>}
 
-  {/* 4. WHAT TO CHECK NEXT — the load-bearing section. Rendered as a
-        NUMBERED inspection list with crimson step badges so it reads as
-        a field procedure (not a todo-app checklist: no checkboxes, no
-        complete states). `diagnosticQuestions` renders beneath as the
-        self-check the reader can run without any tooling. */}
-  {(hasCheckNext || hasDiagnostic) && (
-    <>
-      <SectionHeader
-        id="sec-check-next"
-        step={stepFor("sec-check-next")}
-        eyebrow="Inspection"
-        title="What to check next"
-        note="Deliberate steps to confirm or disconfirm the primary reading above. Not a checklist. An order of inspection."
-      />
-      {hasCheckNext && (
-        <ol class="rf-inspect">
-          {entry.whatToCheckNext.map((step, i) => (
-            <li class="rf-inspect__item">
-              <span class="rf-inspect__num" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span class="rf-inspect__text">{step}</span>
-            </li>
-          ))}
-        </ol>
-      )}
-      {hasDiagnostic && (
-        <div class="rf-diagnostic">
-          <p class="rf-diagnostic__label">Diagnostic questions</p>
-          <p class="rf-diagnostic__caption">
-            Questions to ask the team, or yourself, before concluding anything.
-          </p>
-          <ol class="rf-diagnostic__list">
-            {entry.diagnosticQuestions!.map((q) => (
-              <li class="rf-diagnostic__item">{q}</li>
-            ))}
-          </ol>
-        </div>
-      )}
-    </>
-  )}
+  {hasLookAlikes && <section class="sg-section" id="look-alikes">
+    <header class="sg-section__head"><span>{numberFor("look-alikes")} · Calibration</span><h2>Not what it looks like</h2></header>
+    <div class="sg-two-grid">
+      {entry.falseFriends?.length && <section class="sg-card"><h3>False friends</h3><ul>{capItems(entry.falseFriends).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.antiPatterns?.length && <section class="sg-card sg-card--warn"><h3>Anti-patterns when responding</h3><ul>{capItems(entry.antiPatterns).map((item) => <li>{item}</li>)}</ul></section>}
+    </div>
+  </section>}
 
-  {/* 5. UNDER THE SIGNAL — before / under / after progression. Three
-        columns on desktop: leading indicators came BEFORE this signal
-        was visible; common root causes are UNDER the signal right now;
-        likely consequences are AFTER the signal if nothing changes.
-        The "direction of travel" is the visual point of the strip. */}
-  {(hasLeading || hasRootCauses || hasConsequences) && (
-    <>
-      <SectionHeader
-        id="sec-under"
-        step={stepFor("sec-under")}
-        eyebrow="Progression"
-        title="Under the signal"
-        note="Where this pattern tends to come from, what's holding it up, and where it goes if nothing changes."
-      />
-      <div class="rf-under">
-        {hasLeading && (
-          <section class="rf-under__col rf-under__col--before">
-            <p class="rf-under__arrow" aria-hidden="true">&#x2190; Before</p>
-            <LabeledList
-              label="Leading indicators"
-              caption="What tends to show up first."
-              items={entry.leadingIndicators}
-            />
-          </section>
-        )}
-        {hasRootCauses && (
-          <section class="rf-under__col rf-under__col--under">
-            <p class="rf-under__arrow" aria-hidden="true">&#x2193; Under</p>
-            <LabeledList
-              label="Common root causes"
-              caption="What is usually sitting under the signal."
-              items={entry.commonRootCauses}
-            />
-          </section>
-        )}
-        {hasConsequences && (
-          <section class="rf-under__col rf-under__col--after">
-            <p class="rf-under__arrow" aria-hidden="true">&#x2192; After</p>
-            <LabeledList
-              label="Likely consequences"
-              caption="What happens if nothing changes."
-              items={entry.likelyConsequences}
-            />
-          </section>
-        )}
-      </div>
-    </>
-  )}
+  {hasOwnership && <section class="sg-section" id="ownership">
+    <header class="sg-section__head"><span>{numberFor("ownership")} · Operating context</span><h2>Context and ownership</h2></header>
+    <dl class="sg-pairs">
+      {entry.commonContexts?.length && <div><dt>Common contexts</dt><dd>{entry.commonContexts.join(" · ")}</dd></div>}
+      {entry.ownerMostLikelyToNotice?.length && <div><dt>Most likely to notice</dt><dd>{entry.ownerMostLikelyToNotice.join(" · ")}</dd></div>}
+      {entry.ownerBestPlacedToAct?.length && <div><dt>Best placed to act</dt><dd>{entry.ownerBestPlacedToAct.join(" · ")}</dd></div>}
+      {entry.timeHorizon && <div><dt>Time horizon</dt><dd>{entry.timeHorizon}</dd></div>}
+    </dl>
+  </section>}
 
-  {/* 6. NOT WHAT IT LOOKS LIKE — two-column "look-alike chart" for
-        false-friends, plus anti-patterns underneath. False friends are
-        a distinctive RF field (things that LOOK like this signal but
-        aren't it), so the panel gets its own framed treatment. */}
-  {(hasFalseFriends || hasAntiPatterns) && (
-    <>
-      <SectionHeader
-        id="sec-look-alikes"
-        step={stepFor("sec-look-alikes")}
-        eyebrow="Look-alikes"
-        title="Not what it looks like"
-        note="Patterns that can be mistaken for this signal, and 'fix' attempts that make it worse."
-      />
-      {hasFalseFriends && (
-        <section class="rf-falsefriends" aria-label="False friends">
-          <header class="rf-falsefriends__head">
-            <span class="rf-falsefriends__eyebrow">False friends</span>
-            <span class="rf-falsefriends__sub">
-              Things the signal is often confused with, but isn't.
-            </span>
-          </header>
-          <ul class="rf-falsefriends__list">
-            {entry.falseFriends!.map((f) => (
-              <li class="rf-falsefriends__item">
-                <span class="rf-falsefriends__belief">{f}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {hasAntiPatterns && (
-        <div class="rf-antipatterns">
-          <LabeledList
-            label="Anti-patterns when responding"
-            caption="Responses that feel sensible and usually make the underlying pattern worse."
-            items={entry.antiPatterns}
-          />
-        </div>
-      )}
-    </>
-  )}
+  {hasAi && <section class="sg-section" id="ai">
+    <header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI changes the signal</h2></header>
+    <div class="sg-two-grid">
+      {entry.aiAmplifies?.length && <section class="sg-card"><h3>AI amplifies</h3><ul>{capItems(entry.aiAmplifies).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.aiMasks?.length && <section class="sg-card"><h3>AI masks</h3><ul>{capItems(entry.aiMasks).map((item) => <li>{item}</li>)}</ul></section>}
+    </div>
+    {entry.aiSpecificNotes && <aside class="sg-callout sg-callout--blue"><strong>AI synthesis</strong><p>{capFirst(entry.aiSpecificNotes)}</p></aside>}
+  </section>}
 
-  {/* 7. CONTEXT & OWNERSHIP — four balanced panels in a 2×2 grid, each
-        with an identical TD-style black title bar + yellow eyebrow,
-        white body. Reads as a four-cell reference card, not a "main
-        list + side card" split. Panels:
-          · Common contexts         — where the signal shows up
-          · Most likely to notice   — who sees it first
-          · Best placed to act      — who can actually move on it
-          · Time horizon            — how much runway there usually is
-        Any empty cell is simply omitted; grid auto-fit collapses the
-        remaining panels cleanly. */}
-  {(hasContexts || hasOwners) && (
-    <>
-      <SectionHeader
-        id="sec-ownership"
-        step={stepFor("sec-ownership")}
-        eyebrow="Context"
-        title="Context and ownership"
-        note="Where this signal surfaces, who sees it first, who can actually act, and how much runway there usually is before escalation."
-      />
-      <div class="rf-context-grid">
-        {hasContexts && (
-          <section class="rf-context-panel">
-            <header class="rf-context-panel__head">Common contexts</header>
-            <div class="rf-context-panel__body">
-              <LabeledList
-                label="Where it shows up"
-                items={entry.commonContexts}
-                dense
-              />
-            </div>
-          </section>
-        )}
-        {entry.ownerMostLikelyToNotice && entry.ownerMostLikelyToNotice.length > 0 && (
-          <section class="rf-context-panel">
-            <header class="rf-context-panel__head">Most likely to notice</header>
-            <div class="rf-context-panel__body">
-              <LabeledList
-                label="Who sees it first"
-                caption="Before it escalates."
-                items={entry.ownerMostLikelyToNotice}
-                dense
-              />
-            </div>
-          </section>
-        )}
-        {entry.ownerBestPlacedToAct && entry.ownerBestPlacedToAct.length > 0 && (
-          <section class="rf-context-panel">
-            <header class="rf-context-panel__head">Best placed to act</header>
-            <div class="rf-context-panel__body">
-              <LabeledList
-                label="Who can move on it"
-                caption="Not always the same as who notices it."
-                items={entry.ownerBestPlacedToAct}
-                dense
-              />
-            </div>
-          </section>
-        )}
-        {entry.timeHorizon && (
-          <section class="rf-context-panel">
-            <header class="rf-context-panel__head">Time horizon</header>
-            <div class="rf-context-panel__body">
-              <p class="rf-context-panel__horizon">{entry.timeHorizon}</p>
-              <p class="rf-context-panel__horizon-note">
-                How much runway there usually is before the signal hardens into the underlying pattern.
-              </p>
-            </div>
-          </section>
-        )}
-      </div>
-    </>
-  )}
+  {hasRelated && <section class="sg-section" id="connected">
+    <header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected signals</h2></header>
+    <div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li>{pretty(item)} <small>pending</small></li>)}</ul></section>)}</div>
+  </section>}
 
-  {/* 8. AI EFFECTS — two lists (aiAmplifies / aiMasks) plus an optional
-        single-paragraph synthesis (aiSpecificNotes). Surface ONLY if
-        any of the three are populated — every RF entry carries these
-        today but the page stays honest for future edits. */}
-  {hasAi && (
-    <>
-      <SectionHeader
-        id="sec-ai"
-        step={stepFor("sec-ai")}
-        eyebrow="AI impact"
-        title="AI effects on this signal"
-        note="How AI-assisted and AI-driven workflows tend to amplify or hide this signal."
-      />
-      {/* AI section — unified site-wide treatment: two boxed
-          LabeledLists side-by-side with equal row heights + blue-
-          serif synthesis band below. Matches FM / TD / EP.
-          `--equal` aligns bottom edges when one list is longer. */}
-      <div class="nsb-two-col nsb-two-col--equal">
-        {entry.aiAmplifies && entry.aiAmplifies.length > 0 && (
-          <LabeledList
-            variant="boxed"
-            label="AI amplifies"
-            caption="Ways AI tooling tends to make this signal louder or more common."
-            items={entry.aiAmplifies}
-          />
-        )}
-        {entry.aiMasks && entry.aiMasks.length > 0 && (
-          <LabeledList
-            variant="boxed"
-            label="AI masks"
-            caption="Ways AI tooling tends to hide this signal, so it keeps growing under the surface."
-            items={entry.aiMasks}
-          />
-        )}
-      </div>
-      {/* AI-specific synthesis — promoted to a dominant blue CalloutBand
-          so it reads as the editorial take on how AI changes this signal,
-          not as an afterthought. Same treatment the TD detail pages use
-          for their highest-signal summary beats; keeps the visual
-          vocabulary consistent (yellow = heuristic / takeaway, blue =
-          synthesis / summary position). Serif variant renders as an
-          italic prose paragraph rather than uppercase headline, since
-          these notes are usually a full sentence or two. */}
-      {entry.aiSpecificNotes && (
-        <CalloutBand label="AI synthesis" variant="blue" serif>
-          <p>{entry.aiSpecificNotes}</p>
-        </CalloutBand>
-      )}
-    </>
-  )}
-
-  {/* 9. CONNECTED — cross-references into the other three categories.
-        Uses the shared `RelatedEntries` component so link styling, the
-        linked / pending tier split, and the cross-category grouping
-        behave identically to FM and TD detail pages. */}
-  {hasRelated && (
-    <>
-      <SectionHeader
-        id="sec-connected"
-        step={stepFor("sec-connected")}
-        eyebrow="Relationships"
-        title="Connected signals"
-        note="Related failure modes, decisions behind the signal, response playbooks, and neighboring red flags."
-      />
-      <div class="nsb-two-col nsb-two-col--equal">
-        <RelatedEntries
-          eyebrow="Failure modes"
-          title="Related failure modes"
-          refs={entry.relatedFailureModes}
-          expectCategory="FM"
-        />
-        <RelatedEntries
-          eyebrow="Tech decisions"
-          title="Related tech decisions"
-          refs={entry.relatedTechDecisions}
-          expectCategory="TD"
-        />
-        <RelatedEntries
-          eyebrow="Playbooks"
-          title="Related playbooks"
-          refs={entry.relatedPlaybooks}
-          expectCategory="EP"
-        />
-        <RelatedEntries
-          eyebrow="Adjacent red flags"
-          title="Adjacent red flags"
-          refs={entry.relatedRedFlags}
-          expectCategory="RF"
-        />
-      </div>
-    </>
-  )}
-</DetailLayout>
+  <footer class="sg-end"><span>{refCode} · End of signal</span><a href="/red-flags">All red flags →</a></footer>
+</FailureModeLayout>
 
 <style>
-  /* ============================================================
-     RF-specific detail-page styles. All classes scoped under `rf-*`
-     so they can't leak into FM or TD layouts. The site-wide prose /
-     section / frame primitives are still doing the heavy lifting —
-     these styles only add RF-flavored rhythm where FM and TD don't
-     already have a convention for the field (e.g. inspection list,
-     false-friends panel, before/under/after progression strip).
-     ============================================================ */
-
-  .rf-prose {
-    font-family: var(--font-serif);
-    font-size: var(--text-md);
-    line-height: var(--leading-snug);
-    color: var(--color-ink);
-    margin: var(--space-4) 0;
-    /* No max-width cap — the detail content column is already a
-       reading-comfortable width (~800px via DetailLayout); adding a
-       narrower cap here made line lengths differ from FM/TD without
-       editorial reason. Drops RF prose into the same rhythm as FM
-       and TD body copy. */
-  }
-
-  /* Section 2 — primary reading + calibration caveat. Two columns at
-     desktop so the reader sees "what it indicates" and "when it's OK"
-     side-by-side; both are rendered with the shared LabeledList
-     primitive (square-bullet items, site-wide), so the list style is
-     identical to every other page. The caveat panel is distinguished
-     by a yellow left rule + paper-alt fill, not by a different bullet. */
-  .rf-indicates {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-    margin: var(--space-4) 0;
-  }
-  @media (min-width: 820px) {
-    .rf-indicates { grid-template-columns: 1.3fr 1fr; align-items: start; }
-  }
-  .rf-indicates__caveat {
-    background: var(--color-paper-alt);
-    border: 2px solid var(--color-frame);
-    border-left-width: 6px;
-    border-left-color: var(--color-yellow);
-    padding: var(--space-4) var(--space-5);
-  }
-
-  /* Section 4 — inspection list.
-     Numbered ordered list where each step has a chunky crimson square
-     step badge to the left and a serif body to the right. Reads as a
-     field-procedure manual, not an interactive todo list. */
-  .rf-inspect {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-4) 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 3px solid var(--color-frame);
-    background: var(--color-surface);
-  }
-  .rf-inspect__item {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: stretch;
-    gap: 0;
-    border-bottom: 1.5px solid var(--color-rule);
-  }
-  .rf-inspect__item:last-child { border-bottom: 0; }
-  .rf-inspect__num {
-    font-family: var(--font-sans);
-    font-weight: 900;
-    font-size: 1.2rem;
-    font-feature-settings: "tnum";
-    color: var(--color-surface);
-    background: var(--accent-rf);
-    padding: var(--space-3) var(--space-4);
-    min-width: 3.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-right: 3px solid var(--color-frame);
-  }
-  .rf-inspect__text {
-    font-family: var(--font-serif);
-    font-size: var(--text-base);
-    line-height: var(--leading-snug);
-    color: var(--color-ink);
-    padding: var(--space-3) var(--space-4);
-  }
-
-  /* Diagnostic questions — quieter treatment than the inspection list,
-     because they're reflective prompts rather than procedural steps. */
-  .rf-diagnostic {
-    margin: var(--space-5) 0;
-    padding: var(--space-4) var(--space-5);
-    background: var(--color-paper-alt);
-    border: 2px solid var(--color-frame);
-    border-left-width: 6px;
-    border-left-color: var(--accent-rf);
-  }
-  .rf-diagnostic__label {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-weight: 900;
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-ink);
-  }
-  .rf-diagnostic__caption {
-    margin: 4px 0 var(--space-3) 0;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.85rem;
-    color: var(--color-ink-dim);
-  }
-  .rf-diagnostic__list {
-    list-style: none;
-    counter-reset: rf-diag;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .rf-diagnostic__item {
-    counter-increment: rf-diag;
-    font-family: var(--font-serif);
-    font-size: var(--text-base);
-    line-height: var(--leading-snug);
-    color: var(--color-ink);
-    padding-left: 2.2em;
-    position: relative;
-  }
-  .rf-diagnostic__item::before {
-    content: "Q" counter(rf-diag, decimal-leading-zero);
-    position: absolute;
-    left: 0;
-    top: 0.1em;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 0.7rem;
-    letter-spacing: var(--tracking-label);
-    color: var(--accent-rf-deep);
-  }
-
-  /* Section 5 — before / under / after 3-column progression. Arrow
-     glyphs at the top of each column signal direction of travel. */
-  .rf-under {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    border: 3px solid var(--color-frame);
-    background: var(--color-surface);
-    margin: var(--space-4) 0;
-  }
-  @media (min-width: 820px) {
-    .rf-under { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .rf-under__col + .rf-under__col { border-left: 2px solid var(--color-frame); }
-  }
-  @media (max-width: 819px) {
-    .rf-under__col + .rf-under__col { border-top: 2px solid var(--color-frame); }
-  }
-  .rf-under__col { padding: var(--space-4) var(--space-5); min-width: 0; }
-  .rf-under__arrow {
-    margin: 0 0 var(--space-3) 0;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--accent-rf-deep);
-  }
-
-  /* Section 6 — false-friends panel. Two-column reference list with a
-     "looks like ≠" glyph so the reader sees the equivalence being
-     denied, not just a bulleted list. */
-  .rf-falsefriends {
-    margin: var(--space-4) 0;
-    border: 3px solid var(--color-frame);
-    background: var(--color-surface);
-  }
-  .rf-falsefriends__head {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    flex-wrap: wrap;
-    padding: var(--space-3) var(--space-5);
-    background: var(--color-frame);
-    color: var(--color-surface);
-  }
-  .rf-falsefriends__eyebrow {
-    font-family: var(--font-sans);
-    font-weight: 900;
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--accent-rf-tint);
-  }
-  .rf-falsefriends__sub {
-    font-family: var(--font-serif);
-    font-size: var(--text-sm);
-    line-height: var(--leading-snug);
-    color: var(--color-surface);
-    opacity: 0.82;
-  }
-  .rf-falsefriends__list {
-    list-style: none;
-    padding: var(--space-3) 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 720px) {
-    .rf-falsefriends__list { grid-template-columns: repeat(2, 1fr); }
-  }
-  .rf-falsefriends__item {
-    font-family: var(--font-serif);
-    font-size: var(--text-base);
-    line-height: var(--leading-snug);
-    color: var(--color-ink);
-    padding: var(--space-2) var(--space-5);
-    position: relative;
-    padding-left: calc(var(--space-5) + 1.5em);
-  }
-  .rf-falsefriends__item::before {
-    /* "not equal" glyph in crimson — the whole panel argues against
-       an equivalence the reader might already be making. */
-    content: "\2260";
-    position: absolute;
-    left: var(--space-5);
-    top: var(--space-2);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    color: var(--accent-rf);
-    font-size: 1.1em;
-  }
-  /* The belief text itself renders as a quoted misread — serif italic
-     wrapped in typographic curly quotes — so each item reads as a
-     BELIEF a reader might already hold, not a neutral category label.
-     Pairs with the crimson ≠ glyph: the glyph denies the equivalence,
-     the quotes mark the voice. */
-  .rf-falsefriends__belief {
-    font-style: italic;
-    color: var(--color-ink-dim);
-  }
-  .rf-falsefriends__belief::before {
-    content: "\201C";
-    margin-right: 0.05em;
-    color: var(--color-ink-dim);
-    font-style: normal;
-  }
-  .rf-falsefriends__belief::after {
-    content: "\201D";
-    margin-left: 0.05em;
-    color: var(--color-ink-dim);
-    font-style: normal;
-  }
-
-  .rf-antipatterns { margin: var(--space-5) 0; }
-
-  /* Section 7 — context + ownership. Balanced 2×2 panel grid. Each
-     panel carries the same TD-style anatomy (black title bar with
-     yellow eyebrow + white body), so no panel visually dominates its
-     neighbor — the reader sees a four-cell reference card instead of
-     the previous "labeled list on the left, framed card on the right"
-     asymmetry. Uses auto-fit so it collapses cleanly if fewer than 4
-     panels are populated. */
-  .rf-context-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-    margin: var(--space-4) 0;
-  }
-  @media (min-width: 640px) {
-    .rf-context-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .rf-context-panel {
-    display: flex;
-    flex-direction: column;
-    background: var(--color-surface);
-    border: 3px solid var(--color-frame);
-    min-width: 0;
-  }
-  .rf-context-panel__head {
-    padding: var(--space-3) var(--space-4);
-    background: var(--color-frame);
-    color: var(--color-yellow);
-    font-family: var(--font-sans);
-    font-weight: 900;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    font-size: var(--text-xs);
-  }
-  .rf-context-panel__body {
-    padding: var(--space-4) var(--space-5);
-    flex: 1;
-  }
-  /* Time horizon reads as an operational STATUS, not body prose —
-     bold uppercase sans with tight tracking, sitting visually like a
-     short status stamp inside its panel. `timeHorizon` values are
-     short phrases ("medium-term", "urgent", "ongoing") and they want
-     to be read as a cue, not as a sentence. */
-  .rf-context-panel__horizon {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-weight: 900;
-    font-size: 1.35rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    line-height: var(--leading-tight);
-    color: var(--color-ink);
-  }
-  .rf-context-panel__horizon-note {
-    margin: var(--space-2) 0 0 0;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.8rem;
-    line-height: var(--leading-snug);
-    color: var(--color-ink-dim);
-  }
-
-  /* Section 8 (AI effects) and Section 9 (Connected signals) both use
-     the shared `.nsb-two-col` / `.nsb-two-col--equal` utilities in
-     globals.css. Nothing RF-specific to style here — the equal-row
-     rule for the RelatedEntries children lives on the utility. */
+  .rf-signal { margin: 0; padding: var(--space-6); border-left: 6px solid var(--accent-current); background: var(--accent-current-wash); }
+  .rf-signal p { margin: 0; font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.15; font-style: italic; }
+  .rf-observed { margin-top: var(--space-6); }
+  .rf-observed h3, .rf-questions h3 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
+  .rf-observed ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3) var(--space-6); margin: 0; }
+  .rf-procedure { margin: 0; list-style: none; }
+  .rf-procedure li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--color-rule); }
+  .rf-procedure span { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 900; color: var(--accent-current-deep); }
+  .rf-procedure p { margin: 0; }
+  .rf-questions { margin-top: var(--space-6); padding: var(--space-5); background: var(--color-yellow-soft); }
+  .rf-questions ul { margin-bottom: 0; }
+  .rf-direction__after { border-color: var(--color-red); }
+  @media (max-width: 620px) { .rf-observed ul { grid-template-columns: 1fr; } }
 </style>

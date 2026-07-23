@@ -1,0 +1,190 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const concepts = [
+  {
+    number: "01",
+    slug: "dossier",
+    title: "Pattern dossier",
+    label: "Evidence-led",
+    description: "A technical case file organized around diagnosis, evidence, assessment, intervention, and alternative explanations.",
+    bestFor: "Naming the pattern in a review or escalation",
+  },
+  {
+    number: "02",
+    slug: "trajectory",
+    title: "Annotated trajectory",
+    label: "Time-led",
+    description: "One causal spine showing how reasonable pain turns into permanent dual-system support, with signals and interventions attached.",
+    bestFor: "Understanding progression and intervention timing",
+  },
+  {
+    number: "03",
+    slug: "stage-guide",
+    title: "Stage guide",
+    label: "Full entry · Situation-led",
+    description: "A practical guide that starts with where the team is now and changes the advice according to the current stage.",
+    bestFor: "Finding the next action during an active rewrite",
+  },
+  {
+    number: "04",
+    slug: "review-brief",
+    title: "Architecture review brief",
+    label: "Full entry · Decision-led",
+    description: "A concise review document with observation, assessment, evidence, risk, recommendation, and dissent.",
+    bestFor: "Sharing in an architecture or leadership meeting",
+  },
+];
+---
+<BaseLayout title="Failure Mode Presentation Concepts" accent="fm" noIndex>
+  <main class="concept-index">
+    <header class="concept-index__head">
+      <p class="concept-index__kicker">Prototype set · Friendly Rewrite</p>
+      <h1>Four ways to present a failure mode</h1>
+      <p>The dossier and trajectory isolate one organizing idea. The stage guide and architecture review brief are complete entries using the full Friendly Rewrite content.</p>
+    </header>
+
+    <div class="concept-index__grid">
+      {concepts.map((concept) => (
+        <article class="concept-card">
+          <div class="concept-card__top">
+            <span>{concept.number}</span>
+            <span>{concept.label}</span>
+          </div>
+          <h2>{concept.title}</h2>
+          <p>{concept.description}</p>
+          <dl>
+            <dt>Best for</dt>
+            <dd>{concept.bestFor}</dd>
+          </dl>
+          <a href={`/proto/fm-concepts/${concept.slug}`}>Open concept <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+
+    <footer class="concept-index__foot">
+      <a href="/proto/fm-field-manual">Compare with the field-manual prototype</a>
+      <a href="/failure-modes/friendly-rewrite">Compare with the live entry</a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style>
+  .concept-index {
+    width: min(100%, 76rem);
+    margin-inline: auto;
+    padding: clamp(3rem, 7vw, 6rem) var(--gutter) var(--space-10);
+  }
+  .concept-index__head {
+    padding-bottom: var(--space-8);
+    border-bottom: 5px solid var(--color-frame);
+  }
+  .concept-index__kicker {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--accent-current-deep);
+  }
+  .concept-index__head h1 {
+    max-width: 12ch;
+    margin: 0;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    font-weight: 950;
+  }
+  .concept-index__head > p:last-child {
+    max-width: 44rem;
+    margin: var(--space-6) 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.55;
+  }
+  .concept-index__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+  }
+  .concept-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 24rem;
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 2px solid var(--color-frame);
+  }
+  .concept-card__top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--accent-current-deep);
+  }
+  .concept-card h2 {
+    margin: var(--space-7) 0 var(--space-3);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 900;
+  }
+  .concept-card > p {
+    margin: 0;
+    line-height: 1.55;
+  }
+  .concept-card dl {
+    margin: var(--space-6) 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-rule);
+  }
+  .concept-card dt {
+    margin-bottom: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .concept-card dd {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 650;
+  }
+  .concept-card > a {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-frame);
+    color: var(--color-surface);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .concept-card > a:hover { background: var(--accent-current-deep); }
+  .concept-index__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+  }
+  @media (max-width: 700px) {
+    .concept-index__grid { grid-template-columns: 1fr; }
+    .concept-card { min-height: 0; }
+    .concept-index__foot { flex-direction: column; }
+  }
+</style>

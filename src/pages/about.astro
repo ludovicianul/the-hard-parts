@@ -131,8 +131,8 @@ const sections = [
       <SectionHeader id="sec-four" step="02" title="The four catalogs" />
       <p>
         The site is organised around four complementary categories.
-        Each has its own voice, its own metadata ladders, and its own
-        signature section on the detail page.
+        Each has its own voice, orientation fields, and a sequence shaped
+        around the way that kind of reference is actually used.
       </p>
       <ul class="nsb-about__cats" aria-label="The four catalogs">
         {catCards.map((c) => (
@@ -179,9 +179,9 @@ const sections = [
           caption="You arrived with a specific problem."
           items={[
             "Use /search or the homepage's \"Pick your way in\" panel to reach the right catalog.",
-            "Land on a detail page; read the AT-A-GLANCE identity panel first.",
-            "Skim the MetaRail for the ordinal dimensions that matter to you.",
-            "Read only the sections that answer your question - the in-page index keeps you oriented.",
+            "Use the orientation band to confirm context, impact, ownership, or decision shape.",
+            "Jump directly to the relevant section from the entry map in the masthead.",
+            "Follow connected references when the problem crosses catalog boundaries.",
           ]}
         />
       </div>
@@ -196,24 +196,19 @@ const sections = [
       </p>
       <ul class="nsb-about__chassis">
         <li>
-          <strong>Masthead.</strong> Category code + catalog reference
-          number (e.g. <span class="nsb-about__mono">FM-05</span>), the
-          entry title, and one or two severity-style pills that map
-          gravity to a grayscale weight ramp.
+          <strong>Orientation masthead.</strong> Category code, catalog
+          reference number (e.g. <span class="nsb-about__mono">FM-05</span>),
+          title, summary, and a compact map of the sections in that entry.
         </li>
         <li>
-          <strong>MetaRail.</strong> A framed strip of ordinal
-          attributes with bar-ladder indicators: severity, frequency,
-          detectability, difficulty, confidence. The same ladders
-          drive the reading-guide tiles on each category landing page.
+          <strong>Metadata facts.</strong> A compact band for the dimensions
+          that change how the entry should be read: severity, frequency,
+          detectability, reversibility, difficulty, ownership, and confidence.
         </li>
         <li>
-          <strong>At-a-glance.</strong> Three to five identity rows:
-          what the entry is, what it is often mistaken for, a
-          calibration cue for when it is <em>not</em> the right read
-          (&ldquo;not necessarily a problem when&rdquo; on RF,
-          &ldquo;do not use when&rdquo; on EP), and who owns it.
-          Framing, not prose.
+          <strong>Identity and calibration.</strong> Short fields that establish
+          context, name common misreads, show when the pattern does not apply,
+          and identify who is best placed to notice or act.
         </li>
         <li>
           <strong>Narrative sections.</strong> Category-specific and
@@ -232,10 +227,10 @@ const sections = [
         </li>
       </ul>
       <p>
-        Category identity shows up as accent color on the masthead and
-        on relationship panels. Severity shows up as a grayscale weight
-        ramp. Those two channels stay strictly separate: color is never
-        severity, weight is never category.
+        Category identity appears as the accent rule and section markers.
+        Severity remains a separate grayscale signal. Those two channels
+        stay distinct: color identifies the catalog; weight communicates
+        gravity or difficulty.
       </p>
     </section>
 
@@ -326,11 +321,13 @@ const sections = [
     <section class="nsb-about__section">
       <SectionHeader id="sec-editorial" step="08" title="Editorial note, feedback, and licensing" />
       <p>
-        Written and maintained by a practicing software engineer.
-        Patterns in this catalog are drawn from repeated field
-        observation (what recurs across teams, stacks, and time), not
-        from a branded methodology or a formal framework. Entries are
-        deliberately low-ego: named patterns, not personal war stories.
+        Written and maintained by a hands-on software engineer with
+        decades of experience across startups, enterprises, and
+        distributed teams. Patterns in this catalog are drawn from
+        repeated field observation (what recurs across teams, stacks,
+        and time), not from a branded methodology or a formal
+        framework. Entries are deliberately low-ego: named patterns,
+        not personal war stories.
       </p>
       <p>
         If an entry lands wrong, if a cross-reference feels forced,

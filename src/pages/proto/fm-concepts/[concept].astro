@@ -1,0 +1,836 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { listEntries } from "@/lib/load";
+import { formatRefCode, partitionRefs, resolveSlug } from "@/lib/resolve";
+import { ensureValidated } from "@/lib/validate";
+import type { FailureModeEntry } from "@/content/schemas/failure-mode";
+
+type ConceptId = "dossier" | "trajectory" | "stage-guide" | "review-brief";
+type Concept = { id: ConceptId; number: string; title: string; mode: string; description: string };
+
+const concepts: Concept[] = [
+  { id: "dossier", number: "01", title: "Pattern dossier", mode: "Evidence-led", description: "A technical case file for identifying and explaining the pattern." },
+  { id: "trajectory", number: "02", title: "Annotated trajectory", mode: "Time-led", description: "A causal map of escalation, signals, and intervention points." },
+  { id: "stage-guide", number: "03", title: "Stage guide", mode: "Situation-led", description: "Advice organized around where the team is right now." },
+  { id: "review-brief", number: "04", title: "Architecture review brief", mode: "Decision-led", description: "A concise assessment designed to enter a technical review." },
+];
+
+export function getStaticPaths() {
+  return ["dossier", "trajectory", "stage-guide", "review-brief"].map((concept) => ({
+    params: { concept },
+  }));
+}
+
+ensureValidated();
+const conceptId = Astro.params.concept as ConceptId;
+const concept = concepts.find((item) => item.id === conceptId);
+if (!concept) throw new Error(`Unknown failure mode concept: ${conceptId}`);
+const entries = listEntries("FM") as FailureModeEntry[];
+const entry = entries.find((item) => item.slug === "friendly-rewrite");
+if (!entry) throw new Error("Friendly Rewrite entry not found");
+const entryIndex = entries.findIndex((item) => item.slug === entry.slug);
+const { refCode } = formatRefCode("FM", entryIndex, entries.length);
+
+const capFirst = (value: string | undefined | null): string => {
+  if (typeof value !== "string") return "";
+  const text = value.trimStart();
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
+};
+
+const trajectory = [
+  {
+    number: "01",
+    title: "Legitimate pain",
+    state: capFirst(entry.starts),
+    belief: capFirst(entry.feelsReasonableBecause),
+    signal: entry.warningSigns.early[2],
+    intervention: "Require a displacement sequence before approving the architecture.",
+  },
+  {
+    number: "02",
+    title: "Parallel build",
+    state: "The replacement becomes a second product while the original remains operationally necessary.",
+    belief: "Parity feels close enough that adding new scope appears efficient.",
+    signal: entry.warningSigns.mid[0],
+    intervention: capFirst(entry.immediateActions[0]),
+  },
+  {
+    number: "03",
+    title: "Moving landing zone",
+    state: "Scope expands and the definition of done changes as the replacement develops.",
+    belief: "The next milestone will finally unlock the cutover.",
+    signal: entry.warningSigns.mid[2],
+    intervention: capFirst(entry.immediateActions[1]),
+  },
+  {
+    number: "04",
+    title: "Dual-system permanence",
+    state: capFirst(entry.ends),
+    belief: "One final push—or another rewrite—will recover the investment.",
+    signal: entry.warningSigns.late[1],
+    intervention: capFirst(entry.counterMove),
+  },
+];
+
+const pretty = (value: string): string =>
+  value.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+
+const confusedPatterns = (entry.easilyConfusedWith ?? []).map((item) => ({
+  ...item,
+  ref: resolveSlug(item.pattern),
+}));
+
+const relationshipGroups = [
+  { label: "Often leads to", refs: entry.oftenLeadsTo },
+  { label: "Often caused by", refs: entry.oftenCausedBy },
+  { label: "Related red flags", refs: entry.relatedRedFlags },
+  { label: "Related decisions", refs: entry.relatedTechDecisions },
+  { label: "Related playbooks", refs: entry.relatedPlaybooks },
+  { label: "Also see", refs: entry.relatedFailureModes },
+]
+  .map((group) => ({ ...group, ...partitionRefs(group.refs) }))
+  .filter((group) => group.resolved.length > 0 || group.unresolved.length > 0);
+
+const stages = [
+  {
+    id: "considering",
+    number: "01",
+    title: "Considering a rewrite",
+    status: "The decision is still reversible",
+    prompt: "The current system is painful and a clean slate is being proposed.",
+    signs: entry.warningSigns.early,
+    action: "Before approving architecture, require the first replacement slice, its cutover, and the dependency it will retire.",
+    question: "What disappears when the first slice ships?",
+  },
+  {
+    id: "parallel",
+    number: "02",
+    title: "Building in parallel",
+    status: "Control scope now",
+    prompt: "The old system remains live while the replacement accumulates functionality.",
+    signs: entry.warningSigns.mid.slice(0, 2),
+    action: capFirst(entry.immediateActions[0]),
+    question: "Which new requests are being added before parity?",
+  },
+  {
+    id: "almost",
+    number: "03",
+    title: "Almost ready for months",
+    status: "Force a cutover test",
+    prompt: "Dates keep moving, confidence remains high, and done cannot be stated plainly.",
+    signs: [entry.warningSigns.mid[2], entry.warningSigns.late[1]],
+    action: capFirst(entry.counterMove),
+    question: "Can one valuable slice move completely this iteration?",
+  },
+  {
+    id: "dual",
+    number: "04",
+    title: "Supporting both systems",
+    status: "Treat recovery as retirement work",
+    prompt: "Both systems now receive urgent fixes and neither can be safely abandoned.",
+    signs: [entry.warningSigns.late[0], entry.warningSigns.late[2]],
+    action: "Stop funding replacement scope that does not remove an old dependency, workflow, or operational obligation.",
+    question: "What can be retired—not merely replaced—next?",
+  },
+];
+---
+<BaseLayout title={`[Concept ${concept.number}] ${concept.title}`} description={concept.description} accent="fm" noIndex>
+  <article class:list={["concept", `concept--${concept.id}`]}>
+    <nav class="concept-nav" aria-label="Failure mode presentation concepts">
+      <a class="concept-nav__all" href="/proto/fm-concepts">All concepts</a>
+      <ol>
+        {concepts.map((item) => (
+          <li><a class:list={{ active: item.id === concept.id }} href={`/proto/fm-concepts/${item.id}`} aria-current={item.id === concept.id ? "page" : undefined}>{item.number}</a></li>
+        ))}
+      </ol>
+      <a class="concept-nav__live" href={`/failure-modes/${entry.slug}`}>Live entry</a>
+    </nav>
+
+    <header class="concept-head">
+      <div>
+        <span>Concept {concept.number}</span>
+        <span>{concept.mode}</span>
+      </div>
+      <h1>{concept.title}</h1>
+      <p>{concept.description}</p>
+    </header>
+
+    {concept.id === "dossier" && (
+      <main class="dossier">
+        <header class="dossier__case-head">
+          <div>
+            <span>Case {refCode}</span>
+            <span>Failure mode · Planning</span>
+          </div>
+          <p>Assessment status <strong>High confidence</strong></p>
+        </header>
+
+        <div class="dossier__title">
+          <div>
+            <p>Pattern under review</p>
+            <h2>{entry.title}</h2>
+            <p>{entry.summary}</p>
+          </div>
+          <dl>
+            <div><dt>Impact</dt><dd>{entry.severity}</dd></div>
+            <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>
+            <div><dt>Recovery</dt><dd>{entry.recoveryDifficulty}</dd></div>
+          </dl>
+        </div>
+
+        <section class="dossier__threshold">
+          <span>Diagnostic threshold</span>
+          <p>The replacement remains “almost ready” while both old and new systems continue to attract scope and urgent fixes.</p>
+        </section>
+
+        <div class="dossier__body">
+          <section class="dossier__evidence">
+            <header><span>A</span><h3>Evidence to look for</h3></header>
+            <ol>
+              {[entry.warningSigns.mid[0], entry.warningSigns.mid[1], entry.warningSigns.late[0], entry.warningSigns.late[1]].map((item, index) => (
+                <li><span>E-{String(index + 1).padStart(2, "0")}</span><p>{capFirst(item)}</p></li>
+              ))}
+            </ol>
+          </section>
+
+          <aside class="dossier__finding">
+            <span>Assessment</span>
+            <p>The project is no longer only replacing software. It is creating a second product without a controlled path for displacing the first.</p>
+          </aside>
+        </div>
+
+        <div class="dossier__decision-grid">
+          <section>
+            <span>Recommended intervention</span>
+            <h3>{capFirst(entry.firstMove)}</h3>
+            <ol>{entry.immediateActions.map((item) => <li>{capFirst(item)}</li>)}</ol>
+          </section>
+          <section class="dossier__exception">
+            <span>Alternative explanation</span>
+            <h3>This may be a justified rewrite when:</h3>
+            <p>{capFirst(entry.falsePositive)}</p>
+            <p>A credible plan names staged cutovers, explicit retirement criteria, and the scope that will not enter the replacement.</p>
+          </section>
+        </div>
+
+        <footer class="dossier__stamp">
+          <span>Next review question</span>
+          <p>What will be retired when the next milestone ships?</p>
+        </footer>
+      </main>
+    )}
+
+    {concept.id === "trajectory" && (
+      <main class="trajectory">
+        <header class="trajectory__intro">
+          <p>{refCode} · {entry.title}</p>
+          <h2>How a reasonable rewrite becomes a permanent second system</h2>
+          <div><span>Belief above the line</span><span>Observed state on the line</span><span>Signal and intervention below</span></div>
+        </header>
+
+        <ol class="trajectory__map">
+          {trajectory.map((phase) => (
+            <li class="trajectory__phase">
+              <div class="trajectory__belief">
+                <span>What the team believes</span>
+                <p>{phase.belief}</p>
+              </div>
+              <div class="trajectory__node">
+                <span>{phase.number}</span>
+                <h3>{phase.title}</h3>
+              </div>
+              <p class="trajectory__state">{phase.state}</p>
+              <div class="trajectory__signal">
+                <span>Observable signal</span>
+                <p>{capFirst(phase.signal)}</p>
+              </div>
+              <div class="trajectory__move">
+                <span>Intervention</span>
+                <p>{phase.intervention}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <aside class="trajectory__trap">
+          <span>Recovery trap</span>
+          <p>{capFirst(entry.recoveryTrap)}</p>
+        </aside>
+      </main>
+    )}
+
+    {concept.id === "stage-guide" && (
+      <main class="stage-guide">
+        <header class="stage-guide__intro">
+          <p>{refCode} · Active intervention guide</p>
+          <h2>Where is your team now?</h2>
+          <p>Start with the closest description. The useful action changes as the rewrite becomes harder to reverse.</p>
+          <nav aria-label="Rewrite stages">
+            {stages.map((stage) => <a href={`#${stage.id}`}><span>{stage.number}</span>{stage.title}</a>)}
+          </nav>
+        </header>
+
+        <section class="stage-guide__diagnosis">
+          <div class="stage-guide__diagnosis-lede">
+            <span>Before choosing a stage</span>
+            <h3>Is this actually the Friendly Rewrite?</h3>
+            <p>{capFirst(entry.whatItIs)}</p>
+            <p><strong>The boundary:</strong> a rewrite becomes this failure mode when displacement has no disciplined sequence or stable endpoint.</p>
+          </div>
+          <dl class="stage-guide__facts">
+            <div><dt>Severity</dt><dd>{entry.severity}</dd></div>
+            <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>
+            <div><dt>Lifecycle</dt><dd>{entry.lifecycleStages.join(" · ")}</dd></div>
+            <div><dt>Blast radius</dt><dd>{entry.blastRadius?.join(" · ")}</dd></div>
+            <div><dt>First noticed by</dt><dd>{entry.whoNoticesFirst?.join(" · ")}</dd></div>
+            <div><dt>Pattern confidence</dt><dd>{entry.patternConfidence}</dd></div>
+          </dl>
+          <div class="stage-guide__healthy">
+            <h4>Why it still looks healthy</h4>
+            <ul>{entry.looksHealthyBecause?.map((item) => <li>{capFirst(item)}</li>)}</ul>
+          </div>
+          <div class="stage-guide__identity">
+            <p><strong>Mistaken for</strong> {entry.mistakenFor}</p>
+            <p><strong>Often presented as</strong> {entry.oftenMistakenAs}</p>
+            {entry.alternativeNames && entry.alternativeNames.length > 0 && <p><strong>Also known as</strong> {entry.alternativeNames.join(" · ")}</p>}
+          </div>
+        </section>
+
+        <div class="stage-guide__stages">
+          {stages.map((stage, index) => (
+            <section class:list={["stage-card", { "stage-card--late": index === stages.length - 1 }]} id={stage.id}>
+              <div class="stage-card__number">{stage.number}</div>
+              <header>
+                <p>{stage.status}</p>
+                <h3>{stage.title}</h3>
+                <p>{stage.prompt}</p>
+              </header>
+              <div class="stage-card__signals">
+                <span>Signals</span>
+                <ul>{stage.signs.map((item) => <li>{capFirst(item)}</li>)}</ul>
+              </div>
+              <div class="stage-card__action">
+                <span>Do next</span>
+                <p>{stage.action}</p>
+              </div>
+              <div class="stage-card__question">
+                <span>Ask in the next review</span>
+                <p>{stage.question}</p>
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <section class="stage-guide__plan">
+          <header><span>Recovery plan</span><h3>Move from replacement progress to retirement progress</h3></header>
+          <div class="stage-guide__plan-grid">
+            <section><h4>Do now</h4><ol>{entry.immediateActions.map((item) => <li>{capFirst(item)}</li>)}</ol></section>
+            <section><h4>Fix structurally</h4><ol>{entry.structuralFixes.map((item) => <li>{capFirst(item)}</li>)}</ol></section>
+            <section class="stage-guide__avoid"><h4>Avoid</h4><ul>{entry.whatNotToDo?.map((item) => <li>{capFirst(item)}</li>)}</ul></section>
+          </div>
+          <dl class="stage-guide__tradeoffs">
+            <div><dt>First move</dt><dd>{capFirst(entry.firstMove)}</dd></div>
+            <div><dt>Hard trade-off</dt><dd>{capFirst(entry.hardTradeoff)}</dd></div>
+            <div><dt>Recovery trap</dt><dd>{capFirst(entry.recoveryTrap)}</dd></div>
+          </dl>
+        </section>
+
+        <section class="stage-guide__distinctions">
+          <header><span>Diagnostic boundaries</span><h3>Nearby patterns and legitimate exceptions</h3></header>
+          <div class="stage-guide__confused">
+            {confusedPatterns.map((item) => (
+              <article>
+                <h4>{item.ref ? <a href={item.ref.href}>{item.ref.title}</a> : capFirst(item.pattern)}</h4>
+                <p>{capFirst(item.distinction)}</p>
+              </article>
+            ))}
+          </div>
+          <aside><strong>This is not necessarily the failure mode when:</strong> {capFirst(entry.falsePositive)}</aside>
+        </section>
+
+        {entry.commonQuote && (
+          <blockquote class="stage-guide__quote">
+            <p>“{entry.commonQuote}”</p>
+            <cite>{entry.whoSaysThis}</cite>
+          </blockquote>
+        )}
+
+        <section class="stage-guide__notes">
+          <header><span>Notes from practice</span><h3>What experienced teams check</h3></header>
+          <dl>
+            <div><dt>Best moment to intervene</dt><dd>{capFirst(entry.bestMomentToIntervene)}</dd></div>
+            <div><dt>Counter move</dt><dd>{capFirst(entry.counterMove)}</dd></div>
+            <div><dt>False positive</dt><dd>{capFirst(entry.falsePositive)}</dd></div>
+          </dl>
+        </section>
+
+        <details class="stage-guide__appendix" open>
+          <summary>AI considerations</summary>
+          <div>
+            <section><h4>Where AI can help</h4><ul>{entry.aiCanHelpWith?.map((item) => <li>{capFirst(item)}</li>)}</ul></section>
+            <section><h4>Where AI makes it worse</h4><ul>{entry.aiCanMakeWorseBy?.map((item) => <li>{capFirst(item)}</li>)}</ul></section>
+            {entry.aiFalseConfidence && <p class="stage-guide__ai-warning"><strong>False confidence:</strong> {capFirst(entry.aiFalseConfidence)}</p>}
+            {entry.aiSpecificNotes && <p><strong>Bottom line:</strong> {capFirst(entry.aiSpecificNotes)}</p>}
+          </div>
+        </details>
+
+        <details class="stage-guide__appendix">
+          <summary>Connected patterns</summary>
+          <div class="stage-guide__relationships">
+            {relationshipGroups.map((group) => (
+              <section>
+                <h4>{group.label}</h4>
+                <ul>
+                  {group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}
+                  {group.unresolved.map((item) => <li>{pretty(item)} <small>pending</small></li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </details>
+
+        <footer class="stage-guide__footer">
+          <span>At every stage</span>
+          <p>Measure retirement and cutover—not code written, architecture completed, or rewrite-team morale.</p>
+        </footer>
+      </main>
+    )}
+
+    {concept.id === "review-brief" && (
+      <main class="review">
+        <header class="review__document-head">
+          <div><span>Architecture review</span><strong>Assessment brief</strong></div>
+          <dl>
+            <div><dt>Reference</dt><dd>{refCode}</dd></div>
+            <div><dt>Risk</dt><dd>{entry.severity}</dd></div>
+            <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>
+            <div><dt>Decision state</dt><dd>Intervention required</dd></div>
+          </dl>
+        </header>
+
+        <div class="review__title">
+          <p>Subject</p>
+          <h2>{entry.title}</h2>
+          <p>{entry.summary}</p>
+        </div>
+
+        <section class="review__classification">
+          <dl>
+            <div><dt>Lifecycle</dt><dd>{entry.lifecycleStages.join(" · ")}</dd></div>
+            <div><dt>Recovery difficulty</dt><dd>{entry.recoveryDifficulty}</dd></div>
+            <div><dt>Blast radius</dt><dd>{entry.blastRadius?.join(" · ")}</dd></div>
+            <div><dt>First noticed by</dt><dd>{entry.whoNoticesFirst?.join(" · ")}</dd></div>
+            <div><dt>Pattern confidence</dt><dd>{entry.patternConfidence}</dd></div>
+          </dl>
+          <p><strong>Aliases:</strong> {entry.alternativeNames?.join(" · ")}</p>
+        </section>
+
+        <section class="review-row">
+          <div><span>01</span><h3>Observation</h3></div>
+          <div>
+            <p>{capFirst(entry.whatItIs)}</p>
+            <p>A replacement system is being built alongside the current system. Both continue to receive operational fixes and product scope.</p>
+          </div>
+        </section>
+        <section class="review-row review-row--assessment">
+          <div><span>02</span><h3>Assessment</h3></div>
+          <div>
+            <p>This is becoming a parallel product rather than a controlled migration. The primary risk is not implementation quality; it is the absence of a stable displacement path.</p>
+            <dl class="review__misread">
+              <div><dt>Mistaken for</dt><dd>{entry.mistakenFor}</dd></div>
+              <div><dt>Presented as</dt><dd>{entry.oftenMistakenAs}</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="review-row review-row--arc">
+          <div><span>03</span><h3>Mechanism</h3></div>
+          <ol>
+            <li><strong>Starts</strong><p>{capFirst(entry.starts)}</p></li>
+            <li><strong>Feels reasonable</strong><p>{capFirst(entry.feelsReasonableBecause)}</p></li>
+            <li><strong>Escalates</strong><p>{capFirst(entry.escalates)}</p></li>
+            <li><strong>Ends</strong><p>{capFirst(entry.ends)}</p></li>
+          </ol>
+        </section>
+        <section class="review-row review-row--evidence">
+          <div><span>04</span><h3>Evidence</h3></div>
+          <div class="review__evidence-stages">
+            <section><h4>Early</h4><ul>{entry.warningSigns.early.map((item) => <li>{capFirst(item)}</li>)}</ul></section>
+            <section><h4>Mid</h4><ul>{entry.warningSigns.mid.map((item) => <li>{capFirst(item)}</li>)}</ul></section>
+            <section><h4>Late</h4><ul>{entry.warningSigns.late.map((item) => <li>{capFirst(item)}</li>)}</ul></section>
+          </div>
+        </section>
+        <section class="review-row review-row--healthy">
+          <div><span>05</span><h3>Why it appears healthy</h3></div>
+          <ul>{entry.looksHealthyBecause?.map((item) => <li>{capFirst(item)}</li>)}</ul>
+        </section>
+        <section class="review-row review-row--causes">
+          <div><span>06</span><h3>Contributing conditions</h3></div>
+          <ul>{entry.whyItHappens.map((item) => <li>{capFirst(item)}</li>)}</ul>
+        </section>
+        <section class="review-row review-row--risk">
+          <div><span>07</span><h3>Risk</h3></div>
+          <div>
+            <p>{capFirst(entry.ends)} The organization funds two systems while confidence in both declines.</p>
+            <dl class="review__risk-notes">
+              <div><dt>Hard trade-off</dt><dd>{capFirst(entry.hardTradeoff)}</dd></div>
+              <div><dt>Recovery trap</dt><dd>{capFirst(entry.recoveryTrap)}</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="review-row review-row--recommendation">
+          <div><span>08</span><h3>Recommendation</h3></div>
+          <div>
+            <p class="review__lead">{capFirst(entry.counterMove)}</p>
+            <div class="review__actions">
+              <section><h4>Immediate</h4><ol>{entry.immediateActions.map((item) => <li>{capFirst(item)}</li>)}</ol></section>
+              <section><h4>Structural</h4><ol>{entry.structuralFixes.map((item) => <li>{capFirst(item)}</li>)}</ol></section>
+            </div>
+            <aside><strong>Do not:</strong> {entry.whatNotToDo?.map(capFirst).join("; ")}.</aside>
+          </div>
+        </section>
+        <section class="review-row review-row--ai">
+          <div><span>09</span><h3>AI considerations</h3></div>
+          <div>
+            <section><h4>Potential assistance</h4><ul>{entry.aiCanHelpWith?.map((item) => <li>{capFirst(item)}</li>)}</ul></section>
+            <section><h4>Amplification risk</h4><ul>{entry.aiCanMakeWorseBy?.map((item) => <li>{capFirst(item)}</li>)}</ul></section>
+            {entry.aiFalseConfidence && <p><strong>False confidence:</strong> {capFirst(entry.aiFalseConfidence)}</p>}
+            {entry.aiSpecificNotes && <p><strong>Review position:</strong> {capFirst(entry.aiSpecificNotes)}</p>}
+          </div>
+        </section>
+        <section class="review-row review-row--dissent">
+          <div><span>10</span><h3>Dissent / exception</h3></div>
+          <div>
+            <p>{capFirst(entry.falsePositive)} The review should therefore challenge the migration mechanics, not prohibit rewrites categorically.</p>
+            <div class="review__confused">
+              {confusedPatterns.map((item) => (
+                <article><h4>{item.ref ? <a href={item.ref.href}>{item.ref.title}</a> : capFirst(item.pattern)}</h4><p>{capFirst(item.distinction)}</p></article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section class="review-row review-row--practice">
+          <div><span>11</span><h3>Practitioner notes</h3></div>
+          <dl>
+            <div><dt>Best intervention point</dt><dd>{capFirst(entry.bestMomentToIntervene)}</dd></div>
+            <div><dt>First move</dt><dd>{capFirst(entry.firstMove)}</dd></div>
+            <div><dt>Counter move</dt><dd>{capFirst(entry.counterMove)}</dd></div>
+          </dl>
+        </section>
+        {entry.commonQuote && (
+          <blockquote class="review__quote"><p>“{entry.commonQuote}”</p><cite>{entry.whoSaysThis}</cite></blockquote>
+        )}
+        <section class="review__references">
+          <header><span>12</span><h3>References and connected patterns</h3></header>
+          <div>
+            {relationshipGroups.map((group) => (
+              <section>
+                <h4>{group.label}</h4>
+                <ul>
+                  {group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}
+                  {group.unresolved.map((item) => <li>{pretty(item)} <small>pending</small></li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <footer class="review__decision">
+          <span>Decision requested</span>
+          <p>Do not approve further replacement scope until one valuable slice has explicit cutover and retirement criteria.</p>
+        </footer>
+      </main>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .concept {
+    width: min(100%, 84rem);
+    margin-inline: auto;
+    padding: var(--space-4) var(--gutter) var(--space-10);
+  }
+  .concept-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .concept-nav a { text-decoration: none; }
+  .concept-nav ol { display: flex; gap: var(--space-2); margin: 0; list-style: none; }
+  .concept-nav ol a { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid var(--color-frame); }
+  .concept-nav ol a.active { background: var(--color-frame); color: var(--color-yellow); }
+  .concept-nav__live { justify-self: end; }
+  .concept-head { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); padding: var(--space-6) 0; }
+  .concept-head > div { display: flex; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-current-deep); }
+  .concept-head > div span + span::before { content: "·"; margin-right: var(--space-3); color: var(--color-ink-faint); }
+  .concept-head h1 { margin: 0; font-size: clamp(2rem, 5vw, 4rem); line-height: 0.95; letter-spacing: -0.05em; font-weight: 900; }
+  .concept-head > p { grid-column: 2; max-width: 35rem; margin: -1rem 0 0; color: var(--color-ink-soft); }
+
+  .dossier { background: var(--color-surface); border: 3px solid var(--color-frame); }
+  .dossier__case-head { display: flex; justify-content: space-between; gap: var(--space-5); padding: var(--space-3) var(--space-5); background: var(--color-frame); color: var(--color-surface); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .dossier__case-head div { display: flex; gap: var(--space-5); }
+  .dossier__case-head p { margin: 0; }
+  .dossier__case-head strong { color: var(--color-yellow); }
+  .dossier__title { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-7); padding: var(--space-7); }
+  .dossier__title > div > p:first-child, .dossier__threshold span, .dossier__finding span, .dossier__decision-grid span, .dossier__stamp span {
+    display: block; margin: 0 0 var(--space-2); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase;
+  }
+  .dossier__title h2 { margin: 0; font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.82; letter-spacing: -0.065em; text-transform: uppercase; font-weight: 950; }
+  .dossier__title > div > p:last-child { max-width: 40rem; margin: var(--space-5) 0 0; font-size: var(--text-lg); }
+  .dossier__title dl { margin: 0; border-top: 2px solid var(--color-frame); }
+  .dossier__title dl div { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-rule); }
+  .dossier__title dt { font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; }
+  .dossier__title dd { margin: 0; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 850; text-transform: uppercase; }
+  .dossier__threshold { margin: 0 var(--space-7); padding: var(--space-5); border-left: 6px solid var(--accent-current); background: var(--accent-current-wash); }
+  .dossier__threshold p { max-width: 52rem; margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.3; font-weight: 650; }
+  .dossier__body { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-7); padding: var(--space-7); }
+  .dossier__evidence header { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-3); border-bottom: 2px solid var(--color-frame); }
+  .dossier__evidence header span { display: grid; place-items: center; width: 2rem; height: 2rem; background: var(--color-frame); color: var(--color-surface); font-family: var(--font-mono); }
+  .dossier__evidence h3 { margin: 0; font-size: var(--text-xl); font-weight: 850; }
+  .dossier__evidence ol { margin: 0; list-style: none; }
+  .dossier__evidence li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-rule); }
+  .dossier__evidence li span { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; color: var(--accent-current-deep); }
+  .dossier__evidence li p { margin: 0; }
+  .dossier__finding { align-self: start; padding: var(--space-5); border: 2px solid var(--color-frame); }
+  .dossier__finding p { margin: 0; font-size: 1.1rem; line-height: 1.55; }
+  .dossier__decision-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid var(--color-frame); }
+  .dossier__decision-grid section { padding: var(--space-7); }
+  .dossier__decision-grid section + section { border-left: 2px solid var(--color-frame); }
+  .dossier__decision-grid h3 { margin: 0 0 var(--space-4); font-size: var(--text-lg); line-height: 1.25; font-weight: 850; }
+  .dossier__decision-grid ol { margin-bottom: 0; }
+  .dossier__exception { background: var(--color-paper-alt); }
+  .dossier__exception p { line-height: 1.55; }
+  .dossier__stamp { display: grid; grid-template-columns: 13rem 1fr; gap: var(--space-5); padding: var(--space-4) var(--space-7); background: var(--color-yellow); border-top: 3px solid var(--color-frame); }
+  .dossier__stamp span, .dossier__stamp p { margin: 0; }
+  .dossier__stamp p { font-family: var(--font-sans); font-weight: 850; }
+
+  .trajectory { padding: clamp(2rem, 5vw, 4rem); background: var(--color-surface); border: 3px solid var(--color-frame); overflow: hidden; }
+  .trajectory__intro p { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-current-deep); }
+  .trajectory__intro h2 { max-width: 18ch; margin: 0; font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 0.95; letter-spacing: -0.05em; font-weight: 900; }
+  .trajectory__intro > div { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-5); font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; color: var(--color-ink-soft); }
+  .trajectory__intro > div span::before { content: "■"; margin-right: var(--space-2); }
+  .trajectory__intro > div span:nth-child(1)::before { color: var(--color-blue); }
+  .trajectory__intro > div span:nth-child(2)::before { color: var(--color-frame); }
+  .trajectory__intro > div span:nth-child(3)::before { color: var(--accent-current); }
+  .trajectory__map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: var(--space-9) 0 0; list-style: none; }
+  .trajectory__map::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 13.65rem; border-top: 4px solid var(--color-frame); }
+  .trajectory__phase { position: relative; min-width: 0; padding-inline: var(--space-3); }
+  .trajectory__belief { min-height: 10.5rem; padding: var(--space-4); background: var(--color-blue-soft); border-top: 4px solid var(--color-blue); }
+  .trajectory__belief span, .trajectory__signal span, .trajectory__move span, .trajectory__trap span { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .trajectory__belief p, .trajectory__signal p, .trajectory__move p { margin: var(--space-2) 0 0; font-size: var(--text-sm); line-height: 1.45; }
+  .trajectory__node { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--space-2); min-height: 4rem; margin-top: var(--space-4); background: var(--color-surface); }
+  .trajectory__node > span { display: grid; place-items: center; flex: 0 0 2.5rem; height: 2.5rem; background: var(--color-frame); color: var(--color-yellow); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 800; }
+  .trajectory__node h3 { margin: 0; font-size: var(--text-base); line-height: 1.05; font-weight: 900; }
+  .trajectory__state { min-height: 9rem; margin: var(--space-3) 0 0; padding-right: var(--space-2); font-size: var(--text-sm); line-height: 1.5; }
+  .trajectory__signal, .trajectory__move { padding: var(--space-4); border-top: 3px solid var(--color-frame); }
+  .trajectory__signal { min-height: 8.5rem; background: var(--color-paper-alt); }
+  .trajectory__move { min-height: 9.5rem; margin-top: var(--space-3); background: var(--accent-current-wash); border-color: var(--accent-current); }
+  .trajectory__move span { color: var(--accent-current-deep); }
+  .trajectory__trap { display: grid; grid-template-columns: 10rem 1fr; gap: var(--space-5); margin-top: var(--space-6); padding: var(--space-4) var(--space-5); border-left: 6px solid var(--color-red); background: var(--color-red-soft); }
+  .trajectory__trap span, .trajectory__trap p { margin: 0; }
+  .trajectory__trap span { color: var(--color-red-deep); }
+
+  .stage-guide { max-width: 64rem; margin-inline: auto; }
+  .stage-guide__intro { padding: clamp(2rem, 5vw, 4rem); background: var(--color-frame); color: var(--color-surface); }
+  .stage-guide__intro > p:first-child { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-yellow); }
+  .stage-guide__intro h2 { margin: 0; font-size: clamp(2.8rem, 8vw, 6rem); line-height: 0.88; letter-spacing: -0.06em; font-weight: 950; }
+  .stage-guide__intro > p:nth-child(3) { max-width: 38rem; margin: var(--space-5) 0 0; font-size: var(--text-lg); color: var(--color-rule-soft); }
+  .stage-guide__intro nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: var(--space-7); background: var(--color-label); }
+  .stage-guide__intro nav a { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); background: #171719; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 750; text-decoration: none; }
+  .stage-guide__intro nav a:hover { background: var(--accent-current-deep); }
+  .stage-guide__intro nav span { font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-yellow); }
+  .stage-guide__stages { border-inline: 3px solid var(--color-frame); }
+  .stage-card { display: grid; grid-template-columns: 5rem minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-6); padding: var(--space-7); border-bottom: 3px solid var(--color-frame); scroll-margin-top: var(--space-5); }
+  .stage-card__number { grid-row: span 3; font-family: var(--font-mono); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--accent-current); }
+  .stage-card header { grid-column: 2 / -1; }
+  .stage-card header > p:first-child, .stage-card__signals > span, .stage-card__action > span, .stage-card__question > span, .stage-guide__footer span { display: block; margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-current-deep); }
+  .stage-card header h3 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1; letter-spacing: -0.04em; font-weight: 900; }
+  .stage-card header > p:last-child { max-width: 40rem; margin: var(--space-3) 0 0; font-size: var(--text-lg); }
+  .stage-card__signals { grid-column: 2; }
+  .stage-card__signals ul { margin-bottom: 0; }
+  .stage-card__signals li { margin-bottom: var(--space-2); }
+  .stage-card__action { grid-column: 3; padding: var(--space-4); background: var(--color-yellow); }
+  .stage-card__action span { color: var(--color-ink); }
+  .stage-card__action p { margin: 0; font-family: var(--font-sans); font-weight: 800; line-height: 1.4; }
+  .stage-card__question { grid-column: 2 / -1; display: grid; grid-template-columns: 12rem 1fr; gap: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-rule); }
+  .stage-card__question p { margin: 0; font-size: 1.1rem; font-style: italic; }
+  .stage-card--late { background: var(--color-red-soft); }
+  .stage-card--late .stage-card__number, .stage-card--late header > p:first-child { color: var(--color-red-deep); }
+  .stage-guide__diagnosis, .stage-guide__plan, .stage-guide__distinctions, .stage-guide__notes { padding: var(--space-7); border-inline: 3px solid var(--color-frame); border-bottom: 3px solid var(--color-frame); }
+  .stage-guide__diagnosis { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-7); background: var(--color-surface); }
+  .stage-guide__diagnosis-lede > span, .stage-guide__plan > header span, .stage-guide__distinctions > header span, .stage-guide__notes > header span { display: block; margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-current-deep); }
+  .stage-guide__diagnosis h3, .stage-guide__plan > header h3, .stage-guide__distinctions > header h3, .stage-guide__notes > header h3 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1; letter-spacing: -0.04em; font-weight: 900; }
+  .stage-guide__diagnosis-lede > p { margin-top: var(--space-4); font-size: 1.08rem; line-height: 1.6; }
+  .stage-guide__facts { margin: 0; border-top: 2px solid var(--color-frame); }
+  .stage-guide__facts div { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-rule); }
+  .stage-guide__facts dt, .stage-guide__tradeoffs dt, .stage-guide__notes dt { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .stage-guide__facts dd { margin: 0; max-width: 60%; text-align: right; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 750; text-transform: uppercase; }
+  .stage-guide__healthy { grid-column: 1 / -1; }
+  .stage-guide__healthy h4, .stage-guide__plan-grid h4, .stage-guide__confused h4, .stage-guide__appendix h4 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 850; }
+  .stage-guide__healthy ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-7); margin: 0; list-style: none; }
+  .stage-guide__healthy li { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); }
+  .stage-guide__identity { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-rule); }
+  .stage-guide__identity p { margin: 0; font-size: var(--text-sm); }
+  .stage-guide__identity strong { margin-right: var(--space-2); font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; }
+  .stage-guide__plan > header, .stage-guide__distinctions > header, .stage-guide__notes > header { margin-bottom: var(--space-6); }
+  .stage-guide__plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .stage-guide__plan-grid section { padding-top: var(--space-3); border-top: 3px solid var(--color-frame); }
+  .stage-guide__plan-grid ol, .stage-guide__plan-grid ul { margin-bottom: 0; }
+  .stage-guide__plan-grid li { margin-bottom: var(--space-2); }
+  .stage-guide__plan-grid .stage-guide__avoid { padding: var(--space-4); border-top: 0; border-left: 5px solid var(--color-red); background: var(--color-red-soft); }
+  .stage-guide__tradeoffs { margin: var(--space-7) 0 0; }
+  .stage-guide__tradeoffs div, .stage-guide__notes dl div { display: grid; grid-template-columns: 10rem 1fr; gap: var(--space-5); padding: var(--space-4) 0; border-top: 1px solid var(--color-rule); }
+  .stage-guide__tradeoffs dd, .stage-guide__notes dd { margin: 0; line-height: 1.55; }
+  .stage-guide__confused { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .stage-guide__confused article { padding-top: var(--space-3); border-top: 2px solid var(--color-frame); }
+  .stage-guide__confused p { margin: 0; line-height: 1.5; }
+  .stage-guide__distinctions > aside { margin-top: var(--space-6); padding: var(--space-4); background: var(--accent-current-wash); border-left: 5px solid var(--accent-current); }
+  .stage-guide__quote { margin: 0; padding: var(--space-7); background: var(--color-frame); color: var(--color-surface); }
+  .stage-guide__quote p { margin: 0; font-size: clamp(1.8rem, 5vw, 3.5rem); font-style: italic; line-height: 1.1; }
+  .stage-guide__quote cite { display: block; margin-top: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); font-style: normal; text-transform: uppercase; color: var(--color-yellow); }
+  .stage-guide__notes dl { margin: 0; }
+  .stage-guide__appendix { border-inline: 3px solid var(--color-frame); border-bottom: 3px solid var(--color-frame); background: var(--color-surface); }
+  .stage-guide__appendix summary { padding: var(--space-4) var(--space-7); background: var(--color-paper-alt); cursor: pointer; font-family: var(--font-sans); font-weight: 850; }
+  .stage-guide__appendix > div { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); padding: var(--space-6) var(--space-7); }
+  .stage-guide__appendix > div > p { grid-column: 1 / -1; margin: 0; }
+  .stage-guide__ai-warning { padding-left: var(--space-4); border-left: 5px solid var(--color-red); }
+  .stage-guide__relationships { grid-template-columns: repeat(3, 1fr) !important; }
+  .stage-guide__relationships section { min-width: 0; }
+  .stage-guide__relationships ul { margin: 0; list-style: none; }
+  .stage-guide__relationships li { padding: var(--space-2) 0; border-top: 1px solid var(--color-rule); font-family: var(--font-sans); font-size: var(--text-sm); }
+  .stage-guide__relationships a { display: flex; gap: var(--space-2); font-weight: 700; }
+  .stage-guide__relationships a span { font-family: var(--font-mono); font-size: 0.62rem; color: var(--accent-current-deep); }
+  .stage-guide__relationships small { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; }
+  .stage-guide__footer { display: grid; grid-template-columns: 12rem 1fr; gap: var(--space-5); padding: var(--space-5) var(--space-7); background: var(--accent-current-deep); color: var(--color-surface); }
+  .stage-guide__footer span { color: var(--color-surface); }
+  .stage-guide__footer p { margin: 0; font-weight: 700; }
+
+  .review { max-width: 62rem; margin-inline: auto; background: var(--color-surface); border: 1px solid var(--color-rule-strong); box-shadow: 0.65rem 0.65rem 0 var(--color-rule-strong); }
+  .review__document-head { display: flex; justify-content: space-between; gap: var(--space-6); padding: var(--space-5) var(--space-7); border-top: 8px solid var(--accent-current); border-bottom: 2px solid var(--color-frame); }
+  .review__document-head > div { display: flex; flex-direction: column; font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase; }
+  .review__document-head > div strong { font-size: var(--text-base); }
+  .review__document-head dl { display: flex; gap: var(--space-5); margin: 0; }
+  .review__document-head dt { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; color: var(--color-label); }
+  .review__document-head dd { margin: 0; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 800; text-transform: uppercase; }
+  .review__title { padding: var(--space-8) var(--space-7); }
+  .review__title > p:first-child { margin: 0 0 var(--space-2); font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .review__title h2 { margin: 0; font-size: clamp(3rem, 8vw, 6rem); line-height: 0.85; letter-spacing: -0.06em; text-transform: uppercase; font-weight: 950; }
+  .review__title > p:last-child { max-width: 42rem; margin: var(--space-5) 0 0; font-size: var(--text-lg); }
+  .review__classification { padding: var(--space-4) var(--space-7); border-top: 1px solid var(--color-rule-strong); background: var(--color-paper-alt); }
+  .review__classification dl { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4); margin: 0; }
+  .review__classification dt, .review__misread dt, .review__risk-notes dt, .review-row--practice dt { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-label); }
+  .review__classification dd { margin: var(--space-1) 0 0; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 750; text-transform: uppercase; }
+  .review__classification > p { margin: var(--space-4) 0 0; font-size: var(--text-sm); }
+  .review-row { display: grid; grid-template-columns: 13rem 1fr; gap: var(--space-6); padding: var(--space-5) var(--space-7); border-top: 1px solid var(--color-rule-strong); }
+  .review-row > div:first-child { display: flex; gap: var(--space-3); align-items: baseline; }
+  .review-row > div:first-child span { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; color: var(--accent-current-deep); }
+  .review-row h3 { margin: 0; font-size: var(--text-base); font-weight: 850; }
+  .review-row > p, .review-row > ul, .review-row > div:last-child { margin: 0; line-height: 1.6; }
+  .review-row--assessment { background: var(--accent-current-wash); }
+  .review-row > div:last-child > p { margin-top: 0; }
+  .review__misread { display: flex; gap: var(--space-7); margin: var(--space-4) 0 0; }
+  .review__misread div { flex: 1; }
+  .review__misread dd, .review__risk-notes dd, .review-row--practice dd { margin: var(--space-1) 0 0; }
+  .review-row--arc > ol { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin: 0; list-style: none; }
+  .review-row--arc li { padding: var(--space-3); border-top: 2px solid var(--color-frame); }
+  .review-row--arc strong, .review__evidence-stages h4, .review__actions h4, .review-row--ai h4, .review__confused h4, .review__references h4 { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 850; }
+  .review-row--arc p { margin: var(--space-2) 0 0; }
+  .review__evidence-stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .review__evidence-stages section { padding-top: var(--space-2); border-top: 3px solid var(--color-frame); }
+  .review__evidence-stages section:nth-child(2) { border-color: #c48c18; }
+  .review__evidence-stages section:nth-child(3) { border-color: var(--color-red); }
+  .review__evidence-stages h4 { margin: 0 0 var(--space-2); }
+  .review__evidence-stages ul { margin-bottom: 0; }
+  .review__evidence-stages li, .review-row--healthy li, .review-row--causes li { margin-bottom: var(--space-2); }
+  .review-row--healthy > ul, .review-row--causes > ul { columns: 2; column-gap: var(--space-7); }
+  .review-row--healthy li, .review-row--causes li { break-inside: avoid; }
+  .review-row--risk { border-left: 6px solid var(--color-red); }
+  .review__risk-notes { margin: var(--space-4) 0 0; }
+  .review__risk-notes div { padding: var(--space-3) 0; border-top: 1px solid var(--color-rule); }
+  .review-row--recommendation { border-block: 3px solid var(--color-frame); }
+  .review__lead { margin: 0 0 var(--space-4); padding: var(--space-4); background: var(--color-yellow); font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 850; line-height: 1.35; }
+  .review__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .review__actions h4 { margin: 0 0 var(--space-2); }
+  .review__actions ol { margin-bottom: 0; }
+  .review-row--recommendation aside { margin-top: var(--space-5); padding: var(--space-3) var(--space-4); border-left: 5px solid var(--color-red); background: var(--color-red-soft); }
+  .review-row--ai section + section { margin-top: var(--space-4); }
+  .review-row--ai h4 { margin: 0 0 var(--space-2); }
+  .review-row--ai ul { margin-bottom: var(--space-3); }
+  .review-row--ai p { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); }
+  .review-row--dissent { background: var(--color-paper-alt); }
+  .review__confused { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-5); }
+  .review__confused article { padding-top: var(--space-3); border-top: 2px solid var(--color-frame); }
+  .review__confused h4, .review__confused p { margin: 0; }
+  .review__confused p { margin-top: var(--space-2); font-size: var(--text-sm); line-height: 1.5; }
+  .review-row--practice dl { margin: 0; }
+  .review-row--practice dl div { padding: var(--space-3) 0; border-top: 1px solid var(--color-rule); }
+  .review__quote { margin: 0; padding: var(--space-7); border-top: 1px solid var(--color-rule-strong); border-left: 6px solid var(--color-frame); }
+  .review__quote p { margin: 0; font-size: clamp(1.8rem, 5vw, 3.2rem); font-style: italic; line-height: 1.1; }
+  .review__quote cite { display: block; margin-top: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); font-style: normal; text-transform: uppercase; color: var(--color-label); }
+  .review__references { padding: var(--space-6) var(--space-7); border-top: 3px solid var(--color-frame); }
+  .review__references > header { display: flex; gap: var(--space-3); align-items: baseline; margin-bottom: var(--space-5); }
+  .review__references > header span { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; color: var(--accent-current-deep); }
+  .review__references > header h3 { margin: 0; font-size: var(--text-lg); font-weight: 850; }
+  .review__references > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .review__references h4 { margin: 0 0 var(--space-2); }
+  .review__references ul { margin: 0; list-style: none; }
+  .review__references li { padding: var(--space-2) 0; border-top: 1px solid var(--color-rule); font-family: var(--font-sans); font-size: var(--text-sm); }
+  .review__references a { display: flex; gap: var(--space-2); font-weight: 700; }
+  .review__references a span { font-family: var(--font-mono); font-size: 0.62rem; color: var(--accent-current-deep); }
+  .review__references small { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; }
+  .review__decision { display: grid; grid-template-columns: 13rem 1fr; gap: var(--space-6); padding: var(--space-5) var(--space-7); background: var(--color-frame); color: var(--color-surface); }
+  .review__decision span { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-yellow); }
+  .review__decision p { margin: 0; font-family: var(--font-sans); font-weight: 800; }
+
+  @media (max-width: 820px) {
+    .concept-head { grid-template-columns: 1fr; }
+    .concept-head > p { grid-column: 1; margin-top: 0; }
+    .dossier__title, .dossier__body { grid-template-columns: 1fr; }
+    .trajectory__map { grid-template-columns: 1fr; gap: var(--space-6); }
+    .trajectory__map::before { left: 1.25rem; right: auto; top: 1rem; bottom: 1rem; border-top: 0; border-left: 4px solid var(--color-frame); }
+    .trajectory__phase { display: grid; grid-template-columns: 3rem 1fr; padding: 0; }
+    .trajectory__belief, .trajectory__node, .trajectory__state, .trajectory__signal, .trajectory__move { grid-column: 2; min-height: 0; }
+    .trajectory__node { grid-row: 1; margin: 0 0 var(--space-3); }
+    .trajectory__belief { grid-row: 2; }
+    .trajectory__state { grid-row: 3; }
+    .trajectory__signal { grid-row: 4; }
+    .trajectory__move { grid-row: 5; }
+    .stage-guide__intro nav { grid-template-columns: 1fr 1fr; }
+    .stage-guide__diagnosis { grid-template-columns: 1fr; }
+    .stage-guide__healthy, .stage-guide__identity { grid-column: 1; }
+    .stage-guide__plan-grid, .stage-guide__confused, .stage-guide__relationships, .review__classification dl, .review__references > div { grid-template-columns: 1fr 1fr !important; }
+    .stage-card { grid-template-columns: 3rem 1fr; }
+    .stage-card__number { grid-row: span 4; }
+    .stage-card header, .stage-card__signals, .stage-card__action, .stage-card__question { grid-column: 2; }
+    .stage-card__question { grid-template-columns: 1fr; gap: 0; }
+    .review__document-head { flex-direction: column; }
+  }
+
+  @media (max-width: 620px) {
+    .concept-nav { grid-template-columns: 1fr auto; }
+    .concept-nav ol { grid-row: 2; grid-column: 1 / -1; }
+    .concept-nav__live { grid-column: 2; grid-row: 1; }
+    .dossier__case-head { flex-direction: column; }
+    .dossier__title, .dossier__body, .dossier__decision-grid section { padding: var(--space-5); }
+    .dossier__threshold { margin-inline: var(--space-5); }
+    .dossier__decision-grid { grid-template-columns: 1fr; }
+    .dossier__decision-grid section + section { border-left: 0; border-top: 2px solid var(--color-frame); }
+    .dossier__stamp, .trajectory__trap, .stage-guide__footer { grid-template-columns: 1fr; gap: var(--space-2); }
+    .trajectory { padding: var(--space-5); }
+    .stage-guide__intro nav { grid-template-columns: 1fr; }
+    .stage-guide__diagnosis, .stage-guide__plan, .stage-guide__distinctions, .stage-guide__notes { padding: var(--space-5); }
+    .stage-guide__healthy ul, .stage-guide__plan-grid, .stage-guide__confused, .stage-guide__appendix > div, .stage-guide__relationships { grid-template-columns: 1fr !important; }
+    .stage-guide__tradeoffs div, .stage-guide__notes dl div { grid-template-columns: 1fr; gap: var(--space-2); }
+    .stage-card { gap: var(--space-3); padding: var(--space-5); }
+    .review__document-head, .review__title, .review__classification, .review-row, .review__quote, .review__references, .review__decision { padding-inline: var(--space-5); }
+    .review__document-head dl, .review__classification dl, .review-row--arc > ol, .review__evidence-stages, .review__actions, .review__confused, .review__references > div { grid-template-columns: 1fr !important; }
+    .review-row, .review__decision { grid-template-columns: 1fr; gap: var(--space-3); }
+    .review-row--healthy > ul, .review-row--causes > ul { columns: 1; }
+  }
+</style>

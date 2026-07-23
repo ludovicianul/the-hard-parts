@@ -1,0 +1,309 @@
+---
+/**
+ * PROTOTYPE — "field notebook / journal" redesign of the Failure Modes
+ * detail page. FULL CONTENT PARITY with the live page — see
+ * fm-sketch.astro's header comment for the complete field inventory;
+ * every one of those fields is present here too, just organized as
+ * scattered sticky-note scraps + handwritten section headers instead
+ * of a margin column of typed annotations.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { listEntries } from "@/lib/load";
+import { partitionRefs, resolveSlug } from "@/lib/resolve";
+import { ensureValidated } from "@/lib/validate";
+import type { FailureModeEntry } from "@/content/schemas/failure-mode";
+
+ensureValidated();
+const allFm = listEntries("FM") as FailureModeEntry[];
+const entry = allFm.find((e) => e.slug === "abstraction-addiction") ?? allFm[0];
+
+const capFirst = (s: string | undefined | null): string => {
+  if (typeof s !== "string") return "";
+  const t = s.trimStart();
+  return t.length ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+};
+const lowerFirst = (s: string | undefined | null): string => {
+  if (typeof s !== "string") return "";
+  const t = s.trimStart();
+  if (!t.length) return "";
+  const firstWord = t.split(/\s/, 1)[0] ?? "";
+  if (firstWord.length > 1 && firstWord === firstWord.toUpperCase()) return t;
+  return t.charAt(0).toLowerCase() + t.slice(1);
+};
+const joinItems = (items: readonly string[] | undefined): string => {
+  if (!items || items.length === 0) return "";
+  const clean = items.map((s) => capFirst(s).replace(/[.;]\s*$/, ""));
+  return lowerFirst(clean.join("; ")) + ".";
+};
+/** Turns a raw kebab-case pending slug into a readable label — see the
+ * matching comment in fm-sketch.astro. Rendering the literal slug in a
+ * handwriting font made it borderline unreadable — this fixes both. */
+const prettify = (s: string): string =>
+  s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+const easilyConfused = (entry.easilyConfusedWith ?? []).map((item) => ({
+  ...item,
+  ref: resolveSlug(item.pattern),
+}));
+// Keeps unresolved/pending slugs alongside resolved links — see the
+// matching comment in fm-sketch.astro for why this matters for
+// content parity with the live page.
+const relGroups = [
+  { label: "leads to", ...partitionRefs(entry.oftenLeadsTo) },
+  { label: "caused by", ...partitionRefs(entry.oftenCausedBy) },
+  { label: "red flags", ...partitionRefs(entry.relatedRedFlags) },
+  { label: "tech decisions", ...partitionRefs(entry.relatedTechDecisions) },
+  { label: "playbooks", ...partitionRefs(entry.relatedPlaybooks) },
+  { label: "also see", ...partitionRefs(entry.relatedFailureModes) },
+].filter((g) => g.resolved.length > 0 || g.unresolved.length > 0);
+
+const hasOperatorNotes = Boolean(entry.bestMomentToIntervene || entry.counterMove || entry.falsePositive);
+---
+<BaseLayout title={`[Prototype] ${entry.title}`} accent="fm" noIndex>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+
+  <article class="nb">
+    <p class="nb__crumb">Prototype — field notebook, full content parity. Compare against <a href={`/failure-modes/${entry.slug}`}>the live page</a>.</p>
+
+    {/* Jump nav — same rationale as fm-sketch.astro: a reader needs to
+        see the shape of a long entry before committing to it. */}
+    <nav class="nb__jumpnav" aria-label="Sections in this entry">
+      <a href="#sec-arc">how it plays out</a>
+      <a href="#sec-signs">watch for</a>
+      <a href="#sec-why">why it happens</a>
+      <a href="#sec-do">what actually works</a>
+      <a href="#sec-ai">re: AI</a>
+      <a href="#sec-people">what other people noticed</a>
+      <a href="#sec-confused">don't mix up with</a>
+    </nav>
+
+    <div class="nb__page">
+      <div class="nb__col">
+        <p class="nb__dateline">FM-03 &middot; failure modes &middot; entry reopened &middot; confidence: {entry.patternConfidence}</p>
+        <h1 class="nb__title">{entry.title}</h1>
+        <p class="nb__dek">{entry.summary}</p>
+
+        <p class="nb__note-to-self">Note to self — {lowerFirst(entry.whatItIs)}</p>
+
+        {entry.looksHealthyBecause && entry.looksHealthyBecause.length > 0 && (
+          <p class="nb__p">Looks fine from outside because {joinItems(entry.looksHealthyBecause)}</p>
+        )}
+
+        <h2 class="nb__h2" id="sec-arc">✎ how it plays out</h2>
+        <p class="nb__p">
+          Starts when {lowerFirst(entry.starts)} Feels reasonable because {lowerFirst(entry.feelsReasonableBecause)} Then: {lowerFirst(entry.escalates)} Ends when {lowerFirst(entry.ends)}
+        </p>
+
+        {/* Diagnostic/descriptive lists get a plain dash bullet, not a
+            checkmark — a checkmark on "we might need this pattern
+            later" reads as if it's a completed task, which it isn't.
+            Checkmarks are reserved for the two lists that are actually
+            things to DO (immediate actions, structural fixes below). */}
+        <h2 class="nb__h2" id="sec-signs">✎ watch for — early</h2>
+        <ul class="nb__checklist nb__checklist--plain">{entry.warningSigns.early.map((i) => <li>{capFirst(i)}</li>)}</ul>
+        <h2 class="nb__h2">✎ watch for — mid</h2>
+        <ul class="nb__checklist nb__checklist--plain">{entry.warningSigns.mid.map((i) => <li>{capFirst(i)}</li>)}</ul>
+        <h2 class="nb__h2">✎ watch for — late</h2>
+        <ul class="nb__checklist nb__checklist--plain">{entry.warningSigns.late.map((i) => <li>{capFirst(i)}</li>)}</ul>
+
+        <h2 class="nb__h2" id="sec-why">✎ why it keeps happening</h2>
+        <ul class="nb__checklist nb__checklist--plain">{entry.whyItHappens.map((i) => <li>{capFirst(i)}</li>)}</ul>
+
+        <h2 class="nb__h2" id="sec-do">✎ what actually works</h2>
+        {entry.firstMove && <p class="nb__p">First move — {capFirst(entry.firstMove)}</p>}
+        {entry.hardTradeoff && <p class="nb__p">Hard trade-off — {capFirst(entry.hardTradeoff)}</p>}
+        <p class="nb__p nb__p--label">immediate:</p>
+        <ul class="nb__checklist">{entry.immediateActions.map((i) => <li>{capFirst(i)}</li>)}</ul>
+        <p class="nb__p nb__p--label">structural:</p>
+        <ul class="nb__checklist">{entry.structuralFixes.map((i) => <li>{capFirst(i)}</li>)}</ul>
+
+        {entry.recoveryTrap && (
+          <p class="nb__scribble">trap: {capFirst(entry.recoveryTrap)}</p>
+        )}
+        {entry.whatNotToDo && entry.whatNotToDo.length > 0 && (
+          <ul class="nb__checklist nb__checklist--crossed">
+            {entry.whatNotToDo.map((i) => <li>{capFirst(i)}</li>)}
+          </ul>
+        )}
+
+        {(entry.aiCanHelpWith?.length || entry.aiCanMakeWorseBy?.length || entry.aiFalseConfidence || entry.aiSpecificNotes) && (
+          <>
+            <h2 class="nb__h2" id="sec-ai">✎ re: AI</h2>
+            {entry.aiCanHelpWith && entry.aiCanHelpWith.length > 0 && <p class="nb__p">Helps with: {joinItems(entry.aiCanHelpWith)}</p>}
+            {entry.aiCanMakeWorseBy && entry.aiCanMakeWorseBy.length > 0 && <p class="nb__p">Makes worse: {joinItems(entry.aiCanMakeWorseBy)}</p>}
+            {entry.aiFalseConfidence && <p class="nb__scribble">{capFirst(entry.aiFalseConfidence)}</p>}
+            {entry.aiSpecificNotes && <p class="nb__p nb__p--quiet">{capFirst(entry.aiSpecificNotes)}</p>}
+          </>
+        )}
+
+        {hasOperatorNotes && (
+          <>
+            <h2 class="nb__h2" id="sec-people">✎ what other people noticed</h2>
+            {entry.bestMomentToIntervene && <p class="nb__p">Best moment — {capFirst(entry.bestMomentToIntervene)}</p>}
+            {entry.counterMove && <p class="nb__p">Counter move — {capFirst(entry.counterMove)}</p>}
+            {entry.falsePositive && <p class="nb__p">False positive — {capFirst(entry.falsePositive)}</p>}
+          </>
+        )}
+
+        {easilyConfused.length > 0 && (
+          <>
+            <h2 class="nb__h2" id="sec-confused">✎ don't mix up with</h2>
+            <ul class="nb__checklist nb__checklist--plain">
+              {easilyConfused.map((item) => (
+                <li>
+                  {item.ref ? <a href={item.ref.href}>{item.ref.title}</a> : <em>{capFirst(item.pattern)}</em>} — {capFirst(item.distinction)}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {/* Quote closes the page — moved from mid-page so the entry
+            ends on its narrative beat, not on a diagnostic checklist. */}
+        {entry.commonQuote && (
+          <p class="nb__quote">
+            <span class="nb__tape" aria-hidden="true"></span>
+            &ldquo;{entry.commonQuote}&rdquo;
+            {entry.whoSaysThis && <span class="nb__quote-who">— {entry.whoSaysThis}</span>}
+          </p>
+        )}
+      </div>
+
+      <aside class="nb__margin" aria-label="Sticky notes">
+        {/* Identity/metadata facts consolidated into ONE "at a glance"
+            card instead of five separate floating stickies — repeating
+            the sticky-note device for every single scalar fact turned
+            into visual noise rather than structure. The remaining
+            individual stickies (warning + connections) stay separate
+            because they're genuinely different kinds of note, not
+            just more of the same fact. */}
+        <div class="nb__sticky nb__sticky--yellow">
+          <p class="nb__sticky-label">at a glance</p>
+          <dl class="nb__sticky-facts">
+            <div><dt>sev / freq</dt><dd>{entry.severity} · {entry.frequency}</dd></div>
+            <div><dt>stages / recovery</dt><dd>{entry.lifecycleStages.join(", ")} · {entry.recoveryDifficulty}</dd></div>
+            <div><dt>also known as</dt><dd>{(entry.alternativeNames ?? []).join(", ")}</dd></div>
+            {entry.whoNoticesFirst && entry.whoNoticesFirst.length > 0 && (
+              <div><dt>noticed by</dt><dd>{entry.whoNoticesFirst.join(", ")}</dd></div>
+            )}
+            {entry.mistakenFor && <div><dt>mistaken for</dt><dd>{entry.mistakenFor}</dd></div>}
+            {entry.oftenMistakenAs && <div><dt>read as</dt><dd>{entry.oftenMistakenAs}</dd></div>}
+            {entry.blastRadius && entry.blastRadius.length > 0 && (
+              <div><dt>touches</dt><dd>{entry.blastRadius.join(", ")}</dd></div>
+            )}
+          </dl>
+        </div>
+        <p class="nb__sticky nb__sticky--pink nb__sticky-plain">⚠ don't skip the recovery-trap note below</p>
+        {relGroups.map((g) => (
+          <div class="nb__sticky nb__sticky--blue">
+            <p class="nb__sticky-label">{g.label}</p>
+            <ul class="nb__sticky-list">
+              {g.resolved.map((r) => <li>{r.title}</li>)}
+              {g.unresolved.map((s) => <li class="nb__sticky-pending">{prettify(s)} <em>(pending)</em></li>)}
+            </ul>
+          </div>
+        ))}
+      </aside>
+    </div>
+  </article>
+
+  <style>
+    .nb { max-width: 68rem; margin-inline: auto; padding: var(--space-6) var(--gutter) var(--space-10); }
+    .nb__crumb { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--color-ink-soft); margin: 0 0 var(--space-6) 0; }
+    .nb__crumb a { text-decoration: underline; }
+
+    .nb__jumpnav {
+      display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+      margin: 0 0 var(--space-6) 0; padding-bottom: var(--space-4);
+      border-bottom: 1px dashed var(--color-rule);
+    }
+    .nb__jumpnav a {
+      font-family: "Kalam", var(--font-serif); font-size: 0.95rem; font-weight: 700;
+      color: var(--color-ink-soft); text-decoration: none; white-space: nowrap;
+    }
+    .nb__jumpnav a:hover { color: var(--accent-current-deep); }
+
+    .nb__page { display: grid; grid-template-columns: 1fr; gap: var(--space-8); }
+    @media (min-width: 900px) { .nb__page { grid-template-columns: minmax(0, 34rem) 15rem; } }
+
+    .nb__col {
+      min-width: 0; position: relative;
+      padding: var(--space-6) var(--space-5) var(--space-6) var(--space-7);
+      background-image: linear-gradient(var(--color-rule-soft) 1px, transparent 1px);
+      background-size: 100% 2.1em;
+      background-position: 0 6.4em;
+      border-left: 2px solid var(--color-red-soft);
+    }
+    .nb__col::before { content: ""; position: absolute; left: calc(var(--space-7) - 10px); top: 0; bottom: 0; width: 2px; background: var(--color-red); opacity: 0.35; }
+
+    .nb__dateline { margin: 0 0 var(--space-2) 0; font-family: "Kalam", var(--font-serif); font-size: 0.95rem; color: var(--color-ink-soft); }
+    .nb__title { margin: 0 0 var(--space-3) 0; font-family: "Kalam", var(--font-serif); font-weight: 700; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.15; color: var(--color-ink); transform: rotate(-0.5deg); }
+    .nb__dek { margin: 0 0 var(--space-5) 0; font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--color-ink-dim); }
+
+    .nb__note-to-self, .nb__p { margin: 0 0 var(--space-4) 0; font-family: var(--font-serif); font-size: var(--text-md); line-height: var(--leading-relaxed); color: var(--color-ink); }
+    .nb__p--quiet { color: var(--color-ink-soft); font-size: var(--text-sm); }
+    .nb__p--label { margin-bottom: var(--space-2); font-family: "Kalam", var(--font-serif); font-weight: 700; color: var(--color-ink-dim); }
+
+    .nb__h2 { margin: var(--space-7) 0 var(--space-3) 0; font-family: "Kalam", var(--font-serif); font-weight: 700; font-size: 1.5rem; color: var(--accent-current-deep); transform: rotate(-0.4deg); }
+
+    .nb__checklist { list-style: none; margin: 0 0 var(--space-4) 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .nb__checklist li { font-family: var(--font-serif); font-size: var(--text-md); line-height: var(--leading-snug); color: var(--color-ink); padding-left: 1.6em; position: relative; }
+    .nb__checklist li::before { content: "\2713"; position: absolute; left: 0; top: -0.05em; font-family: "Kalam", var(--font-serif); font-weight: 700; font-size: 1.1em; color: var(--accent-current); }
+    .nb__checklist--crossed li { color: var(--color-ink-soft); text-decoration: line-through; text-decoration-color: var(--color-red); text-decoration-thickness: 2px; }
+    .nb__checklist--crossed li::before { content: "\2717"; color: var(--color-red); }
+    /* Plain variant — a dash, not a checkmark, for diagnostic/descriptive
+       lists (warning signs, root causes, "don't mix up with") that
+       aren't actions someone completes. */
+    .nb__checklist--plain li::before { content: "\2013"; color: var(--color-ink-soft); font-weight: 400; top: 0; }
+
+    .nb__scribble {
+      margin: 0 0 var(--space-4) 0; padding: var(--space-3) var(--space-4);
+      font-family: var(--font-serif); font-size: var(--text-md); line-height: var(--leading-snug); color: var(--color-red-deep);
+      border: 2px solid var(--color-red); border-radius: 9px 3px 8px 4px; transform: rotate(-0.6deg); display: inline-block;
+    }
+
+    .nb__quote {
+      position: relative; margin: var(--space-6) var(--space-4); padding: var(--space-4) var(--space-5);
+      background: var(--color-surface); box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      font-family: "Kalam", var(--font-serif); font-size: 1.4rem; line-height: 1.35; color: var(--color-ink);
+      transform: rotate(0.8deg); display: inline-block;
+    }
+    .nb__tape { position: absolute; top: -10px; left: 40%; width: 3.5rem; height: 1.1rem; background: var(--color-yellow-soft); opacity: 0.85; transform: rotate(-3deg); }
+    .nb__quote-who { display: block; margin-top: var(--space-2); font-size: 1rem; color: var(--color-ink-soft); }
+
+    .nb__margin { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-8); }
+    @media (min-width: 900px) { .nb__margin { position: sticky; top: var(--space-6); align-self: start; } }
+    /* Sticky notes keep the handwriting font ONLY for the short label
+       (2-3 words, always legible in cursive) — the actual values, which
+       can be arbitrary technical terms or multi-word slugs, render in
+       plain sans. Rotation is toned down from the first pass (was up
+       to 2deg both ways, enough to make wrapped multi-line text feel
+       crooked and harder to track line-to-line). */
+    .nb__sticky {
+      margin: 0; padding: var(--space-3) var(--space-4); line-height: 1.35;
+      color: var(--color-ink); background: var(--color-surface); box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .nb__sticky-plain { font-family: "Kalam", var(--font-serif); font-size: 1.05rem; color: var(--color-ink-dim); }
+    .nb__sticky-label {
+      margin: 0 0 4px 0; font-family: "Kalam", var(--font-serif); font-weight: 700; font-size: 1.05rem;
+      color: inherit; opacity: 0.85;
+    }
+    .nb__sticky-value { margin: 0; font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-ink); }
+    .nb__sticky-list { list-style: none; margin: 0; padding: 0; font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-ink); }
+    .nb__sticky-list li { padding: 2px 0; }
+    .nb__sticky-facts { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .nb__sticky-facts > div { padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.08); }
+    .nb__sticky-facts > div:first-child { padding-top: 0; border-top: 0; }
+    .nb__sticky-facts dt { font-family: var(--font-sans); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--color-ink-soft); margin: 0 0 2px 0; }
+    .nb__sticky-facts dd { margin: 0; font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-ink); }
+    .nb__sticky-pending { color: var(--color-ink-soft); }
+    .nb__sticky-pending em { font-style: normal; font-size: 0.75rem; }
+    .nb__margin .nb__sticky:nth-child(odd) { transform: rotate(-1deg); }
+    .nb__margin .nb__sticky:nth-child(even) { transform: rotate(0.8deg); }
+    .nb__sticky--yellow { background: var(--color-yellow-soft); }
+    .nb__sticky--pink { background: var(--color-red-soft); color: var(--color-red-deep); }
+    .nb__sticky--blue { background: var(--color-blue-soft); color: var(--color-blue-deep); }
+  </style>
+</BaseLayout>

@@ -253,47 +253,54 @@ const facets: Array<{ key: FacetKey; label: string; caption?: string; band?: Fac
   }
 
   /* Individual facet wrapper — most facets are plain; HIDDEN COSTS and
-     FAILURE MODES WHEN MISUSED each get a band treatment because the
+     FAILURE MODES WHEN MISUSED each get a tint band because the
      editorial voice singles them out as the two hazard axes of each
      option. Both bands break out of the column's horizontal padding
      (via negative margin) so they rule across the full column width
      and read as a single horizontal band spanning both A and B
-     columns (the subgrid keeps them on the same row). */
+     columns (the subgrid keeps them on the same row).
+
+     Tint, not solid fill: a page renders this yellow band directly
+     above a red band, for BOTH columns, i.e. four saturated blocks in
+     a row if fully filled. That reads as a wall of alarms rather than
+     two distinct hazard facets, so both bands use the soft tint
+     tokens with a colored top/bottom rule instead. */
   .td-ledger__facet { min-width: 0; }
   .td-ledger__facet--band-yellow,
   .td-ledger__facet--band-red {
     margin: 0 calc(-1 * var(--space-5));
     padding: var(--space-4) var(--space-5);
-    border-top: 3px solid var(--color-frame);
-    border-bottom: 3px solid var(--color-frame);
+    border-top: 2px solid var(--color-rule);
+    border-bottom: 2px solid var(--color-rule);
   }
-  /* Yellow band = HIDDEN COSTS. Black ink on yellow reads as highlight.
-     The LabeledList inside inherits color via currentColor, so bullets
-     and body stay in the same ink tone as the background. */
+  /* Yellow band = HIDDEN COSTS. Dark ink on a soft yellow tint reads as
+     highlight without the full-saturation shout. The LabeledList inside
+     inherits color via currentColor, so bullets and body stay in the
+     same ink tone as the background. */
   .td-ledger__facet--band-yellow {
-    background: var(--color-yellow);
+    background: var(--color-yellow-soft);
     color: var(--color-yellow-ink);
+    border-top-color: var(--color-yellow);
+    border-bottom-color: var(--color-yellow);
   }
-  /* Red band = FAILURE MODES WHEN MISUSED. White ink on red reads as
-     warning — parallels the warning treatment used for recovery-trap
-     cells on FM and the red CalloutBand variant elsewhere on the site.
-     The LabeledList's square bullets pick up the surface color via
-     the currentColor cascade in LabeledList.astro; we override the
-     bullet color here explicitly so a reader perceives them as on-red
-     rather than as the default black. */
+  /* Red band = FAILURE MODES WHEN MISUSED. Deep-red ink on a soft red
+     tint reads as warning without fusing into one continuous alarm
+     block with the yellow band above it. */
   .td-ledger__facet--band-red {
-    background: var(--color-red);
-    color: var(--color-surface);
+    background: var(--color-red-soft);
+    color: var(--color-red-deep);
+    border-top-color: var(--color-red);
+    border-bottom-color: var(--color-red);
   }
   .td-ledger__facet--band-red :global(.nsb-labeled-list__label) {
-    color: var(--color-yellow);
+    color: var(--color-red-deep);
   }
   .td-ledger__facet--band-red :global(.nsb-labeled-list__caption),
   .td-ledger__facet--band-red :global(.nsb-labeled-list__item) {
-    color: var(--color-surface);
+    color: var(--color-red-deep);
   }
   .td-ledger__facet--band-red :global(.nsb-labeled-list__item::before) {
-    background: var(--color-surface);
+    background: var(--color-red);
   }
 
   /* Empty-facet placeholder — keeps the two columns' facets row-aligned

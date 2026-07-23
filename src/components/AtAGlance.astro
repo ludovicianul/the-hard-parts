@@ -11,16 +11,18 @@
  * carries short editorial identity strings the ladders can't express.
  *
  * Visual contract:
- *   · 3px heavy black frame on a saturated blue ground (the category-
- *     neutral "signal blue" token, not any per-category accent).
+ *   · Paper/white panel with a thin blue accent rule on top (the
+ *     category-neutral "signal blue" token, not any per-category
+ *     accent) — blue is a quiet identity marker here, not a fill, so
+ *     it doesn't compete with real callouts elsewhere on the page.
  *   · Black title bar with yellow eyebrow on the left and mono refCode
  *     pill on the right.
- *   · Grid of row cells: 1-col mobile, 3-col at ≥640px. First row/col
- *     internal dividers are suppressed so the outer frame is always
- *     the single heavy rule (no doubled-up 2px edges).
- *   · Yellow `dt` labels over white `dd` values. `dd` strings render
- *     uppercase sans; string-array `dd` values render as KeywordList
- *     (same dot-separated tag row the rest of the site uses).
+ *   · Grid of row cells: 1-col mobile, 3-col at ≥640px, divided by
+ *     hairline rules on white.
+ *   · Small blue `dt` labels over sentence-case ink `dd` values. `dd`
+ *     strings render as normal prose; string-array `dd` values render
+ *     as KeywordList (same dot-separated tag row the rest of the site
+ *     uses).
  *
  * Empty rows are silently dropped — the panel itself renders nothing
  * when every row is empty, so a detail page can pass a superset of
@@ -97,7 +99,7 @@ const visible: readonly VisibleRow[] = rows
 ---
 {visible.length > 0 && (
   <section
-    class="nsb-glance nsb-frame nsb-frame--heavy nsb-frame--blue"
+    class="nsb-glance nsb-frame"
     aria-label={ariaLabel ?? title}
   >
     <div class="nsb-glance__bar">
@@ -123,18 +125,19 @@ const visible: readonly VisibleRow[] = rows
 )}
 
 <style>
-  /* Saturated-blue identity panel. The outer frame comes from
-     `.nsb-frame--heavy` + `.nsb-frame--blue`; the internal cell
-     dividers are drawn here. */
+  /* Quiet paper panel. The outer frame comes from `.nsb-frame`
+     (standard 2px black border); a thin blue accent rule on top
+     marks this as the "info" panel without filling it solid. */
   .nsb-glance {
     margin-bottom: var(--space-7);
+    border-top: 4px solid var(--color-blue);
   }
 
   /* ---- Black title bar — entry name badge + refCode ---------------- */
   .nsb-glance__bar {
     padding: var(--space-3) var(--space-5);
-    border-bottom: 3px solid var(--color-frame);
-    background: var(--color-blue-deep);
+    border-bottom: 2px solid var(--color-frame);
+    background: var(--color-frame);
     color: var(--color-yellow);
     font-family: var(--font-sans);
     font-weight: 900;
@@ -155,18 +158,17 @@ const visible: readonly VisibleRow[] = rows
 
   /* ---- Row grid ---------------------------------------------------
      1-col mobile, 3-col at ≥640px. Internal dividers are drawn with
-     `border-top` + `border-left` on each cell, with the first row /
-     first column suppressed — so the panel's outer frame is always
-     the heavy 3px parent border with no doubled-up 2px edges bleeding
-     into it. If the last cell is alone on its row, it spans the
-     remaining columns so the blue panel fills out. */
+     hairline `border-top` + `border-left` on each cell, with the
+     first row / first column suppressed. If the last cell is alone
+     on its row, it spans the remaining columns so the panel fills
+     out evenly. */
   .nsb-glance__rows {
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
     gap: 0;
-    background: var(--color-blue);
+    background: var(--color-rule-soft);
   }
   @media (min-width: 640px) {
     .nsb-glance__rows {
@@ -175,9 +177,10 @@ const visible: readonly VisibleRow[] = rows
   }
   .nsb-glance__row {
     padding: var(--space-4) var(--space-5);
-    color: var(--color-surface);
-    border-top: 2px solid var(--color-frame);
-    border-left: 2px solid var(--color-frame);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border-top: 1px solid var(--color-rule-soft);
+    border-left: 1px solid var(--color-rule-soft);
   }
   /* Single column at mobile — only the top divider is needed. */
   .nsb-glance__row { border-left: 0; }
@@ -185,38 +188,36 @@ const visible: readonly VisibleRow[] = rows
   @media (min-width: 640px) {
     .nsb-glance__row {
       /* Left divider is drawn on columns 2 and 3 only. */
-      border-left: 2px solid var(--color-frame);
+      border-left: 1px solid var(--color-rule-soft);
     }
     /* First-column cells (1st, 4th, 7th, …): no left divider. */
     .nsb-glance__row:nth-child(3n + 1) { border-left: 0; }
     /* First-row cells (cells 1–3): no top divider. */
     .nsb-glance__row:nth-child(-n + 3) { border-top: 0; }
     /* If the LAST cell is alone on its row, span the remaining
-       columns so the blue panel fills out and the divider pattern
-       stays consistent — no empty trailing tracks. */
+       columns so the panel fills out and the divider pattern stays
+       consistent — no empty trailing tracks. */
     .nsb-glance__row:last-child:nth-child(3n + 1) { grid-column: span 3; }
     .nsb-glance__row:last-child:nth-child(3n + 2) { grid-column: span 2; }
   }
 
-  /* ---- Cell typography — yellow dt on white dd ------------------- */
+  /* ---- Cell typography — small blue dt over sentence-case dd ------ */
   .nsb-glance__row dt {
     font-family: var(--font-sans);
-    font-weight: 900;
+    font-weight: 800;
     font-size: var(--text-xs);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     margin: 0 0 var(--space-2) 0;
-    color: var(--color-yellow);
+    color: var(--color-blue-deep);
   }
   .nsb-glance__row dd {
     margin: 0;
     font-family: var(--font-sans);
     font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--color-surface);
+    font-weight: 500;
+    color: var(--color-ink);
     line-height: var(--leading-snug);
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
   }
 
   /* ---- Inverse "negation" cell ---------------------------------

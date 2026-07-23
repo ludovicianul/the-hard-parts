@@ -17,9 +17,11 @@ export interface Props {
   refCode?: string;
   /** Slug for this entry — used to derive the per-entry OG image path. */
   slug?: string;
+  /** Forwarded to BaseLayout — set true for prototype/draft pages. */
+  noIndex?: boolean;
 }
 
-const { code, title, summary, subcategory, description, refCode, slug } = Astro.props;
+const { code, title, summary, subcategory, description, refCode, slug, noIndex } = Astro.props;
 const desc = categoryByCode(code);
 const accent = code.toLowerCase() as "fm" | "td" | "rf" | "ep";
 const pagePath = slug ? `/${desc.route}/${slug}` : `/${desc.route}`;
@@ -55,6 +57,7 @@ const detailStructuredData = [
   section={desc.name}
   tags={[desc.name, subcategory, refCode].filter((v): v is string => Boolean(v))}
   structuredData={detailStructuredData}
+  noIndex={noIndex}
 >
   <article class="nsb-detail-shell">
     {/* Breadcrumbs row on paper — small, mono, uppercase. */}
