@@ -152,12 +152,12 @@ const navCols = (n: number): number => {
       <span>{numberFor("arc")} · How it unfolds</span>
       <h2>The arc of the pattern</h2>
     </header>
-    <ol class="fm-arc">
-      <li><span>01</span><div><h3>Starts</h3><p>{capFirst(entry.starts)}</p></div></li>
-      <li><span>02</span><div><h3>Feels reasonable because</h3><p>{capFirst(entry.feelsReasonableBecause)}</p></div></li>
-      <li><span>03</span><div><h3>Escalates</h3><p>{capFirst(entry.escalates)}</p></div></li>
-      <li><span>04</span><div><h3>Ends</h3><p>{capFirst(entry.ends)}</p></div></li>
-    </ol>
+    <ul class="fm-arc">
+      <li><span>·</span><div><h3>Starts</h3><p>{capFirst(entry.starts)}</p></div></li>
+      <li><span>·</span><div><h3>Feels reasonable because</h3><p>{capFirst(entry.feelsReasonableBecause)}</p></div></li>
+      <li><span>·</span><div><h3>Escalates</h3><p>{capFirst(entry.escalates)}</p></div></li>
+      <li><span>·</span><div><h3>Ends</h3><p>{capFirst(entry.ends)}</p></div></li>
+    </ul>
   </section>
 
   <section class="sg-section" id="recognition">
@@ -204,8 +204,8 @@ const navCols = (n: number): number => {
     )}
 
     <div class="fm-response-grid">
-      <section><h3>Immediate actions</h3><ol>{capItems(entry.immediateActions).map((item) => <li>{item}</li>)}</ol></section>
-      <section><h3>Structural fixes</h3><ol>{capItems(entry.structuralFixes).map((item) => <li>{item}</li>)}</ol></section>
+      <section><h3>Immediate actions</h3><ul>{capItems(entry.immediateActions).map((item) => <li>{item}</li>)}</ul></section>
+      <section><h3>Structural fixes</h3><ul>{capItems(entry.structuralFixes).map((item) => <li>{item}</li>)}</ul></section>
       {entry.whatNotToDo && entry.whatNotToDo.length > 0 && (
         <section class="fm-response-grid__avoid"><h3>What not to do</h3><ul>{capItems(entry.whatNotToDo).map((item) => <li>{item}</li>)}</ul></section>
       )}
@@ -248,7 +248,7 @@ const navCols = (n: number): number => {
               <h4 class:list={[{ "sg-relationships__pending": !item.ref }]}>
                 {item.ref
                   ? <a href={item.ref.href}><span>{item.ref.refCode}</span>{item.ref.title}</a>
-                  : <>{capFirst(item.pattern)} <small>pend</small></>}
+                  : <>{capFirst(item.pattern)} <small>PEND</small></>}
               </h4>
               <p>{capFirst(item.distinction)}</p>
             </article>
@@ -263,7 +263,7 @@ const navCols = (n: number): number => {
           <h3>{group.label}</h3>
           <ul>
             {group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}
-            {group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>pend</small></li>)}
+            {group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>PEND</small></li>)}
           </ul>
         </section>
       ))}
@@ -307,7 +307,7 @@ const navCols = (n: number): number => {
   .fm-arc { margin: 0; list-style: none; }
   .fm-arc li { position: relative; display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-5); padding-bottom: var(--space-6); }
   .fm-arc li:not(:last-child)::before { content: ""; position: absolute; left: 1.35rem; top: 2.7rem; bottom: 0.2rem; border-left: 3px solid var(--color-rule-strong); }
-  .fm-arc > li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: var(--color-frame); color: var(--accent-current); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 900; }
+  .fm-arc > li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: var(--color-frame); color: var(--accent-current); font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 900; }
   .fm-arc h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); font-weight: 900; }
   .fm-arc p { max-width: 44rem; margin: 0; font-size: 1.08rem; line-height: 1.6; }
   .fm-warning-stage { padding: var(--space-5) 0; border-top: 3px solid var(--color-frame); }

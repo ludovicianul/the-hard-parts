@@ -99,12 +99,12 @@ const navCols = (n: number): number => {
 
   {entry.steps?.length && <section class="sg-section ep-procedure-section" id="procedure">
     <header class="sg-section__head"><span>{numberFor("procedure")} · Procedure</span><h2>The procedure</h2></header>
-    <ol class="ep-procedure">{entry.steps.map((step) => <li>
-      <div class="ep-procedure__number">{String(step.step).padStart(2, "0")}</div>
+    <ul class="ep-procedure">{entry.steps.map((step) => <li>
+      <div class="ep-procedure__number">·</div>
       <header><h3>{step.title}</h3><p>{capFirst(step.purpose)}</p></header>
       <section><h4>Actions</h4><ul>{capItems(step.actions).map((item) => <li>{item}</li>)}</ul></section>
       <section class="ep-procedure__outputs"><h4>Outputs</h4><ul>{capItems(step.outputs).map((item) => <li>{item}</li>)}</ul></section>
-    </li>)}</ol>
+    </li>)}</ul>
   </section>}
 
   {hasJudgment && <section class="sg-section" id="judgment">
@@ -129,7 +129,7 @@ const navCols = (n: number): number => {
 
   {hasAi && <section class="sg-section" id="ai"><header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects this playbook</h2></header><div class="sg-two-grid">{entry.aiCanHelpWith?.length && <section class="sg-card"><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>}{entry.aiCanMakeWorseBy?.length && <section class="sg-card"><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>}</div>{entry.aiSpecificNotes && <dl class="sg-takeaway"><div><dt>AI synthesis</dt><dd>{capFirst(entry.aiSpecificNotes)}</dd></div></dl>}</section>}
 
-  {relationshipGroups.length > 0 && <section class="sg-section" id="connected"><header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected playbooks</h2></header><div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>pend</small></li>)}</ul></section>)}</div></section>}
+  {relationshipGroups.length > 0 && <section class="sg-section" id="connected"><header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected playbooks</h2></header><div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>PEND</small></li>)}</ul></section>)}</div></section>}
 
   <footer class="sg-end"><span>{refCode} · End of playbook</span><a href="/engineering-playbook">All playbooks →</a></footer>
 </EntryDetailLayout>
@@ -138,7 +138,7 @@ const navCols = (n: number): number => {
   .ep-procedure-section { background: var(--color-surface); }
   .ep-procedure { margin: 0; list-style: none; }
   .ep-procedure > li { display: grid; grid-template-columns: 4rem 1fr 1fr; gap: var(--space-5); padding: var(--space-6) 0; border-top: 3px solid var(--color-frame); }
-  .ep-procedure__number { grid-row: span 2; font-family: var(--font-mono); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; color: var(--accent-current); }
+  .ep-procedure__number { grid-row: span 2; font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 900; color: var(--accent-current); }
   .ep-procedure > li > header { grid-column: 2 / -1; }
   .ep-procedure > li > header h3 { margin: 0; font-size: var(--text-xl); font-weight: 900; }
   .ep-procedure > li > header p { max-width: 42rem; margin: var(--space-2) 0 0; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-ink-soft); }

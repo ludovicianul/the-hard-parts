@@ -326,7 +326,8 @@
   font-size: var(--text-sm);
   color: var(--accent-current-deep);
 }
-.sg-relationships small {
+.sg-relationships small,
+.sg-confused h4 small {
   font-family: var(--font-sans);
   font-size: 0.6rem;
   font-weight: 800;
@@ -348,7 +349,7 @@
   color: var(--color-ink-soft);
 }
 .sg-relationships__pending::before {
-  content: "· ·";
+  content: "— —";
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -383,7 +384,7 @@
   color: var(--color-ink-soft);
 }
 .sg-confused h4.sg-relationships__pending::before {
-  content: "· ·";
+  content: "— —";
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
