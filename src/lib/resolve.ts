@@ -26,6 +26,21 @@ export function formatRefCode(
 }
 
 /**
+ * Title-case a kebab-case slug — "planning" → "Planning",
+ * "signal-type" → "Signal Type". Used by index pages and the
+ * homepage preview sections to prettify raw category/subcategory
+ * slugs for display.
+ */
+export function titleCase(slug: string): string {
+  return slug
+    ? slug
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ")
+    : slug;
+}
+
+/**
  * Cross-reference resolution.
  *
  * Entries reference each other via slugs in fields like `relatedFailureModes`,

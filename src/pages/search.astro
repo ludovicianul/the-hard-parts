@@ -31,7 +31,7 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
   description="Search every entry across Failure Modes, Tech Decisions, Red Flags, and the Engineering Playbook."
 >
   <div class="nsb-container nsb-search">
-    <header class="nsb-search__head">
+    <header class="nsb-search__head" aria-label="Search masthead">
       <p class="nsb-search__code">THP &middot; SEARCH</p>
       <h1 class="nsb-display nsb-search__title">Find an entry.</h1>
       <p class="nsb-search__lede">
@@ -42,7 +42,7 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
     </header>
 
     <form
-      class="nsb-search__form"
+      class="nsb-search__form nsb-frame"
       role="search"
       aria-label="Search entries"
       onsubmit="return false;"
@@ -74,11 +74,11 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
         createElement for the section frames, which keeps the script
         short and makes the empty state styleable by CSS alone. */}
     <section class="nsb-search__results" id="nsb-search-results" aria-live="polite">
-      <div class="nsb-search__empty" id="nsb-search-empty">
+      <div class="nsb-empty" id="nsb-search-empty">
         <p>Nothing to show yet. Type a query above to search the catalog.</p>
       </div>
 
-      <section class="nsb-search__group" data-accent="fm" data-cat="FM" hidden>
+      <section class="nsb-search__group nsb-frame" data-accent="fm" data-cat="FM" hidden>
         <header class="nsb-search__group-head">
           <span class="nsb-search__group-code">FM</span>
           <h2 class="nsb-search__group-title">Failure Modes</h2>
@@ -87,7 +87,7 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
         <ol class="nsb-search__list"></ol>
       </section>
 
-      <section class="nsb-search__group" data-accent="td" data-cat="TD" hidden>
+      <section class="nsb-search__group nsb-frame" data-accent="td" data-cat="TD" hidden>
         <header class="nsb-search__group-head">
           <span class="nsb-search__group-code">TD</span>
           <h2 class="nsb-search__group-title">Tech Decisions</h2>
@@ -96,7 +96,7 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
         <ol class="nsb-search__list"></ol>
       </section>
 
-      <section class="nsb-search__group" data-accent="rf" data-cat="RF" hidden>
+      <section class="nsb-search__group nsb-frame" data-accent="rf" data-cat="RF" hidden>
         <header class="nsb-search__group-head">
           <span class="nsb-search__group-code">RF</span>
           <h2 class="nsb-search__group-title">Red Flags</h2>
@@ -105,7 +105,7 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
         <ol class="nsb-search__list"></ol>
       </section>
 
-      <section class="nsb-search__group" data-accent="ep" data-cat="EP" hidden>
+      <section class="nsb-search__group nsb-frame" data-accent="ep" data-cat="EP" hidden>
         <header class="nsb-search__group-head">
           <span class="nsb-search__group-code">EP</span>
           <h2 class="nsb-search__group-title">Engineering Playbook</h2>
@@ -114,7 +114,7 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
         <ol class="nsb-search__list"></ol>
       </section>
 
-      <div class="nsb-search__zero" id="nsb-search-zero" hidden>
+      <div class="nsb-empty" id="nsb-search-zero" hidden>
         <p>No match for that query. Try a different word or fewer words.</p>
       </div>
     </section>
@@ -345,8 +345,6 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
        (masthead eyebrows, reference codes). Big enough that a reader
        scanning the page knows this is the primary action. */
     .nsb-search__form {
-      background: var(--color-surface);
-      border: 3px solid var(--color-frame);
       padding: var(--space-4) var(--space-5);
       display: flex;
       flex-direction: column;
@@ -397,28 +395,12 @@ const entryCount = CATEGORY_ORDER.reduce((total, code) => total + listEntries(co
       flex-direction: column;
       gap: var(--space-6);
     }
-    .nsb-search__empty,
-    .nsb-search__zero {
-      padding: var(--space-5);
-      background: var(--color-paper-alt);
-      border: 2px solid var(--color-frame);
-      border-left-width: 6px;
-      border-left-color: var(--color-yellow);
-      font-family: var(--font-serif);
-      font-size: var(--text-md);
-      color: var(--color-ink-dim);
-      font-style: italic;
-    }
-    .nsb-search__empty p,
-    .nsb-search__zero p { margin: 0; }
-
     /* Group header - black bar with yellow code + white title. Same
        editorial vocabulary as the landing groups and related-entries
        panels, so a search result feels like part of the same catalog
        system - not a generic dashboard search result. */
     .nsb-search__group {
       background: var(--color-surface);
-      border: 3px solid var(--color-frame);
     }
     .nsb-search__group-head {
       display: grid;

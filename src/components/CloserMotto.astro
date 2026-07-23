@@ -1,0 +1,90 @@
+---
+/**
+ * CloserMotto — shared two-beat editorial motto panel.
+ *
+ * Renders the site's closing motto: a black ID strip on the left
+ * ("T H P · 01") and the motto pair in serif on the right. Used at
+ * the bottom of the homepage and the About page so both end on the
+ * same editorial beat.
+ *
+ * Extracted from the duplicated `nsb-home__closer` / `nsb-about__closer`
+ * markup+CSS that were identical in both pages.
+ */
+export interface Props {
+  /** Optional aria-label override. Defaults to "Working motto". */
+  ariaLabel?: string;
+}
+const { ariaLabel = "Working motto" } = Astro.props;
+---
+<aside class="nsb-closer" aria-label={ariaLabel}>
+  <div class="nsb-closer__code">
+    <span class="nsb-closer__code-cat">T H P</span>
+    <span class="nsb-closer__code-num">&middot; 01</span>
+  </div>
+  <div class="nsb-closer__body">
+    <p class="nsb-closer__lede">
+      Software is hard. The patterns repeat.
+    </p>
+    <p class="nsb-closer__motto">
+      Name the patterns. Show the trade-offs.<br />
+      Surface the signals. Make the useful path visible.
+    </p>
+  </div>
+</aside>
+
+<style>
+  .nsb-closer {
+    background: var(--color-surface);
+    border: 3px solid var(--color-frame);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: stretch;
+  }
+  .nsb-closer__code {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-frame);
+    color: var(--color-yellow);
+    font-family: var(--font-sans);
+    font-weight: 900;
+    letter-spacing: var(--tracking-label);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nsb-closer__code-cat { color: var(--color-yellow); }
+  .nsb-closer__code-num {
+    color: var(--color-surface);
+    opacity: 0.7;
+    font-feature-settings: "tnum";
+  }
+  .nsb-closer__body {
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .nsb-closer__lede {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    font-size: clamp(var(--text-base), 1.6vw, var(--text-lg));
+    color: var(--color-ink);
+    line-height: 1.1;
+  }
+  .nsb-closer__motto {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-ink-dim);
+  }
+  @media (max-width: 640px) {
+    .nsb-closer { grid-template-columns: 1fr; }
+  }
+</style>

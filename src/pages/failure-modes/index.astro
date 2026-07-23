@@ -20,6 +20,7 @@ import AttributeLegend from "@/components/AttributeLegend.astro";
 import AttributeCard from "@/components/AttributeCard.astro";
 import LandingGroup from "@/components/LandingGroup.astro";
 import { loadFailureModes } from "@/lib/load";
+import { formatRefCode, titleCase } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
 import {
   SEVERITY_SCALE,
@@ -46,14 +47,12 @@ const groups: Group[] = declaredSubcategories.map((key) => ({
 const orphaned = entries.filter((e) => !declaredSubcategories.includes(e.category));
 if (orphaned.length > 0) groups.push({ key: "other", entries: orphaned });
 
-const titleCase = (s: string): string =>
-  s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
-
-// 3-digit zero-padded catalog index in authorial order, carried on
-// each card as the little mono reference number.
-const refByIndex = new Map<string, string>();
+// Catalog refcodes via the shared resolver so each card's mono
+// reference number matches the target entry's own masthead pill.
+const total = entries.length;
+const refBySlug = new Map<string, string>();
 entries.forEach((e, i) => {
-  refByIndex.set(e.slug, String(i + 1).padStart(3, "0"));
+  refBySlug.set(e.slug, formatRefCode("FM", i, total).refNum);
 });
 ---
 <CategoryLayout
@@ -119,9 +118,11 @@ entries.forEach((e, i) => {
           summary={e.summary}
           subcategory={e.category}
           severity={severityCardFill(e.severity)}
-          refNum={refByIndex.get(e.slug)}
+          refNum={refBySlug.get(e.slug)}
           fillFromSeverity
-          metaBits={[`Freq · ${e.frequency}`]}
+          metaBits={[
+            e.frequency ? `Freq · ${e.frequency}` : undefined,
+          ].filter((s): s is string => typeof s === "string")}
         />
       ))}
     </LandingGroup>

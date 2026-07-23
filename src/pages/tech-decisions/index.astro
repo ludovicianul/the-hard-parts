@@ -24,7 +24,7 @@ import AttributeCard from "@/components/AttributeCard.astro";
 import LandingGroup from "@/components/LandingGroup.astro";
 import { loadTechDecisions } from "@/lib/load";
 import { ensureValidated } from "@/lib/validate";
-import { formatRefCode } from "@/lib/resolve";
+import { formatRefCode, titleCase } from "@/lib/resolve";
 import {
   SEVERITY_SCALE,
   FREQUENCY_SCALE,
@@ -49,9 +49,6 @@ const groups: Group[] = declaredSubcategories.map((key) => ({
 }));
 const orphaned = entries.filter((e) => !declaredSubcategories.includes(e.category));
 if (orphaned.length > 0) groups.push({ key: "other", entries: orphaned });
-
-const prettifySub = (s: string): string =>
-  s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
 // Catalog refcodes via the shared resolver so each card's mono
 // reference number matches the target entry's own masthead pill.
@@ -112,7 +109,7 @@ entries.forEach((e, i) => {
       id={`subcat-${group.key}`}
       ariaLabel={`Tech Decisions · ${group.key}`}
       eyebrow={`Class ${String(gi + 1).padStart(2, "0")}`}
-      title={prettifySub(group.key)}
+      title={titleCase(group.key)}
       countLabel={`${String(group.entries.length).padStart(2, "0")} ${group.entries.length === 1 ? "decision" : "decisions"}`}
     >
       {group.entries.map((e) => (
@@ -123,7 +120,7 @@ entries.forEach((e, i) => {
           slug={e.slug}
           title={e.title}
           summary={e.summary}
-          subcategory={prettifySub(e.category)}
+          subcategory={titleCase(e.category)}
           severity={severityCardFill(e.severityIfWrong)}
           refNum={refBySlug.get(e.slug)}
           fillFromSeverity

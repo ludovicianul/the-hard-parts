@@ -40,7 +40,7 @@ const fieldNotesStructuredData = [
 >
   <div class="nsb-container nsb-fn-index">
     {/* Editorial masthead — same strip pattern as /about and /issues */}
-    <header class="nsb-fn-index__masthead nsb-frame nsb-frame--heavy">
+    <header class="nsb-fn-index__masthead nsb-frame nsb-frame--heavy" aria-label="Essays masthead">
       <div class="nsb-fn-index__masthead-inner">
         <div class="nsb-fn-index__eyebrow">
           <span class="nsb-fn-index__code">THP</span>
@@ -57,9 +57,9 @@ const fieldNotesStructuredData = [
     </header>
 
     {notes.length === 0 ? (
-      <p class="nsb-fn-index__empty">No essays published yet.</p>
+      <p class="nsb-empty">No essays published yet.</p>
     ) : (
-      <ol class="nsb-fn-index__list" reversed>
+      <ol class="nsb-fn-index__list" reversed aria-label="All essays">
         {notes.map((note, i) => (
           <li class="nsb-fn-index__item nsb-frame">
             <div class="nsb-fn-index__item-meta">
@@ -130,14 +130,6 @@ const fieldNotesStructuredData = [
       margin: 0;
       max-width: 60ch;
       line-height: var(--leading-snug);
-    }
-
-    /* Empty state */
-    .nsb-fn-index__empty {
-      font-family: var(--font-sans);
-      font-size: var(--text-sm);
-      color: var(--color-ink-soft);
-      padding: var(--space-6) 0;
     }
 
     /* List */

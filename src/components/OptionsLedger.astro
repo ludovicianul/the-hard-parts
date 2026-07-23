@@ -164,7 +164,7 @@ const facets: Array<{ key: FacetKey; label: string; caption?: string; band?: Fac
     background: var(--color-surface);
     border: 3px solid var(--color-frame);
   }
-  @media (min-width: 860px) {
+  @media (min-width: 900px) {
     .td-ledger__grid {
       grid-template-columns: 1fr 1fr;
       /* 7 tracks: 1 option-head row + 6 facet rows. Heights are
@@ -174,7 +174,7 @@ const facets: Array<{ key: FacetKey; label: string; caption?: string; band?: Fac
     }
     .td-ledger__col--a { border-right: 3px solid var(--color-frame); }
   }
-  @media (max-width: 859px) {
+  @media (max-width: 899px) {
     .td-ledger__col--a { border-bottom: 3px solid var(--color-frame); }
   }
 
@@ -184,7 +184,7 @@ const facets: Array<{ key: FacetKey; label: string; caption?: string; band?: Fac
     flex-direction: column;
     min-width: 0;
   }
-  @media (min-width: 860px) {
+  @media (min-width: 900px) {
     /* Wide: each column becomes a subgrid of the outer grid, spanning
        all 7 outer rows (head + 6 facets). The col's direct children
        (header + body) occupy outer rows 1 and the span 2–7 respectively. */
@@ -232,7 +232,7 @@ const facets: Array<{ key: FacetKey; label: string; caption?: string; band?: Fac
     gap: var(--space-5);
     flex: 1;
   }
-  @media (min-width: 860px) {
+  @media (min-width: 900px) {
     /* Wide: body becomes the INNER subgrid. It inherits outer rows 2–7
        (the 6 facet rows) so Option A's facet 1 and Option B's facet 1
        land in the same outer-grid row → same height; ditto for facets

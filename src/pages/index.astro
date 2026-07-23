@@ -3,11 +3,12 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import EntryCard from "@/components/EntryCard.astro";
 import CalloutBand from "@/components/CalloutBand.astro";
 import IssueRibbon from "@/components/IssueRibbon.astro";
+import CloserMotto from "@/components/CloserMotto.astro";
 import Tag from "@/components/Tag.astro";
 import { getCurrentIssue } from "@/lib/issues";
 import { CATEGORIES, CATEGORY_ORDER } from "@/lib/categories";
 import { categoryBlock, listEntries, loadFailureModes, loadTechDecisions, loadRedFlags, loadPlaybooks } from "@/lib/load";
-import { formatRefCode } from "@/lib/resolve";
+import { formatRefCode, titleCase } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
 import type { SeverityLevel } from "@/lib/attribute-scales";
 import { getLatestFieldNote, formatFieldNoteDate } from "@/lib/field-notes";
@@ -108,9 +109,6 @@ const rfFeatured = featuredRfSlugs
 const rfRefBySlug = new Map<string, string>();
 rfEntries.forEach((e, i) => rfRefBySlug.set(e.slug, formatRefCode("RF", i, rfEntries.length).refNum));
 
-const prettifyRf = (s: string): string =>
-  s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-
 // Engineering Playbook preview — one entry per subcategory (delivery,
 // team, architecture, operations, ai) so the 3×2 grid spans the full
 // subcategory axis the catalog covers. Same editorial shape as FM/TD/RF
@@ -144,9 +142,6 @@ const epDifficultyToSev: Record<string, SeverityLevel> = {
 };
 const epSeverityFor = (d: string | undefined): SeverityLevel =>
   (d && epDifficultyToSev[d]) || "medium";
-
-const prettifyEp = (s: string): string =>
-  s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
 const latestFieldNote = getLatestFieldNote();
 ---
@@ -443,7 +438,7 @@ const latestFieldNote = getLatestFieldNote();
               slug={e.slug}
               title={e.title}
               summary={e.summary}
-              subcategory={prettifyRf(e.signalType)}
+              subcategory={titleCase(e.signalType)}
               severity={e.severity as SeverityLevel}
               refNum={rfRefBySlug.get(e.slug)}
               fillFromSeverity
@@ -466,80 +461,12 @@ const latestFieldNote = getLatestFieldNote();
       </section>
     )}
 
-    {epFeatured.length > 0 && (
-      /* Engineering Playbook preview — sibling of the FM/TD/RF preview
-         sections. `data-accent="ep"` scopes --accent-current to plum
-         purple so anything reading `var(--accent-current)` inside this
-         block (card hover underlines, link hovers) picks up EP's
-         identity hue. Card meta carries `Owner · …` — same "is this
-         for me?" signal the EP landing cards use — so the homepage
-         preview and the landing grid read as one continuous catalog. */
-      <section class="nsb-home__preview" aria-label="From Engineering Playbook" data-accent="ep">
-        <CalloutBand label="Operating manual" variant="yellow">
-          <p>Engineering Playbook: structured procedures for recurring engineering situations.</p>
-        </CalloutBand>
-
-        <header class="nsb-home__preview-header">
-          <h2 class="nsb-display nsb-home__preview-title">From Engineering Playbook</h2>
-          <p class="nsb-home__preview-note">
-            One playbook per subcategory the catalog covers: delivery,
-            team, architecture, operations, and AI adoption.
-            Each entry opens with <em>when to use it</em>,
-            <em>when not to</em>, and walks you through the steps,
-            common mistakes, and signals that it actually landed.
-          </p>
-        </header>
-
-        <div class="nsb-home__preview-grid">
-          {epFeatured.map((e) => (
-            /* Owner role rendered as a plain meta bit (no "Owner · "
-               prefix) to match the EP landing cards. The role name
-               itself ("tech lead", "engineering manager", etc.) is
-               unambiguous; the eyebrow label was visual noise. */
-            <EntryCard
-              code="EP"
-              slug={e.slug}
-              title={e.title}
-              summary={e.summary}
-              subcategory={prettifyEp(e.category)}
-              severity={epSeverityFor(e.difficulty)}
-              refNum={epRefBySlug.get(e.slug)}
-              fillFromSeverity
-              metaBits={[e.primaryOwner].filter(
-                (s): s is string => typeof s === "string" && s.length > 0,
-              )}
-            />
-          ))}
-        </div>
-
-        <p class="nsb-home__preview-more">
-          <a href="/engineering-playbook" class="nsb-home__preview-link">
-            Browse all {epEntries.length} Playbooks &rarr;
-          </a>
-        </p>
-      </section>
-    )}
-
     {/* Closer — replaces the earlier dev-framing "Phase status" aside.
         A three-beat working motto panel that echoes the product brief
         without sliding into marketing copy. Left column is the framed
         black ID strip the rest of the site uses (see section mastheads,
         related-entry heads); right column is the motto pair in serif. */}
-    <aside class="nsb-home__closer" aria-label="Working motto">
-      <div class="nsb-home__closer-code">
-        <span class="nsb-home__closer-code-cat">T H P</span>
-        <span class="nsb-home__closer-code-num">&middot; 01</span>
-      </div>
-      <div class="nsb-home__closer-body">
-        <p class="nsb-home__closer-lede">
-          Software is hard. The patterns repeat.
-        </p>
-        <p class="nsb-home__closer-motto">
-          Name the patterns. Show the trade-offs.<br />
-          Surface the signals. Make the useful path visible.
-        </p>
-      </div>
-    </aside>
+    <CloserMotto />
   </div>
 
   <style>
@@ -834,71 +761,6 @@ const latestFieldNote = getLatestFieldNote();
     .nsb-home__hero-note-list li { margin: 0; }
 
     /* ================================================================
-       CATEGORY MAP — removed; covered by Pick Your Way In.
-       ================================================================ */
-    /* placeholder — card styles below are no longer used */
-    .nsb-home__card {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      background: var(--color-surface);
-      transition: transform var(--dur-fast) var(--ease),
-                  box-shadow var(--dur-fast) var(--ease);
-      min-height: 12rem;
-    }
-    .nsb-home__card:hover,
-    .nsb-home__card:focus-visible {
-      transform: translate(-3px, -3px);
-      box-shadow: 6px 6px 0 0 var(--color-frame);
-      outline: none;
-    }
-    .nsb-home__card-head {
-      padding: var(--space-3) var(--space-5);
-      border-bottom: 3px solid var(--color-frame);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      font-family: var(--font-sans);
-      font-weight: 900;
-      letter-spacing: var(--tracking-label);
-      text-transform: uppercase;
-      font-size: var(--text-xs);
-      /* One rule fits all four categories — the parent <a data-accent>
-         scopes --accent-current to the right per-category hue. All four
-         category accents are saturated enough to take white text. */
-      background: var(--accent-current);
-      color: var(--color-surface);
-    }
-    .nsb-home__card-code { font-size: var(--text-sm); }
-    .nsb-home__card-count { opacity: 0.75; font-feature-settings: "tnum"; }
-    .nsb-home__card-body {
-      padding: var(--space-5);
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-    .nsb-home__card-title {
-      font-family: var(--font-sans);
-      font-size: clamp(var(--text-xl), 2.4vw, var(--text-2xl));
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      margin: 0;
-      color: var(--color-ink);
-    }
-    .nsb-home__card-summary {
-      font-family: var(--font-serif);
-      color: var(--color-ink-dim);
-      font-size: var(--text-base);
-      line-height: var(--leading-snug);
-      margin: 0;
-    }
-
-    /* ================================================================
        FM PREVIEW SECTION
        ================================================================ */
     .nsb-home__preview { margin-bottom: var(--space-9); }
@@ -1088,63 +950,7 @@ const latestFieldNote = getLatestFieldNote();
        working motto serif pair on the right. Short, editorial,
        deliberately not a marketing banner.
        ================================================================ */
-    .nsb-home__closer {
-      margin-top: var(--space-7);
-      background: var(--color-surface);
-      border: 3px solid var(--color-frame);
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: stretch;
-    }
-    .nsb-home__closer-code {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      padding: var(--space-4) var(--space-5);
-      background: var(--color-frame);
-      color: var(--color-yellow);
-      font-family: var(--font-sans);
-      font-weight: 900;
-      letter-spacing: var(--tracking-label);
-      font-size: var(--text-xs);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .nsb-home__closer-code-cat { color: var(--color-yellow); }
-    .nsb-home__closer-code-num {
-      color: var(--color-surface);
-      opacity: 0.7;
-      font-feature-settings: "tnum";
-    }
-    .nsb-home__closer-body {
-      padding: var(--space-4) var(--space-5);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-    .nsb-home__closer-lede {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-weight: 900;
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
-      font-size: clamp(var(--text-base), 1.6vw, var(--text-lg));
-      color: var(--color-ink);
-      line-height: 1.1;
-    }
-    .nsb-home__closer-motto {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: var(--text-sm);
-      line-height: var(--leading-snug);
-      color: var(--color-ink-dim);
-    }
-    @media (max-width: 640px) {
-      .nsb-home__closer {
-        grid-template-columns: 1fr;
-      }
-    }
+    .nsb-home__closer { margin-top: var(--space-7); }
 
     /* ================================================================
        LATEST FIELD NOTE RIBBON

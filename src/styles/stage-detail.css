@@ -54,7 +54,6 @@
   font-weight: 800;
   text-transform: uppercase;
 }
-.sg-facts__alert { background: var(--color-paper-alt); }
 .sg-facts__alert dd { color: var(--color-red-deep); }
 .sg-identity {
   display: grid;
@@ -121,9 +120,10 @@
   align-items: baseline;
   gap: var(--space-3);
   margin: 0 0 var(--space-4);
-  padding: var(--space-2) var(--space-3);
-  border-left: 4px solid var(--accent-current);
-  background: var(--accent-current-wash);
+  padding: var(--space-2) 0;
+}
+.sg-inline-fact dt {
+  color: var(--accent-current-deep);
 }
 .sg-inline-fact dd {
   margin: 0;
@@ -171,20 +171,47 @@
 .sg-card ul,
 .sg-card ol { margin-bottom: 0; }
 .sg-card li { margin-bottom: var(--space-2); }
-.sg-card--warn {
-  padding: var(--space-4);
-  border-left: 5px solid var(--color-red);
-  background: var(--color-red-soft);
+/* All content <ul> inside cards use em dash markers — same editorial
+   style as .sg-list. <ol> keeps default decimal (sequential actions). */
+.sg-card ul { list-style: none; margin-left: 0; }
+.sg-card ul li { position: relative; padding-left: var(--space-5); }
+.sg-card ul li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-current);
+  font-weight: 900;
+}
+/* ── Marking system: 3 discrete signals, no background fills ── */
+/* ▲ Warning (red)    — traps, anti-patterns, "what not to do"     */
+/* ◆ Key (amber)      — first moves, heuristics, rules of thumb    */
+/* ● Note (blue)      — synthesis, default stance, observations    */
+
+.sg-card--warn h3,
+.sg-card--warn h4 {
+  color: var(--color-red-deep);
+}
+.sg-card--warn h3::before,
+.sg-card--warn h4::before {
+  content: "▲ ";
+  color: var(--color-red);
 }
 .sg-callout {
   margin-top: var(--space-5);
-  padding: var(--space-4);
-  border-left: 5px solid var(--accent-current);
-  background: var(--accent-current-wash);
+  padding: var(--space-4) 0;
 }
-.sg-callout--yellow { border-color: #c48c18; background: var(--color-yellow-soft); }
-.sg-callout--red { border-color: var(--color-red); background: var(--color-red-soft); }
-.sg-callout--blue { border-color: var(--color-blue); background: var(--color-blue-soft); }
+.sg-callout strong {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+.sg-callout strong::before { content: "● "; color: var(--color-blue); }
+.sg-callout strong { color: var(--color-blue-deep); }
+.sg-callout--yellow strong::before { content: "◆ "; color: #c48c18; }
+.sg-callout--yellow strong { color: #c48c18; }
+.sg-callout--red strong::before { content: "▲ "; color: var(--color-red); }
+.sg-callout--red strong { color: var(--color-red-deep); }
+.sg-callout--blue strong::before { content: "● "; color: var(--color-blue); }
+.sg-callout--blue strong { color: var(--color-blue-deep); }
 .sg-callout strong {
   font-family: var(--font-mono);
   font-size: 0.65rem;
@@ -222,14 +249,73 @@
 .sg-relationships a span {
   flex: 0 0 auto;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: var(--text-sm);
   color: var(--accent-current-deep);
 }
 .sg-relationships small {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+  color: var(--color-surface);
+  background: var(--color-label);
+  padding: 2px 6px;
+  line-height: 1;
+  white-space: nowrap;
 }
+/* Pending (unresolved) relationship items — same flex layout as resolved
+   links, but with a placeholder code chip and dimmed text so they read
+   as editorial backlog, not as live links. Shared across all categories. */
+.sg-relationships__pending {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-ink-soft);
+}
+.sg-relationships__pending::before {
+  content: "— —";
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-label);
+}
+/* "Easy to confuse with" — a distinct sub-section within Relationships.
+   Separated from the Connected Patterns lists by extra spacing and a
+   heavier top border so it reads as a different kind of content
+   (calibration notes, not cross-references). Shared between FM and TD. */
+.sg-confused {
+  margin-bottom: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 3px solid var(--color-frame);
+}
+.sg-confused > h3 {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 900;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+.sg-confused > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.sg-confused article { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); }
+.sg-confused h4 { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 850; }
+.sg-confused h4 a { display: flex; gap: var(--space-2); }
+.sg-confused h4 span { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--accent-current-deep); }
+/* Pending confused items — same placeholder code + PEND chip as
+   relationship pending items, applied to the h4 text (no link). */
+.sg-confused h4.sg-relationships__pending {
+  color: var(--color-ink-soft);
+}
+.sg-confused h4.sg-relationships__pending::before {
+  content: "— —";
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-label);
+}
+.sg-confused p { margin: 0; line-height: 1.5; }
 .sg-end {
   display: flex;
   justify-content: space-between;
@@ -255,7 +341,7 @@
 }
 .sg-entry-nav a:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 .sg-entry-nav a:last-child:nth-child(3n + 2) { grid-column: span 2; }
-@media (max-width: 620px) {
+@media (max-width: 640px) {
   .sg-entry-nav,
   .sg-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sg-identity,

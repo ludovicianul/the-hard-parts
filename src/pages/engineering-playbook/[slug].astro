@@ -1,5 +1,5 @@
 ---
-import FailureModeLayout from "@/layouts/FailureModeLayout.astro";
+import EntryDetailLayout from "@/layouts/EntryDetailLayout.astro";
 import Tag from "@/components/Tag.astro";
 import { listEntries } from "@/lib/load";
 import { formatRefCode, partitionRefs } from "@/lib/resolve";
@@ -57,7 +57,7 @@ const sections = [
 ].filter((section) => section.shown).map((section, index) => ({ ...section, number: String(index + 1).padStart(2, "0") }));
 const numberFor = (id: string) => sections.find((section) => section.id === id)?.number ?? "";
 ---
-<FailureModeLayout code="EP" title={entry.title} summary={entry.summary} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug}>
+<EntryDetailLayout code="EP" title={entry.title} summary={entry.summary} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug}>
   <Fragment slot="header-stamp">
     {entry.difficulty && <Tag label={`Difficulty ${entry.difficulty}`} variant={difficultyVariant} size="sm" />}
     <Tag label={`Owner ${entry.primaryOwner}`} variant="yellow" size="sm" />
@@ -66,7 +66,7 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
 
   <section class="sg-orientation" aria-label="Playbook orientation">
     <dl class="sg-facts">
-      {entry.difficulty && <div><dt>Difficulty</dt><dd>{entry.difficulty}</dd></div>}
+      {entry.difficulty && <div class="sg-facts__alert"><dt>Difficulty</dt><dd>{entry.difficulty}</dd></div>}
       {entry.estimatedTimeHorizon && <div><dt>Time horizon</dt><dd>{entry.estimatedTimeHorizon}</dd></div>}
       <div><dt>Primary owner</dt><dd>{entry.primaryOwner}</dd></div>
       <div><dt>Confidence</dt><dd>{entry.patternConfidence}</dd></div>
@@ -122,10 +122,10 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
 
   {hasAi && <section class="sg-section" id="ai"><header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects this playbook</h2></header><div class="sg-two-grid">{entry.aiCanHelpWith?.length && <section class="sg-card"><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>}{entry.aiCanMakeWorseBy?.length && <section class="sg-card"><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>}</div>{entry.aiSpecificNotes && <aside class="sg-callout sg-callout--blue"><strong>AI synthesis</strong><p>{capFirst(entry.aiSpecificNotes)}</p></aside>}</section>}
 
-  {relationshipGroups.length > 0 && <section class="sg-section" id="connected"><header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected playbooks</h2></header><div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li>{pretty(item)} <small>pending</small></li>)}</ul></section>)}</div></section>}
+  {relationshipGroups.length > 0 && <section class="sg-section" id="connected"><header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected playbooks</h2></header><div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>pend</small></li>)}</ul></section>)}</div></section>}
 
   <footer class="sg-end"><span>{refCode} · End of playbook</span><a href="/engineering-playbook">All playbooks →</a></footer>
-</FailureModeLayout>
+</EntryDetailLayout>
 
 <style>
   .ep-procedure-section { background: var(--color-surface); }
@@ -136,7 +136,10 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
   .ep-procedure > li > header h3 { margin: 0; font-size: var(--text-xl); font-weight: 900; }
   .ep-procedure > li > header p { max-width: 42rem; margin: var(--space-2) 0 0; font-style: italic; color: var(--color-ink-soft); }
   .ep-procedure > li > section h4 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
-  .ep-procedure > li > section ul { margin-bottom: 0; }
-  .ep-procedure__outputs { padding: var(--space-4); background: var(--accent-current-wash); }
-  @media (max-width: 620px) { .ep-procedure > li { grid-template-columns: 3rem 1fr; } .ep-procedure > li > header, .ep-procedure > li > section { grid-column: 2; } .ep-procedure__number { grid-row: span 3; } }
+  .ep-procedure > li > section ul { margin-bottom: 0; list-style: none; margin-left: 0; }
+  .ep-procedure > li > section li { position: relative; padding-left: var(--space-5); }
+  .ep-procedure > li > section li::before { content: "—"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
+  .ep-procedure__outputs h4 { color: var(--color-blue-deep); }
+  .ep-procedure__outputs h4::before { content: "● "; color: var(--color-blue); }
+  @media (max-width: 640px) { .ep-procedure > li { grid-template-columns: 3rem 1fr; } .ep-procedure > li > header, .ep-procedure > li > section { grid-column: 2; } .ep-procedure__number { grid-row: span 3; } }
 </style>

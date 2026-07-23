@@ -85,7 +85,7 @@ function fmtDate(iso: string | undefined): string | null {
     </header>
 
     {issues.length === 0 ? (
-      <p class="nsb-issues__empty">No issues have been published yet.</p>
+      <p class="nsb-empty">No issues have been published yet.</p>
     ) : (
       <ol class="nsb-issues__list" aria-label="All issues">
         {issues.map((issue) => {
@@ -212,17 +212,6 @@ function fmtDate(iso: string | undefined): string | null {
       line-height: var(--leading-snug);
       color: var(--color-ink-dim);
       max-width: 42rem;
-    }
-
-    /* ── Empty state (defensive — no issues exist yet) ────────── */
-    .nsb-issues__empty {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: var(--text-md);
-      color: var(--color-ink-dim);
-      padding: var(--space-5);
-      border: 3px solid var(--color-frame);
-      background: var(--color-paper-alt);
     }
 
     /* ── Issue list — each row is a framed editorial cell ─────── */
@@ -360,7 +349,7 @@ function fmtDate(iso: string | undefined): string | null {
        stack: number plate on top, body in the middle, arrow at the
        bottom. Internal borders rotate from vertical to horizontal
        to keep the cell anatomy visible. */
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .nsb-issues__link { grid-template-columns: 1fr; }
       .nsb-issues__num-plate {
         flex-direction: row;

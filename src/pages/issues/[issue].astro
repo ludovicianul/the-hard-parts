@@ -203,7 +203,7 @@ const issueStructuredData = [
 
     {/* ── Per-category sections ──────────────────────────────── */}
     {activeCategories.length === 0 ? (
-      <p class="nsb-issue-detail__empty">
+      <p class="nsb-empty">
         This issue exists in metadata but has no entries yet.
       </p>
     ) : (
@@ -373,17 +373,6 @@ const issueStructuredData = [
       line-height: var(--leading-snug);
       color: var(--color-ink-dim);
       max-width: 42rem;
-    }
-
-    /* ── Empty state (defensive — not expected in normal flow) ── */
-    .nsb-issue-detail__empty {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: var(--text-md);
-      color: var(--color-ink-dim);
-      padding: var(--space-5);
-      border: 3px solid var(--color-frame);
-      background: var(--color-paper-alt);
     }
 
     /* ── Category sections ────────────────────────────────────── */

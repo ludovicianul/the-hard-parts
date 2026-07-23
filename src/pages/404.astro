@@ -22,7 +22,7 @@ import { CATEGORIES, CATEGORY_ORDER } from "@/lib/categories";
   noIndex
 >
   <div class="nsb-container nsb-notfound">
-    <header class="nsb-notfound__head">
+    <header class="nsb-notfound__head" aria-label="Page not found">
       <span class="nsb-notfound__code">THP · 404</span>
       <h1 class="nsb-display nsb-notfound__title">
         No such<br />call number.
@@ -36,7 +36,7 @@ import { CATEGORIES, CATEGORY_ORDER } from "@/lib/categories";
     {/* Four category shortcuts, same accent / data-accent vocabulary
         the homepage category map uses so a reader bounces off the
         404 into the reference in one click. */}
-    <ul class="nsb-notfound__routes" aria-label="Ways back in">
+    <ul class="nsb-notfound__routes nsb-frame" aria-label="Ways back in">
       {CATEGORY_ORDER.map((code) => (
         <li class="nsb-notfound__route" data-accent={code.toLowerCase()}>
           <a href={`/${CATEGORIES[code].route}`} class="nsb-notfound__route-link">
@@ -97,8 +97,6 @@ import { CATEGORIES, CATEGORY_ORDER } from "@/lib/categories";
       list-style: none;
       padding: 0;
       margin: 0;
-      border: 3px solid var(--color-frame);
-      background: var(--color-surface);
     }
     .nsb-notfound__route + .nsb-notfound__route {
       border-top: 2px solid var(--color-frame);

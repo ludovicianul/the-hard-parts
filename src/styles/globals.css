@@ -225,6 +225,25 @@ code, pre, .mono {
 .nsb-frame__bar--blue   { background: var(--color-blue);   color: var(--color-surface); }
 
 .nsb-frame__body { padding: var(--space-6); }
+
+/*
+ * .nsb-empty — the universal empty-state panel.
+ *
+ * Framed serif on paper-alt background. Used when a list or search
+ * has nothing to show yet, so every page's "nothing here" message
+ * reads as the same editorial voice instead of four different
+ * ad-hoc treatments.
+ */
+.nsb-empty {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  color: var(--color-ink-dim);
+  padding: var(--space-5);
+  border: var(--color-frame-thick) solid var(--color-frame);
+  background: var(--color-paper-alt);
+}
+.nsb-empty p { margin: 0; }
 .nsb-frame__body--tight { padding: var(--space-4) var(--space-5); }
 
 /* Giant display headline — uppercase, heavy, tight leading. */

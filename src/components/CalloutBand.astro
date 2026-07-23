@@ -54,9 +54,9 @@ const { label, variant = "yellow", serif = false, quiet = false } = Astro.props;
     padding: var(--space-4) var(--space-5);
     margin: var(--space-5) 0;
   }
-  .nsb-callout--yellow { background: var(--color-yellow-soft); color: var(--color-yellow-ink); border-left-color: var(--color-yellow); }
-  .nsb-callout--red    { background: var(--color-red-soft);    color: var(--color-red-deep);   border-left-color: var(--color-red);    }
-  .nsb-callout--blue   { background: var(--color-blue-soft);   color: var(--color-blue-deep);  border-left-color: var(--color-blue);   }
+  .nsb-callout--yellow { color: #c48c18; }
+  .nsb-callout--red    { color: var(--color-red-deep); }
+  .nsb-callout--blue   { color: var(--color-blue-deep); }
 
   .nsb-callout__label {
     margin: 0 0 var(--space-2) 0;
@@ -66,8 +66,10 @@ const { label, variant = "yellow", serif = false, quiet = false } = Astro.props;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: inherit;
-    opacity: 0.75;
   }
+  .nsb-callout--yellow .nsb-callout__label::before { content: "◆ "; }
+  .nsb-callout--red .nsb-callout__label::before    { content: "▲ "; }
+  .nsb-callout--blue .nsb-callout__label::before   { content: "● "; }
   .nsb-callout__body {
     font-family: var(--font-sans);
     font-weight: 700;
