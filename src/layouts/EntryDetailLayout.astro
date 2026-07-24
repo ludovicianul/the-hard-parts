@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import SectionIndex from "@/components/SectionIndex.astro";
+import type { SectionItem } from "@/components/SectionIndex.astro";
 import type { CategoryCode } from "@/content/schemas/shared";
 import { categoryByCode } from "@/lib/categories";
 import { absoluteUrl, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
@@ -13,9 +15,10 @@ export interface Props {
   refCode?: string;
   slug?: string;
   noIndex?: boolean;
+  tocItems?: SectionItem[];
 }
 
-const { code, title, summary, subcategory, description, refCode, slug, noIndex } = Astro.props;
+const { code, title, summary, subcategory, description, refCode, slug, noIndex, tocItems } = Astro.props;
 const category = categoryByCode(code);
 const accent = code.toLowerCase() as "fm" | "td" | "rf" | "ep";
 const pagePath = slug ? `/${category.route}/${slug}` : `/${category.route}`;
@@ -67,10 +70,16 @@ const structuredData = [
       <div class="fm-stage-hero__stamps"><slot name="header-stamp" /></div>
       <h1>{title}</h1>
       {summary && <p>{summary}</p>}
-      <div class="fm-stage-hero__nav"><slot name="entry-nav" /></div>
     </header>
 
-    <div class="fm-stage-body"><slot /></div>
+    <div class="fm-stage-content">
+      {tocItems && tocItems.length > 0 && (
+        <div class="fm-stage-rail">
+          <SectionIndex items={tocItems} />
+        </div>
+      )}
+      <div class="fm-stage-body"><slot /></div>
+    </div>
 
     {/* PEND legend (Fix 11) — persistent sitewide key explaining the
         "pend" status tag that appears on unresolved cross-references
@@ -153,14 +162,33 @@ const structuredData = [
       font-size: clamp(1.15rem, 2.2vw, 1.5rem);
       line-height: 1.45;
     }
-    .fm-stage-hero__nav {
-      margin-top: var(--space-7);
-      border-top: 1px solid var(--color-label);
+    .fm-stage-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+    .fm-stage-rail {
+      /* The rail stretches to the body height so the sticky index can
+         ride the full scroll of the page. */
+      min-width: 0;
     }
     .fm-stage-body {
       background: var(--color-paper);
       border-inline: 3px solid var(--color-frame);
       border-bottom: 3px solid var(--color-frame);
+      min-width: 0;
+    }
+    @media (min-width: 1080px) {
+      .fm-stage-shell {
+        width: min(100%, 92rem);
+      }
+      .fm-stage-content {
+        grid-template-columns: 280px 1fr;
+      }
+      .fm-stage-rail {
+        align-self: stretch;
+      }
     }
     /* PEND legend — small key at the foot of every detail page. */
     .sg-pend-legend {

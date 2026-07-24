@@ -73,17 +73,8 @@ const sectionSpecs = [
 ];
 const sections = sectionSpecs
   .filter((section) => section.shown)
-  .map((section, index) => ({ ...section, number: String(index + 1).padStart(2, "0") }));
-const numberFor = (id: string) => sections.find((section) => section.id === id)?.number ?? "";
-/* ToC column count adapts to the actual section count so the grid
-   never shows empty trailing cells (4→4, 5→5, 6→3, 7→7, 8→4, 9→3). */
-const navCols = (n: number): number => {
-  if (n <= 4) return n;
-  if (n % 4 === 0) return 4;
-  if (n % 3 === 0) return 3;
-  if (n % 2 === 0) return 2;
-  return n;
-};
+  .map((section, index) => ({ ...section, step: String(index + 1).padStart(2, "0") }));
+const numberFor = (id: string) => sections.find((section) => section.id === id)?.step ?? "";
 ---
 <EntryDetailLayout
   code="FM"
@@ -92,18 +83,11 @@ const navCols = (n: number): number => {
   subcategory={entry.category}
   refCode={refCode}
   slug={entry.slug}
+  tocItems={sections}
 >
   <Fragment slot="header-stamp">
     <Tag label={`Severity ${entry.severity}`} variant={severityVariant} size="sm" />
     {entry.frequency && <Tag label={`Frequency ${entry.frequency}`} variant="yellow" size="sm" />}
-  </Fragment>
-
-  <Fragment slot="entry-nav">
-    <nav class="sg-entry-nav" aria-label="Sections in this entry" style={`--nav-cols:${navCols(sections.length)}`}>
-      {sections.map((section) => (
-        <a href={`#${section.id}`}><span>{section.number}</span>{section.label}</a>
-      ))}
-    </nav>
   </Fragment>
 
   <section class="sg-orientation" aria-label="Entry orientation">

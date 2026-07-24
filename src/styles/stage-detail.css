@@ -1,32 +1,3 @@
-.sg-entry-nav {
-  display: grid;
-  /* Column count is driven by --nav-cols, set inline per page from the
-     actual section count so the grid always divides the items evenly —
-     no template ever shows empty trailing cells (e.g. 4 items → 4 cols,
-     6 → 3, 8 → 4, 9 → 3). Fallback 3 preserves the original look. */
-  grid-template-columns: repeat(var(--nav-cols, 3), minmax(0, 1fr));
-  gap: 1px;
-  background: var(--color-label);
-}
-.sg-entry-nav a {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-  padding: var(--space-3);
-  background: #171719;
-  color: var(--color-surface);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 750;
-  text-decoration: none;
-}
-.sg-entry-nav a:hover { background: var(--accent-current-deep); }
-.sg-entry-nav span {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--color-yellow);
-}
 .sg-orientation { background: var(--color-surface); }
 /* Metadata bar — fixed 4-slot structure shared by all four detail
    templates: [severity-style alert] · [cadence] · [category-specific]
@@ -429,23 +400,11 @@
   .sg-relationships { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  /* ToC collapses to 2 columns on phone, with a lone last item spanning
-     full width so no empty cell dangles. --nav-cols is overridden here
-     because the count-derived desktop column count would be too thin
-     at phone widths. */
-  .sg-entry-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sg-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sg-identity,
   .sg-two-grid,
   .sg-three-grid,
   .sg-relationships { grid-template-columns: 1fr; }
-  .sg-entry-nav a {
-    grid-column: auto;
-    flex-direction: row;
-    gap: var(--space-3);
-    font-size: var(--text-xs);
-  }
-  .sg-entry-nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .sg-facts div:nth-child(2n) { border-right: 0; }
   .sg-facts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .sg-identity > div { border-right: 0; }
@@ -454,8 +413,4 @@
   .sg-pairs div,
   .sg-takeaway div { grid-template-columns: 1fr; gap: var(--space-2); }
   .sg-end { flex-direction: column; padding-inline: var(--gutter); }
-}
-@media (max-width: 360px) {
-  .sg-entry-nav { grid-template-columns: 1fr; }
-  .sg-entry-nav a:last-child { grid-column: auto; }
 }
