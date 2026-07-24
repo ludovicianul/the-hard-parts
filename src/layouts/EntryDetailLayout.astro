@@ -78,17 +78,19 @@ const structuredData = [
           <SectionIndex items={tocItems} />
         </div>
       )}
-      <div class="fm-stage-body"><slot /></div>
-    </div>
+      <div class="fm-stage-body">
+        <slot />
 
-    {/* PEND legend (Fix 11) — persistent sitewide key explaining the
-        "pend" status tag that appears on unresolved cross-references
-        in every template's Connected [X] section. Sits at the foot of
-        every detail page so a reader never has to guess what it means. */}
-    <aside class="sg-pend-legend" aria-label="Status key">
-      <span class="sg-pend-legend__chip">PEND</span>
-      <p>Cross-reference to an entry that has been drafted but not yet published. The link will go live when the entry ships.</p>
-    </aside>
+        {/* PEND legend (Fix 11) — persistent sitewide key explaining the
+            "pend" status tag that appears on unresolved cross-references
+            in every template's Connected [X] section. Sits at the foot of
+            every detail page so a reader never has to guess what it means. */}
+        <aside class="sg-pend-legend" aria-label="Status key">
+          <span class="sg-pend-legend__chip">PEND</span>
+          <p>Cross-reference to an entry that has been drafted but not yet published. The link will go live when the entry ships.</p>
+        </aside>
+      </div>
+    </div>
   </article>
 
   <style is:global>
