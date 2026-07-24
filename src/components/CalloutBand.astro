@@ -28,6 +28,8 @@ export interface Props {
   variant?: "yellow" | "red" | "blue";
   /** Render body as regular case serif instead of uppercase sans. */
   serif?: boolean;
+  /** Remove the heavy 5px left accent and keep a plain 1px border. */
+  noLeftBorder?: boolean;
   /**
    * Quiet mode: keep the variant fill (so the band still reads as an
    * alert / takeaway) but drop the heavy uppercase imperative styling.
@@ -40,9 +42,9 @@ export interface Props {
   quiet?: boolean;
 }
 
-const { label, variant = "yellow", serif = false, quiet = false } = Astro.props;
+const { label, variant = "yellow", serif = false, quiet = false, noLeftBorder = false } = Astro.props;
 ---
-<aside class:list={["nsb-callout", `nsb-callout--${variant}`, { "nsb-callout--serif": serif, "nsb-callout--quiet": quiet && !serif }]}>
+<aside class:list={["nsb-callout", `nsb-callout--${variant}`, { "nsb-callout--serif": serif, "nsb-callout--quiet": quiet && !serif, "nsb-callout--no-left": noLeftBorder }]}>
   {label && <p class="nsb-callout__label">{label}</p>}
   <div class="nsb-callout__body"><slot /></div>
 </aside>
@@ -57,6 +59,7 @@ const { label, variant = "yellow", serif = false, quiet = false } = Astro.props;
   .nsb-callout--yellow { color: #c48c18; }
   .nsb-callout--red    { color: var(--color-red-deep); }
   .nsb-callout--blue   { color: var(--color-blue-deep); background: var(--color-blue-soft); }
+  .nsb-callout--no-left { border-left: 1px solid var(--color-rule); }
 
   .nsb-callout__label {
     margin: 0 0 var(--space-2) 0;
