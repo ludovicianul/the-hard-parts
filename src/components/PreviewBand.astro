@@ -3,11 +3,9 @@
  * PreviewBand — a section eyebrow + short definition for the homepage
  * preview blocks.
  *
- * Designed to sit inside a `data-accent` scoped section so it picks up
- * the category accent color. The label reads like the code/subcategory
- * eyebrow on EntryCards (uppercase, sans/mono, accent rule) rather than
- * the louder CalloutBand diamond/box style, so the preview sections stay
- * in the same visual system as the cards below them.
+ * Designed to sit inside a `data-accent` scoped section so the label
+ * pill picks up the category accent color with white text. The body
+ * stays in the same serif/dim vocabulary as the preview headers.
  */
 export interface Props {
   /** Small uppercase label, e.g. "Field guide". */
@@ -23,16 +21,15 @@ const { label } = Astro.props;
 
 <style>
   .nsb-preview-band {
-    color: var(--accent-current);
     margin-bottom: var(--space-5);
   }
   .nsb-preview-band__label {
-    display: flex;
+    display: inline-flex;
     align-items: baseline;
-    justify-content: space-between;
     gap: var(--space-3);
-    padding-bottom: var(--space-3);
-    border-bottom: 2px solid currentColor;
+    padding: var(--space-2) var(--space-4);
+    background: var(--accent-current);
+    color: var(--color-surface);
     font-family: var(--font-sans);
     font-weight: 900;
     letter-spacing: var(--tracking-label);
