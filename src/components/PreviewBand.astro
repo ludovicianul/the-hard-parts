@@ -1,0 +1,50 @@
+---
+/**
+ * PreviewBand — a section eyebrow + short definition for the homepage
+ * preview blocks.
+ *
+ * Designed to sit inside a `data-accent` scoped section so it picks up
+ * the category accent color. The label reads like the code/subcategory
+ * eyebrow on EntryCards (uppercase, sans/mono, accent rule) rather than
+ * the louder CalloutBand diamond/box style, so the preview sections stay
+ * in the same visual system as the cards below them.
+ */
+export interface Props {
+  /** Small uppercase label, e.g. "Field guide". */
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+<div class="nsb-preview-band">
+  <span class="nsb-preview-band__label">{label}</span>
+  <div class="nsb-preview-band__body"><slot /></div>
+</div>
+
+<style>
+  .nsb-preview-band {
+    color: var(--accent-current);
+    margin-bottom: var(--space-5);
+  }
+  .nsb-preview-band__label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid currentColor;
+    font-family: var(--font-sans);
+    font-weight: 900;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    font-size: var(--text-xs);
+  }
+  .nsb-preview-band__body {
+    margin: var(--space-3) 0 0 0;
+    font-family: var(--font-serif);
+    color: var(--color-ink-dim);
+    font-size: var(--text-md);
+    line-height: var(--leading-snug);
+  }
+  .nsb-preview-band__body :global(p) { margin: 0; }
+</style>

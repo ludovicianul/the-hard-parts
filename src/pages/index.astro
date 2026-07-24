@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import EntryCard from "@/components/EntryCard.astro";
-import CalloutBand from "@/components/CalloutBand.astro";
+import PreviewBand from "@/components/PreviewBand.astro";
 import IssueRibbon from "@/components/IssueRibbon.astro";
 import CloserMotto from "@/components/CloserMotto.astro";
 import Tag from "@/components/Tag.astro";
@@ -317,9 +317,9 @@ const latestFieldNote = getLatestFieldNote();
 
     {fmFeatured.length > 0 && (
       <section class="nsb-home__preview" aria-label="From Failure Modes" data-accent="fm">
-        <CalloutBand label="Field guide" variant="yellow" noLeftBorder>
+        <PreviewBand label="Field guide">
           <p>Failure Modes: named patterns that recur in software teams.</p>
-        </CalloutBand>
+        </PreviewBand>
 
         <header class="nsb-home__preview-header">
           <h2 class="nsb-display nsb-home__preview-title">From Failure Modes</h2>
@@ -358,7 +358,7 @@ const latestFieldNote = getLatestFieldNote();
     )}
 
     {tdFeatured.length > 0 && (
-      /* TD preview mirrors the FM preview's shape — same CalloutBand
+      /* TD preview mirrors the FM preview's shape — same PreviewBand
          header, same preview-grid card layout, same "Browse all …" tail
          link — so the two categories read as siblings of the same
          editorial system. `data-accent="td"` scopes --accent-current
@@ -366,9 +366,9 @@ const latestFieldNote = getLatestFieldNote();
          `var(--accent-current)` (card hover underline, link hover
          state, etc.) picks up TD's hue without extra wiring. */
       <section class="nsb-home__preview" aria-label="From Tech Decisions" data-accent="td">
-        <CalloutBand label="Decision ledger" variant="yellow" noLeftBorder>
+        <PreviewBand label="Decision ledger">
           <p>Tech Decisions: structured trade-off references for consequential engineering calls.</p>
-        </CalloutBand>
+        </PreviewBand>
 
         <header class="nsb-home__preview-header">
           <h2 class="nsb-display nsb-home__preview-title">From Tech Decisions</h2>
@@ -410,16 +410,16 @@ const latestFieldNote = getLatestFieldNote();
 
     {rfFeatured.length > 0 && (
       /* Red Flags preview — siblings the FM & TD preview sections in
-         structure (CalloutBand + grid + browse-all tail), but scoped
+         structure (PreviewBand + grid + browse-all tail), but scoped
          with `data-accent="rf"` so anything that reads
          `var(--accent-current)` inside this section (card hover
          underline, link hover) picks up crimson instead of yellow or
          burnt orange. Card meta surfaces `Detect · …` — the RF-
          distinct dimension — instead of a second severity-style pill. */
       <section class="nsb-home__preview" aria-label="From Red Flags" data-accent="rf">
-        <CalloutBand label="Signal bulletin" variant="yellow" noLeftBorder>
+        <PreviewBand label="Signal bulletin">
           <p>Red Flags: early-warning signals across code, teams, process, leadership, and AI-enabled work.</p>
-        </CalloutBand>
+        </PreviewBand>
 
         <header class="nsb-home__preview-header">
           <h2 class="nsb-display nsb-home__preview-title">From Red Flags</h2>
