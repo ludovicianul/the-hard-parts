@@ -461,6 +461,52 @@ const latestFieldNote = getLatestFieldNote();
       </section>
     )}
 
+    {epFeatured.length > 0 && (
+      /* Engineering Playbook preview — one entry per subcategory (delivery,
+         team, architecture, operations, ai) so the 3×2 grid spans the full
+         playbook axis. Siblings the FM/TD/RF previews, scoped with
+         `data-accent="ep"` so the plum accent applies to the eyebrow and
+         card hovers. */
+      <section class="nsb-home__preview" aria-label="From Engineering Playbook" data-accent="ep">
+        <PreviewBand label="Playbook">
+          <p>Engineering Playbook: practical routines for recurring engineering situations.</p>
+        </PreviewBand>
+
+        <header class="nsb-home__preview-header">
+          <h2 class="nsb-display nsb-home__preview-title">From Engineering Playbook</h2>
+          <p class="nsb-home__preview-note">
+            One playbook per situation the catalog covers: delivery,
+            architecture, operations, teamwork, and AI adoption. Each entry
+            lists the owner, the real conditions, and the sequence of moves.
+          </p>
+        </header>
+
+        <div class="nsb-home__preview-grid">
+          {epFeatured.map((e) => (
+            <EntryCard
+              code="EP"
+              slug={e.slug}
+              title={e.title}
+              summary={e.summary}
+              subcategory={titleCase(e.category)}
+              severity={epSeverityFor(e.difficulty)}
+              refNum={epRefBySlug.get(e.slug)}
+              fillFromSeverity
+              metaBits={[
+                e.primaryOwner ? `Owner · ${e.primaryOwner}` : undefined,
+              ].filter((s): s is string => typeof s === "string")}
+            />
+          ))}
+        </div>
+
+        <p class="nsb-home__preview-more">
+          <a href="/engineering-playbook" class="nsb-home__preview-link">
+            Browse all {epEntries.length} Playbooks &rarr;
+          </a>
+        </p>
+      </section>
+    )}
+
     {/* Closer — replaces the earlier dev-framing "Phase status" aside.
         A three-beat working motto panel that echoes the product brief
         without sliding into marketing copy. Left column is the framed
