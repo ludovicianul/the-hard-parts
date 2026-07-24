@@ -290,6 +290,27 @@
   border-top: 1px solid var(--color-rule);
 }
 .sg-takeaway dd { margin: 0; line-height: 1.55; }
+/* AI synthesis — emphasized takeaway/callout variant using the blue
+   info accent so it reads as the distilled AI note. */
+.sg-callout--ai {
+  padding: var(--space-4);
+  background: var(--color-blue-soft);
+  border: 1px solid var(--color-rule);
+  border-left: 5px solid var(--color-blue);
+}
+.sg-takeaway--ai div {
+  padding: var(--space-4);
+  background: var(--color-blue-soft);
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-blue);
+}
+.sg-takeaway--ai dt {
+  color: var(--color-blue-deep);
+}
+.sg-takeaway--ai dt::before {
+  content: "● ";
+  color: var(--color-blue);
+}
 /* ── Soft numeral — for numbered lists with no real order ───────────
    "Questions to ask", "What to check next" carry a number only as a
    reference anchor, not as a sequence. They get a smaller, neutral-

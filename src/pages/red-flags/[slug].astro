@@ -150,7 +150,7 @@ const navCols = (n: number): number => {
       {entry.aiAmplifies?.length && <section class="sg-card"><h3>AI amplifies</h3><ul>{capItems(entry.aiAmplifies).map((item) => <li>{item}</li>)}</ul></section>}
       {entry.aiMasks?.length && <section class="sg-card"><h3>AI masks</h3><ul>{capItems(entry.aiMasks).map((item) => <li>{item}</li>)}</ul></section>}
     </div>
-    {entry.aiSpecificNotes && <dl class="sg-takeaway"><div><dt>AI synthesis</dt><dd>{capFirst(entry.aiSpecificNotes)}</dd></div></dl>}
+    {entry.aiSpecificNotes && <dl class="sg-takeaway sg-takeaway--ai"><div><dt>AI synthesis</dt><dd>{capFirst(entry.aiSpecificNotes)}</dd></div></dl>}
   </section>}
 
   {hasRelated && <section class="sg-section" id="connected">

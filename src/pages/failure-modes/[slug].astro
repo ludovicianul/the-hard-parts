@@ -228,7 +228,7 @@ const navCols = (n: number): number => {
         )}
       </div>
       {entry.aiFalseConfidence && <aside class="sg-callout sg-callout--red"><strong>AI false confidence</strong><p>{capFirst(entry.aiFalseConfidence)}</p></aside>}
-      {entry.aiSpecificNotes && <aside class="sg-callout sg-callout--blue"><strong>AI synthesis</strong><p>{capFirst(entry.aiSpecificNotes)}</p></aside>}
+      {entry.aiSpecificNotes && <aside class="sg-callout sg-callout--ai"><strong>AI synthesis</strong><p>{capFirst(entry.aiSpecificNotes)}</p></aside>}
     </section>
   )}
 
