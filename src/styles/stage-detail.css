@@ -318,10 +318,12 @@
 .sg-relationships a {
   display: flex;
   gap: var(--space-2);
+  align-items: baseline;
   font-weight: 700;
 }
 .sg-relationships a span {
   flex: 0 0 auto;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--accent-current-deep);
@@ -348,9 +350,11 @@
   gap: var(--space-2);
   color: var(--color-ink-soft);
 }
-.sg-relationships__pending::before {
+.sg-relationships__pending::before,
+.sg-confused h4.sg-relationships__pending::before {
   content: "— —";
   flex: 0 0 auto;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--color-label);
@@ -376,20 +380,14 @@
 .sg-confused > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
 .sg-confused article { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); }
 .sg-confused h4 { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 850; }
-.sg-confused h4 a { display: flex; gap: var(--space-2); }
-.sg-confused h4 span { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--accent-current-deep); }
+.sg-confused h4 a { display: flex; gap: var(--space-2); align-items: baseline; }
+.sg-confused h4 span { flex: 0 0 auto; white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-sm); color: var(--accent-current-deep); }
 /* Pending confused items — same placeholder code + PEND chip as
    relationship pending items, applied to the h4 text (no link). */
 .sg-confused h4.sg-relationships__pending {
   color: var(--color-ink-soft);
 }
-.sg-confused h4.sg-relationships__pending::before {
-  content: "— —";
-  flex: 0 0 auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--color-label);
-}
+
 .sg-confused p { margin: 0; line-height: 1.5; }
 .sg-end {
   display: flex;
