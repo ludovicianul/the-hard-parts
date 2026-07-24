@@ -74,8 +74,8 @@
 }
 .sg-facts__alert dd { color: var(--color-red-deep); }
 /* Chip cluster for multi-value metadata fields (e.g. TD "Audiences").
-   Wraps inside the cell, capped to two rows so the bar height stays
-   bounded; further values are clipped. */
+   Wraps inside the cell, capped to three rows so longer audience lists
+   are visible without letting the bar grow indefinitely. */
 .sg-facts__chips {
   display: flex;
   flex-wrap: wrap;
@@ -83,7 +83,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  max-height: calc(var(--text-sm) * 2.4);
+  max-height: calc(var(--text-sm) * 3.6);
   overflow: hidden;
 }
 .sg-facts__chips li {
