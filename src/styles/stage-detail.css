@@ -11,6 +11,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   min-height: var(--space-9);
   margin: 0;
+  border-top: 3px solid var(--color-frame);
   border-bottom: 3px solid var(--color-frame);
 }
 .sg-facts div {
