@@ -1,11 +1,10 @@
 ---
 /**
- * PreviewBand — a section eyebrow + short definition for the homepage
- * preview blocks.
+ * PreviewBand — a wide colored banner that carries the preview section
+ * label plus its one-sentence definition.
  *
- * Designed to sit inside a `data-accent` scoped section so the label
- * pill picks up the category accent color with white text. The body
- * stays in the same serif/dim vocabulary as the preview headers.
+ * Sits inside a `data-accent` scoped section so the whole box picks up
+ * the category color, with white text throughout.
  */
 export interface Props {
   /** Small uppercase label, e.g. "Field guide". */
@@ -22,24 +21,23 @@ const { label } = Astro.props;
 <style>
   .nsb-preview-band {
     margin-bottom: var(--space-5);
-  }
-  .nsb-preview-band__label {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-4) var(--space-5);
     background: var(--accent-current);
     color: var(--color-surface);
+  }
+  .nsb-preview-band__label {
+    display: block;
+    margin-bottom: var(--space-2);
     font-family: var(--font-sans);
     font-weight: 900;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     font-size: var(--text-xs);
+    opacity: 0.92;
   }
   .nsb-preview-band__body {
-    margin: var(--space-3) 0 0 0;
+    margin: 0;
     font-family: var(--font-serif);
-    color: var(--color-ink-dim);
     font-size: var(--text-md);
     line-height: var(--leading-snug);
   }
