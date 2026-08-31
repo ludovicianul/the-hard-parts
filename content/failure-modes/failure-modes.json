@@ -1489,7 +1489,7 @@
         "shared-platform-vs-team-owned-components"
       ],
       "relatedPlaybooks": [
-        "validate-demand-before-platforming"
+        "validate-internal-platform-demand"
       ],
       "commonQuote": "Once teams adopt it, they'll see the value.",
       "whoSaysThis": "platform team lead or architect",
@@ -2915,7 +2915,7 @@
         "service-ownership-model"
       ],
       "relatedPlaybooks": [
-        "validate-demand-before-platforming"
+        "validate-internal-platform-demand"
       ],
       "commonQuote": "This would be a great opportunity to build something from scratch.",
       "whoSaysThis": "senior engineer in a design discussion",

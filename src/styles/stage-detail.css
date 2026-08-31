@@ -1,11 +1,8 @@
 .sg-orientation { background: var(--color-surface); }
 /* Metadata bar — fixed 4-slot structure shared by all four detail
    templates: [severity-style alert] · [cadence] · [category-specific]
-   · [confidence]. Fixed column count + min-height so the bar height
-   never varies by content length, regardless of how many values a
-   field carries. Multi-value fields render as wrapped chips inside
-   their cell (capped to two rows) instead of a stacked list, so a
-   long "Audiences" list can't push the bar taller than a single value. */
+   · [confidence]. The minimum height keeps short values aligned, while
+   the grid row remains content-sized so multi-value fields can expand. */
 .sg-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -46,8 +43,8 @@
 }
 .sg-facts__alert dd { color: var(--color-red-deep); }
 /* Chip cluster for multi-value metadata fields (e.g. TD "Audiences").
-   Wraps inside the cell, capped to three rows so longer audience lists
-   are visible without letting the bar grow indefinitely. */
+   The containing grid row grows with every wrapped chip, so no audience
+   is silently clipped at narrower widths. */
 .sg-facts__chips {
   display: flex;
   flex-wrap: wrap;
@@ -55,8 +52,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  max-height: calc(var(--text-sm) * 3.6);
-  overflow: hidden;
 }
 .sg-facts__chips li {
   font-family: var(--font-sans);

@@ -5073,6 +5073,1511 @@
         "No one is sure who can declare this resolved."
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "review-becomes-approval-shaped-instead-of-understanding-shaped",
+      "title": "Review becomes approval-shaped instead of understanding-shaped",
+      "layer": "process",
+      "signalType": "behavioral",
+      "summary": "Reviewers optimize for clearing the change rather than building enough understanding to challenge its behavior, structure, and operational consequences.",
+      "decisionHeuristic": "If approval can be given without explaining the change, its risks, and how it will be operated, review is functioning as workflow control rather than engineering feedback.",
+      "whatYouNotice": "Reviews contain quick approvals, superficial style comments, or automated summaries, while questions about intent, failure behavior, and maintainability are rare.",
+      "whyItMatters": "Approval without understanding transfers hidden risk into production and weakens shared ownership of the codebase.",
+      "whatItUsuallyIndicates": [
+        "review load exceeds reviewer capacity",
+        "authorship and accountability are separating",
+        "change size is too large to understand",
+        "approval latency is measured more visibly than review quality"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the change is low-risk, mechanical, and independently verified",
+        "a reviewer already paired on the work and records that context"
+      ],
+      "commonContexts": [
+        "AI-assisted development",
+        "large pull requests",
+        "high-throughput teams",
+        "centralized review bottlenecks"
+      ],
+      "severity": "high",
+      "frequency": "increasing",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "approval time falls while escaped review defects rise",
+        "review comments focus on formatting already covered by tools",
+        "reviewers rely on generated summaries without inspecting critical paths"
+      ],
+      "diagnosticQuestions": [
+        "Can the reviewer explain the intended behavior and main risk?",
+        "Which part received the deepest review and why?",
+        "Did automated checks replace or focus human judgment?",
+        "Is the change small enough to review coherently?"
+      ],
+      "whatToCheckNext": [
+        "change size and review duration",
+        "escaped defects linked to reviewed changes",
+        "review ownership and queue length",
+        "use of generated summaries",
+        "risk-based review guidance"
+      ],
+      "commonRootCauses": [
+        "review overload",
+        "synthetic velocity pressure",
+        "unclear authorship responsibility",
+        "large or poorly structured changes"
+      ],
+      "likelyConsequences": [
+        "structural degradation",
+        "defects that checks do not cover",
+        "loss of shared code understanding",
+        "review becoming a compliance ritual"
+      ],
+      "antiPatterns": [
+        "requiring more approvers without improving understanding",
+        "treating a generated summary as review evidence",
+        "measuring only time to approval",
+        "letting authors delegate explanation to AI"
+      ],
+      "falseFriends": [
+        "all checks passed",
+        "the diff is mostly generated",
+        "someone else will know this area"
+      ],
+      "ownerMostLikelyToNotice": [
+        "senior engineer",
+        "maintainer",
+        "incident responder"
+      ],
+      "ownerBestPlacedToAct": [
+        "engineering manager",
+        "technical lead",
+        "change author"
+      ],
+      "timeHorizon": "days to months",
+      "aiAmplifies": [
+        "AI increases change volume and can produce plausible summaries that lower the felt need to inspect the implementation."
+      ],
+      "aiMasks": [
+        "Generated explanations can make reviewers feel informed without testing whether they understand behavior or risk."
+      ],
+      "aiSpecificNotes": "Use AI to navigate and identify review targets, but require human ownership of the risk model, critical-path inspection, and approval decision.",
+      "relatedFailureModes": [
+        "synthetic-velocity",
+        "autocomplete-architecture",
+        "human-in-the-loop-decay"
+      ],
+      "relatedTechDecisions": [
+        "where-to-allow-ai-assisted-development",
+        "manual-review-depth-vs-automation-dependence",
+        "tdd-vs-test-after"
+      ],
+      "relatedPlaybooks": [
+        "review-for-understanding-not-approval",
+        "upgrade-code-review-for-ai-assisted-work",
+        "reduce-review-bottlenecks-without-lowering-quality"
+      ],
+      "relatedRedFlags": [
+        "prs-are-approved-faster-than-they-are-understood",
+        "generated-code-is-merged-without-deep-review",
+        "review-is-described-as-a-formality"
+      ],
+      "exampleSignals": [
+        "The summary looks fine, approved.",
+        "CI is green, so this should be safe.",
+        "I did not follow every part, but we need to unblock it."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "consumer-teams-route-around-the-platform",
+      "title": "Consumer teams route around the platform",
+      "layer": "team",
+      "signalType": "behavioral",
+      "summary": "Teams build side paths, manual workarounds, or local replacements because the internal platform is slower, harder, or less reliable than solving the need themselves.",
+      "decisionHeuristic": "Repeated bypass is product evidence about the platform; investigate consumer outcomes before enforcing adoption.",
+      "whatYouNotice": "Official platform usage looks acceptable, but teams maintain scripts, direct cloud access, shadow services, or exception processes outside the supported path.",
+      "whyItMatters": "Routing around a platform duplicates risk and cost while revealing that the platform is not reducing consumer cognitive load as intended.",
+      "whatItUsuallyIndicates": [
+        "the platform solves sponsor requirements rather than consumer tasks",
+        "self-service still depends on tickets",
+        "the paved path lacks critical capability or reliability",
+        "adoption is mandated rather than earned"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "an explicit, time-bounded exception is safer for a genuinely unusual need",
+        "the team is running an approved experiment whose outcome will inform the platform"
+      ],
+      "commonContexts": [
+        "developer platforms",
+        "shared deployment tooling",
+        "central data platforms",
+        "internal service catalogs"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "subtle",
+      "leadingIndicators": [
+        "exception requests rise",
+        "consumer onboarding requires platform-team intervention",
+        "local scripts reproduce official workflows",
+        "usage metrics exclude failed adoption attempts"
+      ],
+      "diagnosticQuestions": [
+        "What job is the workaround doing better?",
+        "How long does the supported path take?",
+        "Can consumers succeed without platform-team help?",
+        "Which platform outcome is measured beyond enrollment?"
+      ],
+      "whatToCheckNext": [
+        "consumer journey and lead time",
+        "support and exception queues",
+        "active usage by capability",
+        "workaround inventory",
+        "platform reliability and documentation"
+      ],
+      "commonRootCauses": [
+        "platform-before-product",
+        "weak consumer discovery",
+        "mandatory standards without self-service",
+        "platform roadmap captured by sponsors"
+      ],
+      "likelyConsequences": [
+        "shadow infrastructure",
+        "inconsistent controls",
+        "duplicated maintenance",
+        "declining trust in central enablement"
+      ],
+      "antiPatterns": [
+        "blocking bypasses before fixing the supported path",
+        "counting registered teams as active adopters",
+        "adding features without observing consumer workflows",
+        "labeling consumers resistant to change"
+      ],
+      "falseFriends": [
+        "all teams have accounts",
+        "the platform supports that in documentation",
+        "exceptions are a governance problem"
+      ],
+      "ownerMostLikelyToNotice": [
+        "consumer-team engineer",
+        "platform support engineer",
+        "security engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "platform product manager",
+        "platform engineering lead",
+        "consumer-team lead"
+      ],
+      "timeHorizon": "weeks to quarters",
+      "aiAmplifies": [
+        "AI makes local workarounds cheap to create and easy to proliferate before ownership is considered."
+      ],
+      "aiMasks": [
+        "AI-generated platform documentation can improve apparent completeness without reducing consumer effort."
+      ],
+      "aiSpecificNotes": "Treat generated workarounds as demand signals; compare the full consumer journey and operational ownership, not only implementation speed.",
+      "relatedFailureModes": [
+        "platform-before-product",
+        "local-optimization",
+        "dependency-fog"
+      ],
+      "relatedTechDecisions": [
+        "shared-platform-vs-team-owned-components",
+        "platform-vs-stream-aligned-teams",
+        "central-platform-team-vs-embedded-enablement"
+      ],
+      "relatedPlaybooks": [
+        "validate-internal-platform-demand",
+        "audit-a-shared-layer-for-accidental-complexity",
+        "reduce-change-fan-out"
+      ],
+      "relatedRedFlags": [
+        "platform-has-more-features-than-active-users",
+        "platform-work-has-no-users-only-sponsors",
+        "reusability-is-discussed-more-than-actual-usage"
+      ],
+      "exampleSignals": [
+        "The official path takes a week, so we use this script.",
+        "Do not tell platform, but every team has its own version.",
+        "We only use the platform for the compliance check."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "demos-are-impressive-but-production-behavior-is-not-tested",
+      "title": "Demos are impressive, but production behavior is not tested",
+      "layer": "ai",
+      "signalType": "ai-quality",
+      "summary": "Curated examples show strong AI behavior while representative tasks, failure slices, operational constraints, and real-world variance remain unevaluated.",
+      "decisionHeuristic": "A demo proves possibility; a launch decision needs repeatable task evidence, known limits, and production monitoring.",
+      "whatYouNotice": "Stakeholders can cite striking outputs, but the team cannot show task-level pass criteria, failure distributions, latency and cost behavior, or evaluation against real cases.",
+      "whyItMatters": "AI variance and selection bias make a few successful examples poor evidence for repeated production performance.",
+      "whatItUsuallyIndicates": [
+        "weak evaluation discipline",
+        "prototype evidence is being used for launch",
+        "task and failure definitions are unclear",
+        "unfavorable examples are not retained"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the demo is explicitly a disposable exploration",
+        "no production or investment claim is being made from it"
+      ],
+      "commonContexts": [
+        "AI prototypes",
+        "RAG demonstrations",
+        "vendor evaluations",
+        "executive showcases"
+      ],
+      "severity": "critical",
+      "frequency": "increasing",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "demo prompts are manually tuned",
+        "failed examples are discarded",
+        "quality is described with adjectives",
+        "production constraints are absent from evaluation"
+      ],
+      "diagnosticQuestions": [
+        "Which real tasks are represented?",
+        "How often does the behavior fail by risk slice?",
+        "Were examples selected before or after seeing outputs?",
+        "What will be monitored after launch?"
+      ],
+      "whatToCheckNext": [
+        "task-grounded eval set",
+        "failed and adversarial cases",
+        "source and prompt provenance",
+        "latency and cost distribution",
+        "launch and rollback criteria"
+      ],
+      "commonRootCauses": [
+        "benchmark mirage",
+        "pressure to prove AI value quickly",
+        "missing domain-evaluation ownership",
+        "tooling optimized for demos"
+      ],
+      "likelyConsequences": [
+        "unsafe or disappointing launch",
+        "late discovery of systematic failures",
+        "loss of user trust",
+        "prompt patching without diagnosis"
+      ],
+      "antiPatterns": [
+        "adding more polished demo cases",
+        "using the model to grade its own answers without validation",
+        "reporting only an average score",
+        "calling handpicked examples user testing"
+      ],
+      "falseFriends": [
+        "the model can clearly do the task",
+        "everyone loved the demo",
+        "the benchmark is state of the art"
+      ],
+      "ownerMostLikelyToNotice": [
+        "quality lead",
+        "domain expert",
+        "support lead"
+      ],
+      "ownerBestPlacedToAct": [
+        "AI feature owner",
+        "product manager",
+        "ML or AI engineering lead"
+      ],
+      "timeHorizon": "before launch",
+      "aiAmplifies": [
+        "AI can generate endless convincing demonstrations and synthetic cases that resemble coverage."
+      ],
+      "aiMasks": [
+        "Fluent outputs conceal unsupported claims, unstable behavior, and missing task slices."
+      ],
+      "aiSpecificNotes": "Preserve failed cases and require evidence by real task, risk, and operating condition before expanding rollout.",
+      "relatedFailureModes": [
+        "benchmark-mirage",
+        "weak-evaluation-discipline",
+        "rag-without-ground-truth"
+      ],
+      "relatedTechDecisions": [
+        "synthetic-evaluation-vs-real-world-evaluation",
+        "online-vs-batch-evaluation",
+        "rag-architecture-choices"
+      ],
+      "relatedPlaybooks": [
+        "build-a-task-grounded-evaluation-harness",
+        "evaluate-an-ai-feature-against-real-tasks",
+        "monitor-model-behavior-in-production"
+      ],
+      "relatedRedFlags": [
+        "no-task-level-evals-exist-before-launch",
+        "benchmarks-are-discussed-more-than-real-user-outcomes",
+        "eval-scores-improving-while-user-satisfaction-is-flat-or-declining"
+      ],
+      "exampleSignals": [
+        "It worked perfectly in the leadership demo.",
+        "We will build the evals after the pilot.",
+        "The bad examples were prompt issues, not product issues."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "generated-patterns-spread-without-review",
+      "title": "Generated patterns spread without review",
+      "layer": "code",
+      "signalType": "ai-quality",
+      "summary": "An AI-generated structure or coding pattern is copied across the codebase before the team has evaluated its fit, costs, and ownership.",
+      "decisionHeuristic": "Treat the first generated pattern as a hypothesis; review it against local architecture and operate it in one bounded use before repeating it.",
+      "whatYouNotice": "Similar wrappers, abstractions, test styles, configuration shapes, or error-handling patterns appear in many changes, but no decision or maintainer explains why that pattern is appropriate.",
+      "whyItMatters": "Generation makes replication almost free, so a weak local choice can become expensive architecture before feedback arrives.",
+      "whatItUsuallyIndicates": [
+        "autocomplete architecture",
+        "review focuses on local correctness",
+        "examples are copied without context",
+        "no owner governs repeated patterns"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the pattern is an established, reviewed local standard",
+        "mechanical propagation is covered by a bounded migration with verification"
+      ],
+      "commonContexts": [
+        "AI-assisted feature delivery",
+        "test generation",
+        "framework migrations",
+        "new service scaffolding"
+      ],
+      "severity": "high",
+      "frequency": "increasing",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "new abstractions appear in unrelated changes",
+        "generated comments become the only rationale",
+        "reviewers approve because the pattern already exists",
+        "the originating use case is unclear"
+      ],
+      "diagnosticQuestions": [
+        "Where did this pattern originate?",
+        "Which repeated problem does it solve?",
+        "What is its escape or migration cost?",
+        "Who reviewed the first use structurally?"
+      ],
+      "whatToCheckNext": [
+        "first introduction of the pattern",
+        "copy and dependency footprint",
+        "review history",
+        "variation across generated instances",
+        "runtime and maintenance consequences"
+      ],
+      "commonRootCauses": [
+        "AI output trusted as precedent",
+        "large change volume",
+        "weak architectural review",
+        "missing local examples and constraints"
+      ],
+      "likelyConsequences": [
+        "accidental framework creation",
+        "inconsistent variants",
+        "larger change fan-out",
+        "migration and maintenance debt"
+      ],
+      "antiPatterns": [
+        "standardizing because the pattern is already widespread",
+        "asking AI to refactor all remaining code before evaluation",
+        "reviewing only whether each instance compiles",
+        "wrapping the pattern in another abstraction"
+      ],
+      "falseFriends": [
+        "it is consistent",
+        "the model follows best practices",
+        "we can clean it up later"
+      ],
+      "ownerMostLikelyToNotice": [
+        "maintainer",
+        "staff engineer",
+        "code reviewer"
+      ],
+      "ownerBestPlacedToAct": [
+        "technical lead",
+        "architecture owner",
+        "engineering manager"
+      ],
+      "timeHorizon": "days to months",
+      "aiAmplifies": [
+        "AI makes a plausible pattern easy to repeat across files, repositories, and teams."
+      ],
+      "aiMasks": [
+        "Consistent generated style can make structural coupling and duplicated assumptions look intentional."
+      ],
+      "aiSpecificNotes": "Use bounded trials, diff-size limits, and structural review before promoting generated patterns into reusable guidance.",
+      "relatedFailureModes": [
+        "autocomplete-architecture",
+        "abstraction-addiction",
+        "migration-debt"
+      ],
+      "relatedTechDecisions": [
+        "where-to-allow-ai-assisted-development",
+        "framework-vs-library",
+        "generic-solution-vs-case-specific-solution"
+      ],
+      "relatedPlaybooks": [
+        "review-generated-code-for-structure-not-just-correctness",
+        "upgrade-code-review-for-ai-assisted-work",
+        "refactor-a-dangerous-hotspot"
+      ],
+      "relatedRedFlags": [
+        "generated-code-is-merged-without-deep-review",
+        "nobody-can-explain-why-the-structure-is-shaped-this-way",
+        "review-becomes-approval-shaped-instead-of-understanding-shaped"
+      ],
+      "exampleSignals": [
+        "The assistant used this pattern in the last service too.",
+        "It is everywhere now, so we may as well standardize it.",
+        "Nobody remembers why the wrapper exists."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "no-pushback-in-planning-sessions",
+      "title": "No pushback in planning sessions",
+      "layer": "team",
+      "signalType": "behavioral",
+      "summary": "Plans and commitments are accepted without questions, dissent, or trade-off discussion even when the work is uncertain or capacity is constrained.",
+      "decisionHeuristic": "Absence of disagreement is healthy only when evidence and constraints are already shared; otherwise it is a signal to test psychological safety and decision quality.",
+      "whatYouNotice": "The same voices propose scope and dates, everyone agrees quickly, and concerns appear later in private conversations, delivery slips, or silent scope changes.",
+      "whyItMatters": "Planning without safe dissent hides risk at the cheapest moment to address it and converts uncertainty into unowned delivery failure.",
+      "whatItUsuallyIndicates": [
+        "low psychological safety",
+        "commitments are predetermined",
+        "past pushback had no effect",
+        "status or hierarchy dominates evidence"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the plan is routine, low-risk, and based on evidence the team helped produce",
+        "meaningful dissent was resolved before the session and remains documented"
+      ],
+      "commonContexts": [
+        "deadline planning",
+        "executive roadmap reviews",
+        "teams after repeated overruling",
+        "vendor or client commitments"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "easy-to-normalize",
+      "leadingIndicators": [
+        "questions are clarification-only",
+        "risk language becomes vague",
+        "private concerns exceed public concerns",
+        "the same people always speak first and last"
+      ],
+      "diagnosticQuestions": [
+        "What would make this plan fail?",
+        "Who disagrees with the assumptions?",
+        "What happened the last time someone pushed back?",
+        "Which part of the commitment can change?"
+      ],
+      "whatToCheckNext": [
+        "anonymous and one-to-one feedback",
+        "risk and assumption log",
+        "planning participation pattern",
+        "history of raised objections",
+        "scope and date changes after planning"
+      ],
+      "commonRootCauses": [
+        "quiet-quitter-team",
+        "stakeholder capture",
+        "authority-accountability mismatch",
+        "punitive status culture"
+      ],
+      "likelyConsequences": [
+        "hidden risk",
+        "false commitment",
+        "late escalation",
+        "disengagement and avoidable rework"
+      ],
+      "antiPatterns": [
+        "asking whether everyone agrees after a dominant proposal",
+        "forcing each person to manufacture an objection",
+        "treating silence as consent",
+        "moving concerns to an unowned parking lot"
+      ],
+      "falseFriends": [
+        "the team is aligned",
+        "nobody raised a blocker",
+        "we discussed this already"
+      ],
+      "ownerMostLikelyToNotice": [
+        "team member",
+        "engineering manager",
+        "facilitator"
+      ],
+      "ownerBestPlacedToAct": [
+        "planning facilitator",
+        "engineering manager",
+        "product leader"
+      ],
+      "timeHorizon": "immediate to weeks",
+      "aiAmplifies": [
+        "AI-generated plans can arrive polished and complete, making challenge feel like rework rather than participation."
+      ],
+      "aiMasks": [
+        "Meeting summaries can translate weak objections into apparent alignment."
+      ],
+      "aiSpecificNotes": "Preserve named assumptions and unresolved objections when AI assists planning or minutes.",
+      "relatedFailureModes": [
+        "quiet-quitter-team",
+        "stakeholder-capture",
+        "consensus-trap"
+      ],
+      "relatedTechDecisions": [
+        "team-health-vs-output-metrics",
+        "rfc-vs-dri-model",
+        "date-driven-vs-scope-driven-delivery"
+      ],
+      "relatedPlaybooks": [
+        "facilitate-a-difficult-technical-disagreement",
+        "align-authority-with-accountability",
+        "run-a-healthy-engineering-retrospective"
+      ],
+      "relatedRedFlags": [
+        "no-one-disagrees-in-meetings-everyone-complains-later",
+        "we-are-aligned-is-said-more-than-alignment-is-demonstrated",
+        "risks-are-acknowledged-but-never-priced-into-plans"
+      ],
+      "exampleSignals": [
+        "No objections, so we are committed.",
+        "I did not think the date was real until after the meeting.",
+        "There was no point raising it again."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "nobody-can-reproduce-the-good-version",
+      "title": "Nobody can reproduce the good version",
+      "layer": "ai",
+      "signalType": "operational",
+      "summary": "A high-quality AI result exists in a demo, screenshot, or memory, but the team cannot recreate it from versioned prompts, models, data, tools, and settings.",
+      "decisionHeuristic": "If a result cannot be reproduced from a traceable configuration and input, treat it as an anecdote rather than product evidence.",
+      "whatYouNotice": "People refer to a strong earlier output, but attempts to repeat it use uncertain prompt text, model versions, retrieved sources, sampling settings, or tool state.",
+      "whyItMatters": "Unreproducible quality cannot be debugged, evaluated, released safely, or protected from regression.",
+      "whatItUsuallyIndicates": [
+        "prompt and model changes are not versioned together",
+        "evaluation examples lack provenance",
+        "runtime configuration differs from the demo",
+        "success was selected from variable attempts"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the result came from a disposable exploration and no product claim depends on it"
+      ],
+      "commonContexts": [
+        "prompt prototyping",
+        "RAG experiments",
+        "agent workflows",
+        "vendor model comparisons"
+      ],
+      "severity": "high",
+      "frequency": "increasing",
+      "detectability": "obvious",
+      "leadingIndicators": [
+        "prompts live in chat history",
+        "model aliases are recorded instead of resolved versions",
+        "retrieved context is not logged",
+        "teams save screenshots rather than test cases"
+      ],
+      "diagnosticQuestions": [
+        "Which exact input and configuration produced it?",
+        "Can we replay the retrieval and tool calls?",
+        "How many attempts were made?",
+        "What changed since the successful run?"
+      ],
+      "whatToCheckNext": [
+        "prompt and configuration version history",
+        "model and provider metadata",
+        "retrieval traces",
+        "tool and workflow versions",
+        "evaluation case provenance"
+      ],
+      "commonRootCauses": [
+        "prompt-ops chaos",
+        "weak operational discipline",
+        "unversioned dependencies",
+        "demo selection bias"
+      ],
+      "likelyConsequences": [
+        "irreproducible defects",
+        "silent quality regressions",
+        "wasted prompt tuning",
+        "unsafe release decisions"
+      ],
+      "antiPatterns": [
+        "trying random prompts until quality returns",
+        "blaming the model without reconstructing configuration",
+        "saving only final outputs",
+        "versioning prompts separately from evals"
+      ],
+      "falseFriends": [
+        "the model is nondeterministic",
+        "we still have the final answer",
+        "the prompt is basically the same"
+      ],
+      "ownerMostLikelyToNotice": [
+        "AI engineer",
+        "quality engineer",
+        "product manager"
+      ],
+      "ownerBestPlacedToAct": [
+        "AI feature owner",
+        "ML platform owner",
+        "engineering lead"
+      ],
+      "timeHorizon": "immediate",
+      "aiAmplifies": [
+        "AI systems introduce variable outputs and multiple hidden configuration layers."
+      ],
+      "aiMasks": [
+        "A plausible fresh output can end the investigation without restoring reproducibility."
+      ],
+      "aiSpecificNotes": "Record resolved model version, prompt and workflow version, inputs, retrieved evidence, tool calls, and relevant sampling settings for every evaluation run.",
+      "relatedFailureModes": [
+        "prompt-ops-chaos",
+        "weak-operational-discipline",
+        "silent-model-drift"
+      ],
+      "relatedTechDecisions": [
+        "online-vs-batch-evaluation",
+        "prompt-layer-vs-workflow-tooling-layer",
+        "model-api-vs-self-hosted-model"
+      ],
+      "relatedPlaybooks": [
+        "version-prompts-and-evaluations",
+        "build-a-task-grounded-evaluation-harness",
+        "detect-ai-drift-before-users-do"
+      ],
+      "relatedRedFlags": [
+        "prompt-changes-are-not-in-the-deployment-log",
+        "model-drift-is-noticed-informally-not-measured",
+        "demos-are-impressive-but-production-behavior-is-not-tested"
+      ],
+      "exampleSignals": [
+        "It gave a much better answer last Tuesday.",
+        "I think that was the same model.",
+        "The prompt is somewhere in the demo chat."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "platform-has-more-features-than-active-users",
+      "title": "Platform has more features than active users",
+      "layer": "leadership",
+      "signalType": "delivery",
+      "summary": "The internal platform roadmap and capability count grow while sustained consumer adoption remains small or shallow.",
+      "decisionHeuristic": "For an internal platform, repeated successful consumer use is stronger evidence than feature completion or sponsor interest.",
+      "whatYouNotice": "Roadmaps list many delivered capabilities, but few teams use them in production without platform-team help, and adoption data is based on registration or pilots.",
+      "whyItMatters": "Feature growth without active use consumes specialist capacity and increases maintenance while failing to reduce consumer-team burden.",
+      "whatItUsuallyIndicates": [
+        "platform-before-product",
+        "sponsor-led roadmap",
+        "weak consumer discovery",
+        "success measured by output"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the platform is in a time-bounded early pilot with explicit adoption hypotheses",
+        "low usage is expected for a critical but infrequent capability and its value is demonstrated"
+      ],
+      "commonContexts": [
+        "developer portals",
+        "data platforms",
+        "shared infrastructure services",
+        "internal AI platforms"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "feature requests come mainly from sponsors",
+        "teams need assisted onboarding",
+        "monthly active consumers stay flat",
+        "retirement is absent from the roadmap"
+      ],
+      "diagnosticQuestions": [
+        "How many teams use each capability repeatedly in production?",
+        "What consumer task became easier?",
+        "Which features should be removed?",
+        "What support is required for successful use?"
+      ],
+      "whatToCheckNext": [
+        "active adoption by capability",
+        "consumer task success",
+        "support effort",
+        "time-to-first-success",
+        "feature maintenance and retirement data"
+      ],
+      "commonRootCauses": [
+        "platform funding tied to roadmap output",
+        "no internal product owner",
+        "mandated adoption",
+        "premature generalization"
+      ],
+      "likelyConsequences": [
+        "rising platform maintenance",
+        "consumer workarounds",
+        "loss of credibility",
+        "continued investment based on sunk cost"
+      ],
+      "antiPatterns": [
+        "adding another requested feature to unlock adoption",
+        "counting accounts or API calls without task context",
+        "forcing migrations before proving fit",
+        "treating every consumer complaint as documentation debt"
+      ],
+      "falseFriends": [
+        "all target teams are onboarded",
+        "the roadmap is fully delivered",
+        "usage will grow after the next capability"
+      ],
+      "ownerMostLikelyToNotice": [
+        "platform product manager",
+        "consumer-team lead",
+        "finance partner"
+      ],
+      "ownerBestPlacedToAct": [
+        "platform leader",
+        "platform product manager",
+        "engineering leadership"
+      ],
+      "timeHorizon": "quarters",
+      "aiAmplifies": [
+        "AI reduces the cost of producing new platform features and documentation, allowing output to outrun demand faster."
+      ],
+      "aiMasks": [
+        "Generated usage narratives can turn pilots and API traffic into apparent adoption."
+      ],
+      "aiSpecificNotes": "Use AI to analyze consumer friction, but keep active use, task success, and support burden as the adoption evidence.",
+      "relatedFailureModes": [
+        "platform-before-product",
+        "promotion-driven-architecture",
+        "feature-factory-trap"
+      ],
+      "relatedTechDecisions": [
+        "shared-platform-vs-team-owned-components",
+        "platform-vs-stream-aligned-teams",
+        "platform-first-vs-product-first"
+      ],
+      "relatedPlaybooks": [
+        "validate-internal-platform-demand",
+        "wait-for-second-real-consumer",
+        "audit-shared-layer-usage"
+      ],
+      "relatedRedFlags": [
+        "consumer-teams-route-around-the-platform",
+        "platform-work-has-no-users-only-sponsors",
+        "reusability-is-discussed-more-than-actual-usage"
+      ],
+      "exampleSignals": [
+        "We shipped twelve capabilities and have three regular teams.",
+        "Adoption means they completed onboarding.",
+        "The platform needs more features before teams will switch."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "prompt-changes-are-not-in-the-deployment-log",
+      "title": "Prompt changes are not in the deployment log",
+      "layer": "ai",
+      "signalType": "operational",
+      "summary": "Production prompt or instruction changes alter system behavior without appearing in the same release, audit, and rollback history as code and configuration changes.",
+      "decisionHeuristic": "If a prompt can change user-visible behavior, safety, cost, or tool use, it is a deployable artifact and belongs in change control.",
+      "whatYouNotice": "Behavior shifts after an edit in a prompt console, database, or orchestration tool, but incident responders cannot connect the change to a deployment record or reproduce the prior version.",
+      "whyItMatters": "Untracked behavioral changes break causal diagnosis, rollback, evaluation comparison, and accountability.",
+      "whatItUsuallyIndicates": [
+        "prompts are treated as content rather than runtime configuration",
+        "prompt ownership is unclear",
+        "deployment tooling excludes AI artifacts",
+        "experimentation and production paths are mixed"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the prompt is used only in an isolated disposable experiment with no production traffic or retained claims"
+      ],
+      "commonContexts": [
+        "hosted prompt consoles",
+        "RAG systems",
+        "agent orchestration",
+        "low-code AI workflows"
+      ],
+      "severity": "critical",
+      "frequency": "increasing",
+      "detectability": "subtle",
+      "leadingIndicators": [
+        "prompt edits happen in provider UIs",
+        "evaluation runs cannot identify prompt versions",
+        "rollback means manually pasting old text",
+        "prompt and code releases use different owners"
+      ],
+      "diagnosticQuestions": [
+        "Which deployed prompt version served this request?",
+        "Who approved and evaluated the change?",
+        "Can it be rolled back atomically with related code?",
+        "Does the deployment record include model and retrieval configuration?"
+      ],
+      "whatToCheckNext": [
+        "deployment and audit logs",
+        "prompt storage and versioning",
+        "evaluation-to-release linkage",
+        "access controls",
+        "rollback procedure"
+      ],
+      "commonRootCauses": [
+        "prompt-ops chaos",
+        "weak operational discipline",
+        "tooling outside the normal delivery path",
+        "unclear AI feature ownership"
+      ],
+      "likelyConsequences": [
+        "silent regressions",
+        "slow incident diagnosis",
+        "incomplete audits",
+        "failed rollback and irreproducible behavior"
+      ],
+      "antiPatterns": [
+        "copying prompt text into a ticket after release",
+        "versioning names without immutable content",
+        "evaluating one version and deploying another",
+        "tracking code while treating prompts as business copy"
+      ],
+      "falseFriends": [
+        "it was only a wording change",
+        "the provider keeps history",
+        "we can paste the old prompt back"
+      ],
+      "ownerMostLikelyToNotice": [
+        "AI engineer",
+        "incident responder",
+        "quality engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "AI feature owner",
+        "platform engineer",
+        "release owner"
+      ],
+      "timeHorizon": "immediate",
+      "aiAmplifies": [
+        "AI encourages frequent prompt iteration and can rewrite large instruction sets in one step."
+      ],
+      "aiMasks": [
+        "A generated prompt diff summary can omit small wording changes with large behavioral consequences."
+      ],
+      "aiSpecificNotes": "Version immutable prompt content with related eval results, model and retrieval configuration, approval, release, and rollback metadata.",
+      "relatedFailureModes": [
+        "prompt-ops-chaos",
+        "weak-operational-discipline",
+        "silent-model-drift"
+      ],
+      "relatedTechDecisions": [
+        "prompt-layer-vs-workflow-tooling-layer",
+        "online-vs-batch-evaluation",
+        "continuous-delivery-vs-milestone-releases"
+      ],
+      "relatedPlaybooks": [
+        "version-prompts-and-evaluations",
+        "monitor-model-behavior-in-production",
+        "build-a-practical-rollback-strategy"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-reproduce-the-good-version",
+        "model-drift-is-noticed-informally-not-measured",
+        "quality-feels-different-but-nobody-can-prove-it"
+      ],
+      "exampleSignals": [
+        "We changed it directly in the prompt console.",
+        "There was no deployment; it was just an instruction edit.",
+        "Nobody knows which prompt handled that request."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "reusability-is-discussed-more-than-actual-usage",
+      "title": "Reusability is discussed more than actual usage",
+      "layer": "leadership",
+      "signalType": "architectural",
+      "summary": "Teams justify shared abstractions and platform investment through future reuse while evidence of repeated successful use remains weak.",
+      "decisionHeuristic": "Count independent maintained consumers and reduced effort, not possible use cases or configurable features.",
+      "whatYouNotice": "Design reviews emphasize generic capability, extensibility, and enterprise reuse, but current consumers are few, closely related, or dependent on the original authors.",
+      "whyItMatters": "Speculative reuse increases abstraction and support cost before requirements are understood across real consumers.",
+      "whatItUsuallyIndicates": [
+        "premature generalization",
+        "promotion-driven architecture",
+        "platform-first thinking",
+        "output-based platform incentives"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "a mandated shared standard has explicit non-negotiable consumers and funding",
+        "a bounded second-consumer trial is actively validating the abstraction"
+      ],
+      "commonContexts": [
+        "internal frameworks",
+        "shared libraries",
+        "developer platforms",
+        "enterprise architecture programs"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "easy-to-normalize",
+      "leadingIndicators": [
+        "future consumers dominate design discussion",
+        "configuration options grow before adoption",
+        "reuse counts include forks or one-off trials",
+        "the original team supports every integration"
+      ],
+      "diagnosticQuestions": [
+        "Which independent consumers use this in production?",
+        "What effort did reuse remove?",
+        "Could a second consumer adopt without author help?",
+        "Which generalized capability has been retired?"
+      ],
+      "whatToCheckNext": [
+        "active consumer inventory",
+        "adoption and support effort",
+        "consumer-specific branches and options",
+        "maintenance cost",
+        "second-consumer evidence"
+      ],
+      "commonRootCauses": [
+        "abstraction addiction",
+        "platform incentives",
+        "fear of duplication",
+        "architecture prestige"
+      ],
+      "likelyConsequences": [
+        "complex shared interfaces",
+        "slow local delivery",
+        "platform maintenance burden",
+        "consumers routing around the abstraction"
+      ],
+      "antiPatterns": [
+        "counting potential consumers",
+        "adding configuration for hypothetical variation",
+        "mandating adoption to prove reuse",
+        "comparing code duplication without coordination cost"
+      ],
+      "falseFriends": [
+        "many teams could use it",
+        "it is designed for extension",
+        "reuse is a strategic capability"
+      ],
+      "ownerMostLikelyToNotice": [
+        "consumer-team engineer",
+        "staff engineer",
+        "platform product manager"
+      ],
+      "ownerBestPlacedToAct": [
+        "architecture owner",
+        "platform leader",
+        "engineering leadership"
+      ],
+      "timeHorizon": "months to quarters",
+      "aiAmplifies": [
+        "AI makes generalized APIs, adapters, and documentation cheap to produce before real demand exists."
+      ],
+      "aiMasks": [
+        "Generated examples can make an abstraction look validated across scenarios that no actual team owns."
+      ],
+      "aiSpecificNotes": "Use AI to reduce the cost of local solutions too; require real consumer evidence before paying the coordination cost of shared ownership.",
+      "relatedFailureModes": [
+        "abstraction-addiction",
+        "platform-before-product",
+        "promotion-driven-architecture"
+      ],
+      "relatedTechDecisions": [
+        "shared-platform-vs-team-owned-components",
+        "generic-solution-vs-case-specific-solution",
+        "framework-vs-library"
+      ],
+      "relatedPlaybooks": [
+        "wait-for-second-real-consumer",
+        "audit-shared-layer-usage",
+        "simplify-before-scaling"
+      ],
+      "relatedRedFlags": [
+        "platform-has-more-features-than-active-users",
+        "shared-utility-layer-grows-faster-than-products",
+        "consumer-teams-route-around-the-platform"
+      ],
+      "exampleSignals": [
+        "We should make it generic because other teams may need it.",
+        "There is only one user now, but the whole company is a potential consumer.",
+        "The second team still needs help from the original authors."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "review-is-described-as-a-formality",
+      "title": "Review is described as a formality",
+      "layer": "process",
+      "signalType": "behavioral",
+      "summary": "A human review step remains in the workflow, but participants openly expect approval and do not believe the review should alter the outcome.",
+      "decisionHeuristic": "A control that is not expected to change, block, or redirect a decision is ceremony, not meaningful review.",
+      "whatYouNotice": "People say the reviewer is only signing off, approvals happen in batches, rejection criteria are unclear, and review performance is measured by completion rather than findings.",
+      "whyItMatters": "Formal review without real judgment creates false assurance and may concentrate accountability on people who lack time, evidence, or authority.",
+      "whatItUsuallyIndicates": [
+        "human-in-the-loop decay",
+        "review criteria are vague",
+        "volume exceeds human capacity",
+        "the workflow needs the appearance of control"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the step is explicitly an acknowledgment after an independent automated control",
+        "the reviewer participated earlier and the final check has a narrow documented purpose"
+      ],
+      "commonContexts": [
+        "AI output approval",
+        "change management",
+        "compliance workflows",
+        "content moderation"
+      ],
+      "severity": "critical",
+      "frequency": "common",
+      "detectability": "easy-to-normalize",
+      "leadingIndicators": [
+        "approval rates approach 100 percent",
+        "review time per item falls as volume rises",
+        "reviewers cannot cite recent catches",
+        "escalation is socially discouraged"
+      ],
+      "diagnosticQuestions": [
+        "What can the reviewer change or stop?",
+        "Which evidence is available at review time?",
+        "What has the review caught recently?",
+        "Does volume fit the time required for judgment?"
+      ],
+      "whatToCheckNext": [
+        "review outcomes and catch data",
+        "time and queue pressure",
+        "decision authority",
+        "sampling and risk tiers",
+        "reviewer feedback"
+      ],
+      "commonRootCauses": [
+        "human-in-the-loop decay",
+        "governance theater",
+        "automation volume",
+        "unclear control objective"
+      ],
+      "likelyConsequences": [
+        "unsafe approvals",
+        "misplaced accountability",
+        "reviewer disengagement",
+        "controls that fail during the highest-risk cases"
+      ],
+      "antiPatterns": [
+        "adding more reviewers to the same overloaded queue",
+        "requiring a checkbox without evidence",
+        "blaming reviewers for a system-capacity problem",
+        "measuring only approval turnaround"
+      ],
+      "falseFriends": [
+        "a human approved it",
+        "the control is compliant on paper",
+        "nothing bad has happened yet"
+      ],
+      "ownerMostLikelyToNotice": [
+        "reviewer",
+        "quality lead",
+        "incident investigator"
+      ],
+      "ownerBestPlacedToAct": [
+        "control owner",
+        "product owner",
+        "risk or engineering leader"
+      ],
+      "timeHorizon": "immediate to months",
+      "aiAmplifies": [
+        "AI increases review volume and can produce plausible rationales that encourage rapid approval."
+      ],
+      "aiMasks": [
+        "Automated confidence and summaries can make a hollow human step look informed."
+      ],
+      "aiSpecificNotes": "Risk-tier the queue, provide decision-relevant evidence, measure interventions, and remove the human step where no real judgment is expected.",
+      "relatedFailureModes": [
+        "human-in-the-loop-decay",
+        "weak-governance-structures",
+        "synthetic-velocity"
+      ],
+      "relatedTechDecisions": [
+        "human-in-the-loop-vs-full-automation",
+        "manual-review-depth-vs-automation-dependence",
+        "where-to-allow-ai-assisted-development"
+      ],
+      "relatedPlaybooks": [
+        "design-human-review-that-is-not-rubber-stamping",
+        "review-for-understanding-not-approval",
+        "monitor-model-behavior-in-production"
+      ],
+      "relatedRedFlags": [
+        "humans-in-the-loop-are-rubber-stamps",
+        "review-becomes-approval-shaped-instead-of-understanding-shaped",
+        "no-data-exists-on-what-the-review-has-caught-recently"
+      ],
+      "exampleSignals": [
+        "Legal just needs to sign off.",
+        "The reviewer is not expected to reject these.",
+        "It is a human-in-the-loop process because someone clicks approve."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "source-list-is-not-defined-or-maintained",
+      "title": "Source list is not defined or maintained",
+      "layer": "ai",
+      "signalType": "operational",
+      "summary": "A grounded or retrieval-based system depends on sources whose inclusion, ownership, trust, freshness, and retirement are not explicitly managed.",
+      "decisionHeuristic": "If the team cannot enumerate authoritative source classes and their owners, it cannot make a credible grounding claim.",
+      "whatYouNotice": "Documents enter indexes through ad hoc connectors or bulk imports, stale and duplicate sources remain available, and nobody owns decisions about authority or removal.",
+      "whyItMatters": "Retrieval quality cannot compensate for an ungoverned corpus; unsupported, stale, or unauthorized evidence will surface unpredictably.",
+      "whatItUsuallyIndicates": [
+        "RAG without ground truth",
+        "source governance was deferred",
+        "ingestion success is mistaken for corpus quality",
+        "business ownership is missing"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the system is an isolated exploratory search over a disposable corpus with no production claim"
+      ],
+      "commonContexts": [
+        "enterprise RAG",
+        "knowledge assistants",
+        "support copilots",
+        "document search"
+      ],
+      "severity": "critical",
+      "frequency": "increasing",
+      "detectability": "subtle",
+      "leadingIndicators": [
+        "source count grows without retirement",
+        "connectors are owned but content is not",
+        "duplicate or contradictory documents rank together",
+        "freshness has no business-specific target"
+      ],
+      "diagnosticQuestions": [
+        "Which sources are authoritative for each task?",
+        "Who can add or remove a source?",
+        "How are permissions preserved?",
+        "What freshness does the task require?",
+        "How are conflicts resolved?"
+      ],
+      "whatToCheckNext": [
+        "source registry",
+        "ownership and trust classification",
+        "ingestion and removal logs",
+        "permission propagation",
+        "freshness and duplication reports"
+      ],
+      "commonRootCauses": [
+        "rag-without-ground-truth",
+        "rapid connector-led implementation",
+        "unclear domain ownership",
+        "weak operational discipline"
+      ],
+      "likelyConsequences": [
+        "unsupported answers",
+        "data exposure",
+        "stale guidance",
+        "untraceable quality regressions"
+      ],
+      "antiPatterns": [
+        "adding more sources to improve recall",
+        "treating all indexed content as equivalent",
+        "relying on last-modified timestamps without business context",
+        "deleting index records without fixing source lifecycle"
+      ],
+      "falseFriends": [
+        "the answer includes citations",
+        "all documents came from internal systems",
+        "the index refreshes every night"
+      ],
+      "ownerMostLikelyToNotice": [
+        "domain expert",
+        "support lead",
+        "AI engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "domain owner",
+        "AI feature owner",
+        "data governance lead"
+      ],
+      "timeHorizon": "before production and ongoing",
+      "aiAmplifies": [
+        "AI can ingest, summarize, and combine a much larger corpus than people can manually inspect."
+      ],
+      "aiMasks": [
+        "Fluent synthesis and citations make source conflicts and authority gaps less visible."
+      ],
+      "aiSpecificNotes": "Maintain a source registry with task relevance, authority, owner, permissions, freshness, and retirement rules; test removal as well as ingestion.",
+      "relatedFailureModes": [
+        "rag-without-ground-truth",
+        "weak-operational-discipline",
+        "context-window-hoarding"
+      ],
+      "relatedTechDecisions": [
+        "rag-architecture-choices",
+        "rag-vs-fine-tuning",
+        "shared-database-vs-service-owned-data"
+      ],
+      "relatedPlaybooks": [
+        "define-source-trust-model",
+        "build-a-grounded-rag-system",
+        "build-a-task-grounded-evaluation-harness"
+      ],
+      "relatedRedFlags": [
+        "rag-uses-sources-nobody-actually-trusts",
+        "demos-are-impressive-but-production-behavior-is-not-tested",
+        "nobody-can-explain-where-truth-lives"
+      ],
+      "exampleSignals": [
+        "We indexed everything the connector could access.",
+        "Nobody owns the old policy documents.",
+        "The citation is internal, so it should be trustworthy."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "team-cannot-name-which-features-moved-key-metrics",
+      "title": "Team cannot name which features moved key metrics",
+      "layer": "leadership",
+      "signalType": "delivery",
+      "summary": "The team ships features and reports product metrics, but cannot connect specific changes to observed outcomes with credible evidence.",
+      "decisionHeuristic": "Outcome ownership requires a traceable learning loop; correlation may be uncertain, but the team should know what changed, what it expected, and what evidence followed.",
+      "whatYouNotice": "Roadmaps and release notes are detailed, dashboards are active, yet reviews cannot identify which shipped changes improved, harmed, or failed to affect the outcomes they targeted.",
+      "whyItMatters": "Without linking interventions to effects, prioritization becomes opinion, feature volume persists, and weak or harmful work is rarely stopped.",
+      "whatItUsuallyIndicates": [
+        "feature-factory behavior",
+        "metrics are detached from decisions",
+        "experiments and rollout records are weak",
+        "teams are rewarded for output"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "effects are genuinely long-term or confounded and the uncertainty, measurement plan, and next evidence are explicit",
+        "the work is a mandatory risk or compliance change with a different success criterion"
+      ],
+      "commonContexts": [
+        "roadmap reviews",
+        "OKR reporting",
+        "growth product teams",
+        "platform programs"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "success criteria are added after launch",
+        "several features target the same metric without isolation",
+        "no feature is removed",
+        "metric movement is attributed to the latest release without analysis"
+      ],
+      "diagnosticQuestions": [
+        "What outcome was this change expected to move?",
+        "What counterfactual or comparison is available?",
+        "Which result changed the roadmap?",
+        "What did we stop after weak evidence?"
+      ],
+      "whatToCheckNext": [
+        "decision and experiment records",
+        "feature exposure history",
+        "metric definitions and segmentation",
+        "support and qualitative evidence",
+        "removal and rollback history"
+      ],
+      "commonRootCauses": [
+        "feature-factory trap",
+        "metric myopia",
+        "weak experimentation discipline",
+        "date-driven roadmaps"
+      ],
+      "likelyConsequences": [
+        "continued low-value delivery",
+        "misallocated investment",
+        "metric gaming",
+        "inability to learn from product changes"
+      ],
+      "antiPatterns": [
+        "claiming impact from timing alone",
+        "adding more metrics after launch",
+        "requiring certainty where only directional evidence is possible",
+        "using AI summaries of dashboards as causal analysis"
+      ],
+      "falseFriends": [
+        "the metric improved after release",
+        "users requested the feature",
+        "the team completed the OKR initiatives"
+      ],
+      "ownerMostLikelyToNotice": [
+        "product analyst",
+        "product manager",
+        "engineering manager"
+      ],
+      "ownerBestPlacedToAct": [
+        "product leader",
+        "product manager",
+        "data or experimentation lead"
+      ],
+      "timeHorizon": "weeks to quarters",
+      "aiAmplifies": [
+        "AI increases feature throughput and can generate plausible post-hoc explanations for metric movement."
+      ],
+      "aiMasks": [
+        "Automated narratives can turn correlation and activity into apparent outcome evidence."
+      ],
+      "aiSpecificNotes": "Use AI to organize hypotheses and segment evidence, but keep causal limits and contradictory signals explicit.",
+      "relatedFailureModes": [
+        "feature-factory-trap",
+        "metric-myopia",
+        "synthetic-velocity"
+      ],
+      "relatedTechDecisions": [
+        "okrs-vs-kpis",
+        "experimentation-vs-operational-stability",
+        "continuous-discovery-vs-project-based-research"
+      ],
+      "relatedPlaybooks": [
+        "measure-durable-outcomes-not-artifact-volume",
+        "review-metrics-against-outcomes",
+        "shift-measurement-toward-real-effects"
+      ],
+      "relatedRedFlags": [
+        "teams-are-measured-on-output-not-outcome",
+        "metric-improves-while-user-complaints-grow",
+        "no-feature-has-ever-been-removed-or-rolled-back"
+      ],
+      "exampleSignals": [
+        "The metric is up, but we do not know which release mattered.",
+        "Every feature contributed to the objective.",
+        "We have never removed a shipped feature for weak impact."
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "teams-look-independent-but-escalate-to-the-same-few-experts",
+      "title": "Teams look independent but escalate to the same few experts",
+      "layer": "team",
+      "signalType": "structural",
+      "summary": "Teams have separate backlogs and ownership labels, but difficult decisions and incidents still depend on a small shared group of specialists.",
+      "decisionHeuristic": "Team independence is demonstrated by routine decision and recovery capability, not by reporting lines or repository ownership.",
+      "whatYouNotice": "Normal work proceeds locally, but architecture changes, production failures, security questions, or cross-service decisions repeatedly stop until the same experts become available.",
+      "whyItMatters": "Hidden expert dependencies cap flow, concentrate operational risk, and make nominal team topology misleading.",
+      "whatItUsuallyIndicates": [
+        "knowledge and authority were not transferred with ownership",
+        "platform or subsystem boundaries are unclear",
+        "experts are rewarded for rescue",
+        "team capability is narrower than assigned responsibility"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "rare high-risk decisions use a deliberate specialist consultation model",
+        "an enabling team is transferring capability through a time-bounded engagement"
+      ],
+      "commonContexts": [
+        "recent reorganizations",
+        "microservice ownership",
+        "shared platforms",
+        "specialist security or data systems"
+      ],
+      "severity": "high",
+      "frequency": "common",
+      "detectability": "subtle",
+      "leadingIndicators": [
+        "the same names appear in incident and review channels",
+        "work waits for unofficial approval",
+        "teams own services they cannot safely change",
+        "expert calendars determine delivery lead time"
+      ],
+      "diagnosticQuestions": [
+        "Which decisions can the team make without escalation?",
+        "What knowledge or authority triggers the dependency?",
+        "Is specialist involvement consultative or required?",
+        "What is the capability-transfer plan?"
+      ],
+      "whatToCheckNext": [
+        "escalation and review patterns",
+        "incident participation",
+        "decision rights",
+        "service and platform boundaries",
+        "knowledge-transfer and rotation evidence"
+      ],
+      "commonRootCauses": [
+        "hero trap",
+        "ownership drift",
+        "organizational change without capability transfer",
+        "complex subsystem boundaries"
+      ],
+      "likelyConsequences": [
+        "expert bottlenecks",
+        "slow recovery and delivery",
+        "burnout",
+        "teams avoiding difficult areas"
+      ],
+      "antiPatterns": [
+        "adding the experts to every team channel",
+        "renaming ownership without changing authority",
+        "documenting everything without supervised practice",
+        "treating rescue availability as resilience"
+      ],
+      "falseFriends": [
+        "each service has an owning team",
+        "the experts are only advisors",
+        "teams can handle normal changes"
+      ],
+      "ownerMostLikelyToNotice": [
+        "staff engineer",
+        "engineering manager",
+        "incident commander"
+      ],
+      "ownerBestPlacedToAct": [
+        "engineering leader",
+        "platform or subsystem owner",
+        "team managers"
+      ],
+      "timeHorizon": "weeks to quarters",
+      "aiAmplifies": [
+        "AI can help teams make routine changes faster while leaving deep system judgment concentrated."
+      ],
+      "aiMasks": [
+        "Generated documentation and answers can make knowledge look distributed until a novel failure occurs."
+      ],
+      "aiSpecificNotes": "Use AI-supported knowledge access alongside pairing, rotation, supervised decisions, and explicit transfer of authority.",
+      "relatedFailureModes": [
+        "hero-trap",
+        "ownership-drift",
+        "local-optimization"
+      ],
+      "relatedTechDecisions": [
+        "team-topologies",
+        "platform-vs-stream-aligned-teams",
+        "specialist-teams-vs-cross-functional-teams"
+      ],
+      "relatedPlaybooks": [
+        "spread-knowledge-out-of-one-expert",
+        "reduce-operational-dependence-on-heroes",
+        "review-team-topology"
+      ],
+      "relatedRedFlags": [
+        "everyone-asks-the-same-person",
+        "people-avoid-touching-certain-areas",
+        "no-one-can-name-the-owner-of-a-live-service"
+      ],
+      "exampleSignals": [
+        "The team owns it, but ask Alex before changing anything.",
+        "Every incident still needs the original architect.",
+        "The experts are not approvers, but nobody proceeds without them."
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

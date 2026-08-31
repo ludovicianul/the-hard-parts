@@ -8081,6 +8081,2310 @@
         "team leads"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "centralized-vs-distributed-product-ownership",
+      "title": "Centralized vs Distributed Product Ownership",
+      "decisionQuestion": "Should product decisions be concentrated in a central product function or distributed to teams close to individual product areas?",
+      "category": "product-delivery",
+      "summary": "Usually a coherence-versus-local-context decision, not a choice between control and empowerment.",
+      "decisionHeuristic": "Centralize portfolio intent and cross-product constraints; distribute decisions that can be made safely with local customer evidence and clear outcome boundaries.",
+      "whatThisIsReallyAbout": "Where decision authority can sit without fragmenting product direction or slowing every local choice.",
+      "notActuallyAbout": "Whether product managers or engineering teams should have more status.",
+      "whyItFeelsHard": "Central ownership improves coherence but can become a queue, while distributed ownership improves responsiveness but can optimize local outcomes at the product's expense.",
+      "optionA": {
+        "name": "Centralized product ownership",
+        "bestWhen": [
+          "one product direction must hold across many teams",
+          "portfolio trade-offs are frequent",
+          "regulatory or brand constraints are shared",
+          "local teams lack enough customer or commercial context"
+        ],
+        "strengths": [
+          "creates a coherent direction",
+          "makes portfolio trade-offs explicit",
+          "reduces contradictory product decisions"
+        ],
+        "costs": [
+          "adds a decision queue",
+          "increases distance from delivery evidence",
+          "can overload a few product leaders"
+        ],
+        "hiddenCosts": [
+          "teams may stop developing product judgment",
+          "central owners may confuse consistency with uniformity"
+        ],
+        "failureModesWhenMisused": [
+          "stakeholder-capture",
+          "intake-overload",
+          "decision-diffusion"
+        ],
+        "realWorldFits": [
+          "multi-product portfolios",
+          "regulated customer journeys",
+          "shared commercial platforms"
+        ]
+      },
+      "optionB": {
+        "name": "Distributed product ownership",
+        "bestWhen": [
+          "teams own clear customer or value-stream outcomes",
+          "feedback is local and frequent",
+          "interfaces and portfolio constraints are explicit",
+          "teams have product and technical capability"
+        ],
+        "strengths": [
+          "shortens feedback loops",
+          "uses local context",
+          "supports end-to-end accountability"
+        ],
+        "costs": [
+          "requires strong boundaries",
+          "duplicates some discovery and analysis",
+          "can create inconsistent choices"
+        ],
+        "hiddenCosts": [
+          "local metrics can replace product outcomes",
+          "cross-team dependencies may remain unowned"
+        ],
+        "failureModesWhenMisused": [
+          "local-optimization",
+          "stakeholder-capture",
+          "ownership-drift"
+        ],
+        "realWorldFits": [
+          "stream-aligned product teams",
+          "distinct customer segments",
+          "independent product surfaces"
+        ]
+      },
+      "keyFactors": [
+        "product coupling",
+        "portfolio constraints",
+        "quality of local evidence",
+        "decision reversibility",
+        "team capability",
+        "cross-team externalities"
+      ],
+      "questionsToAsk": [
+        "Which decisions genuinely require portfolio-wide consistency?",
+        "What outcomes can a team own end to end?",
+        "Who resolves conflicts between local and product-wide goals?",
+        "How quickly does customer evidence reach the decision owner?",
+        "Which guardrails make local decisions safe?"
+      ],
+      "evidenceNeeded": [
+        "decision lead-time data",
+        "portfolio dependency map",
+        "customer-feedback paths",
+        "examples of conflicting local decisions",
+        "team capability and ownership map"
+      ],
+      "defaultBias": "Distribute reversible product decisions inside explicit portfolio guardrails; centralize only decisions whose externalities cross team or product boundaries.",
+      "reversibility": "medium",
+      "whenToRevisit": [
+        "central decisions routinely block delivery",
+        "teams optimize local metrics while product outcomes decline",
+        "the product structure or customer segments change",
+        "decision escalations concentrate in the same few people"
+      ],
+      "commonBadReasons": [
+        "one leader should approve everything",
+        "autonomous teams should choose everything",
+        "the org chart already says who owns product",
+        "consistency always matters more than speed"
+      ],
+      "antiPatterns": [
+        "distributed execution with centralized approval",
+        "local ownership without outcome boundaries",
+        "central roadmaps built without team or customer evidence",
+        "escalation as the default conflict mechanism"
+      ],
+      "goodSignalsForA": [
+        "local choices create material cross-product harm",
+        "a coherent portfolio commitment is required",
+        "teams cannot access the evidence needed for safe local decisions"
+      ],
+      "goodSignalsForB": [
+        "teams own separable outcomes",
+        "feedback is fast and local",
+        "guardrails and escalation paths are explicit"
+      ],
+      "costBearer": {
+        "optionA": [
+          "central product leaders",
+          "teams waiting for decisions",
+          "customers affected by slow feedback"
+        ],
+        "optionB": [
+          "teams building product capability",
+          "portfolio leaders defining guardrails",
+          "customers exposed to inconsistent local choices"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Can restore near-term coherence, but becomes expensive if decision volume grows faster than central capacity.",
+        "optionB": "Requires upfront boundary and capability work, then scales better when outcomes are genuinely separable."
+      },
+      "aiCanHelpWith": [
+        "summarizing customer evidence across product areas",
+        "identifying conflicting roadmap commitments",
+        "making decision queues and escalation patterns visible"
+      ],
+      "aiCanMakeWorseBy": [
+        "producing centralized summaries that erase local context",
+        "making every team appear capable of product judgment without access to real evidence"
+      ],
+      "aiFalseConfidence": "A unified AI-generated roadmap can look coherent even when no accountable owner resolved the underlying trade-offs.",
+      "aiSpecificNotes": "Use AI to widen access to evidence, not to hide who has authority to make and revisit a product decision.",
+      "oftenLeadsToFailureModes": [
+        "stakeholder-capture",
+        "local-optimization",
+        "intake-overload"
+      ],
+      "adjacentDecisions": [
+        "team-autonomy-boundaries",
+        "strong-ownership-vs-shared-ownership",
+        "team-topologies"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "local-autonomy-vs-central-governance",
+          "distinction": "Governance sets organization-wide controls; this decision places authority over product direction and trade-offs."
+        }
+      ],
+      "relatedRedFlags": [
+        "teams-cannot-defend-current-priorities",
+        "nobody-can-name-who-owns-a-key-decision",
+        "no-one-owns-the-end-to-end-flow"
+      ],
+      "relatedPlaybooks": [
+        "align-authority-with-accountability",
+        "make-decisions-with-a-dri",
+        "run-decision-records-with-trade-offs"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "high",
+      "audiences": [
+        "product leaders",
+        "product managers",
+        "engineering leaders",
+        "team leads"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "framework-vs-library",
+      "title": "Framework vs Library",
+      "decisionQuestion": "Should the team adopt a framework that shapes the application lifecycle or compose the solution from narrower libraries?",
+      "category": "architecture",
+      "summary": "Usually a control-and-convention decision, not a contest between heavyweight and lightweight tools.",
+      "decisionHeuristic": "Prefer a framework when its conventions match the system and reduce recurring decisions; prefer libraries when lifecycle control, incremental adoption, or unusual composition matters more.",
+      "whatThisIsReallyAbout": "How much application structure and execution control the team is willing to delegate to a shared abstraction.",
+      "notActuallyAbout": "Whether the dependency has many features or a large community.",
+      "whyItFeelsHard": "Frameworks provide an integrated path but constrain escape routes; libraries preserve control but make the team responsible for composition and coherence.",
+      "optionA": {
+        "name": "Framework",
+        "bestWhen": [
+          "the application fits a well-understood shape",
+          "conventions remove repeated low-value decisions",
+          "the team benefits from an integrated lifecycle and toolchain",
+          "long-term support is credible"
+        ],
+        "strengths": [
+          "provides coherent defaults",
+          "reduces setup and integration work",
+          "creates a shared application structure"
+        ],
+        "costs": [
+          "constrains architecture and upgrades",
+          "increases framework-specific knowledge",
+          "can make exceptions awkward"
+        ],
+        "hiddenCosts": [
+          "business design may bend around framework extension points",
+          "major upgrades can become migrations"
+        ],
+        "failureModesWhenMisused": [
+          "abstraction-addiction",
+          "migration-debt",
+          "autocomplete-architecture"
+        ],
+        "realWorldFits": [
+          "standard web applications",
+          "established mobile stacks",
+          "services with common lifecycle needs"
+        ]
+      },
+      "optionB": {
+        "name": "Libraries",
+        "bestWhen": [
+          "the system needs selective capabilities",
+          "application lifecycle control matters",
+          "incremental adoption is required",
+          "the team can own integration choices"
+        ],
+        "strengths": [
+          "supports narrow adoption",
+          "preserves composition control",
+          "makes replacement boundaries clearer"
+        ],
+        "costs": [
+          "requires integration and lifecycle decisions",
+          "can produce inconsistent patterns",
+          "moves maintenance responsibility to the team"
+        ],
+        "hiddenCosts": [
+          "a collection of libraries can become an undocumented internal framework",
+          "version combinations may be difficult to support"
+        ],
+        "failureModesWhenMisused": [
+          "abstraction-addiction",
+          "interface-contract-neglect",
+          "weak-operational-discipline"
+        ],
+        "realWorldFits": [
+          "existing applications",
+          "unusual runtimes",
+          "systems with explicit internal architecture"
+        ]
+      },
+      "keyFactors": [
+        "lifecycle control",
+        "fit with framework conventions",
+        "upgrade path",
+        "integration ownership",
+        "team experience",
+        "escape cost"
+      ],
+      "questionsToAsk": [
+        "Which recurring decisions does the framework remove?",
+        "Where would the application fight its conventions?",
+        "Can the dependency be adopted or replaced incrementally?",
+        "Who owns compatibility across selected libraries?",
+        "What did the last major upgrade require?"
+      ],
+      "evidenceNeeded": [
+        "representative implementation spike",
+        "upgrade and support history",
+        "dependency and extension map",
+        "operational requirements",
+        "team capability assessment"
+      ],
+      "defaultBias": "Choose the smallest commitment that solves the repeated problem; adopt a framework only when its conventions are an asset across the expected lifetime.",
+      "reversibility": "medium-low",
+      "whenToRevisit": [
+        "framework exceptions outnumber standard paths",
+        "library integration work becomes a recurring platform concern",
+        "upgrades repeatedly block delivery",
+        "system lifecycle requirements materially change"
+      ],
+      "commonBadReasons": [
+        "everyone uses it",
+        "libraries are always more flexible",
+        "the demo was fast",
+        "AI generates this framework well"
+      ],
+      "antiPatterns": [
+        "wrapping every framework API preemptively",
+        "assembling libraries without an ownership model",
+        "evaluating only initial development speed",
+        "ignoring upgrade and operational behavior"
+      ],
+      "goodSignalsForA": [
+        "the domain fits framework conventions",
+        "integrated defaults remove real recurring work",
+        "upgrade ownership and support horizon are acceptable"
+      ],
+      "goodSignalsForB": [
+        "only a narrow capability is needed",
+        "incremental replacement matters",
+        "the team can test and maintain the composition"
+      ],
+      "costBearer": {
+        "optionA": [
+          "teams handling upgrades",
+          "features outside framework conventions",
+          "operators learning framework behavior"
+        ],
+        "optionB": [
+          "developers integrating components",
+          "maintainers supporting combinations",
+          "teams defining conventions"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Often wins early and remains strong when conventions continue to fit; divergence makes later change expensive.",
+        "optionB": "Costs more during composition but preserves selective evolution when boundaries stay explicit."
+      },
+      "aiCanHelpWith": [
+        "testing representative implementations in both approaches",
+        "mapping dependency and upgrade surfaces",
+        "finding framework-specific constraints in documentation"
+      ],
+      "aiCanMakeWorseBy": [
+        "generating framework boilerplate that hides lifecycle coupling",
+        "mixing library patterns from incompatible versions"
+      ],
+      "aiFalseConfidence": "Fast generated setup can make the adoption look reversible even when application lifecycle and data conventions are already coupled to the framework.",
+      "aiSpecificNotes": "Judge generated code by ownership, upgrade, and runtime behavior, not by how quickly the first example compiles.",
+      "oftenLeadsToFailureModes": [
+        "abstraction-addiction",
+        "migration-debt",
+        "autocomplete-architecture"
+      ],
+      "adjacentDecisions": [
+        "build-vs-buy",
+        "generic-solution-vs-case-specific-solution",
+        "convention-over-configuration-vs-flexibility"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "build-vs-buy",
+          "distinction": "Build vs buy chooses the source of a capability; framework vs library chooses how much structural control an adopted dependency receives."
+        }
+      ],
+      "relatedRedFlags": [
+        "architecture-diagrams-are-cleaner-than-the-code-experience",
+        "simple-work-requires-a-guided-tour",
+        "many-options-exist-but-most-are-rarely-used"
+      ],
+      "relatedPlaybooks": [
+        "simplify-before-scaling",
+        "review-boundaries-around-hotspots"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "medium-high",
+      "audiences": [
+        "software architects",
+        "technical leads",
+        "developers",
+        "platform engineers"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "kanban-vs-scrum",
+      "title": "Kanban vs Scrum",
+      "decisionQuestion": "Should the team manage work primarily through continuous flow or through Scrum's timeboxed empirical framework?",
+      "category": "product-delivery",
+      "summary": "Usually a work-system-fit decision; Kanban practices and Scrum are not mutually exclusive.",
+      "decisionHeuristic": "Use Scrum when a stable team benefits from a shared goal and regular inspect-adapt cadence; use flow-based Kanban when arrival patterns and service responsiveness make fixed planning windows costly.",
+      "whatThisIsReallyAbout": "Which feedback cadence, commitment model, and work-in-progress policy best expose and improve the team's actual delivery system.",
+      "notActuallyAbout": "Whether the team uses a board, estimates work, or holds a daily meeting.",
+      "whyItFeelsHard": "Teams often compare labels while retaining the same overloaded intake, hidden queues, and weak outcome feedback underneath.",
+      "optionA": {
+        "name": "Kanban-oriented flow",
+        "bestWhen": [
+          "work arrives continuously or unpredictably",
+          "service-level responsiveness matters",
+          "work types vary materially",
+          "the team can enforce explicit WIP and pull policies"
+        ],
+        "strengths": [
+          "makes flow and queues visible",
+          "supports continuous reprioritization at explicit commitment points",
+          "fits operational and service work"
+        ],
+        "costs": [
+          "requires disciplined WIP control",
+          "can lose a shared product goal",
+          "cadence must be designed rather than inherited"
+        ],
+        "hiddenCosts": [
+          "a board without pull policies becomes ticket tracking",
+          "urgent work can bypass every limit"
+        ],
+        "failureModesWhenMisused": [
+          "ticket-theater",
+          "intake-overload",
+          "priority-inflation"
+        ],
+        "realWorldFits": [
+          "operations teams",
+          "support and maintenance services",
+          "mixed-demand product teams"
+        ]
+      },
+      "optionB": {
+        "name": "Scrum",
+        "bestWhen": [
+          "a stable cross-functional team pursues a coherent product goal",
+          "a regular inspect-adapt cadence is useful",
+          "work can be shaped into meaningful sprint goals",
+          "the organization will protect the sprint from uncontrolled intake"
+        ],
+        "strengths": [
+          "creates a shared goal and cadence",
+          "defines accountabilities and inspection events",
+          "supports regular adaptation around an increment"
+        ],
+        "costs": [
+          "timeboxes can encourage batch behavior",
+          "ceremonies require preparation and purpose",
+          "unplanned work can destabilize the sprint"
+        ],
+        "hiddenCosts": [
+          "velocity can replace outcomes",
+          "events can continue after empirical learning stops"
+        ],
+        "failureModesWhenMisused": [
+          "ticket-theater",
+          "synthetic-velocity",
+          "scope-negotiation-theater"
+        ],
+        "realWorldFits": [
+          "product teams with stable membership",
+          "complex product development",
+          "teams needing a clear inspection cadence"
+        ]
+      },
+      "keyFactors": [
+        "arrival variability",
+        "team stability",
+        "goal coherence",
+        "unplanned-work rate",
+        "WIP discipline",
+        "feedback cadence"
+      ],
+      "questionsToAsk": [
+        "What percentage of work arrives after planning?",
+        "Can the team form a meaningful shared goal for a sprint?",
+        "Where is the commitment point?",
+        "Are WIP limits real policies or labels?",
+        "Which review cadence produces an actual decision?"
+      ],
+      "evidenceNeeded": [
+        "arrival and throughput data",
+        "work-item age and lead-time distribution",
+        "unplanned-work rate",
+        "sprint-goal completion evidence",
+        "blocked-time and WIP data"
+      ],
+      "defaultBias": "Start from the team's demand and flow data, then use the minimum framework needed to create focus, explicit policies, and learning.",
+      "reversibility": "high",
+      "whenToRevisit": [
+        "planning is invalidated every cycle",
+        "continuous flow loses product focus",
+        "WIP rises despite the chosen method",
+        "events or board states no longer change decisions"
+      ],
+      "commonBadReasons": [
+        "Scrum is standard",
+        "Kanban has fewer meetings",
+        "the tool already has a board",
+        "velocity will make performance comparable"
+      ],
+      "antiPatterns": [
+        "renaming columns without limiting WIP",
+        "calling interrupt-driven work a sprint",
+        "measuring individuals by ticket movement",
+        "changing method without changing intake policies"
+      ],
+      "goodSignalsForA": [
+        "demand is variable",
+        "service time matters",
+        "work can be pulled against explicit capacity"
+      ],
+      "goodSignalsForB": [
+        "the team can pursue one coherent goal",
+        "membership is stable",
+        "a timeboxed review improves product learning"
+      ],
+      "costBearer": {
+        "optionA": [
+          "requesters respecting commitment policies",
+          "teams enforcing WIP",
+          "leaders interpreting probabilistic forecasts"
+        ],
+        "optionB": [
+          "teams protecting sprint focus",
+          "product owners preparing goals",
+          "stakeholders waiting for planning boundaries"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Improves responsiveness as flow data and policies mature.",
+        "optionB": "Provides an immediate cadence, but benefits disappear if goals and empirical inspection become ceremonial."
+      },
+      "aiCanHelpWith": [
+        "analyzing work-item age, arrival patterns, and blocked time",
+        "identifying recurring interruption classes",
+        "summarizing review evidence without replacing the review"
+      ],
+      "aiCanMakeWorseBy": [
+        "creating more tickets than the system can absorb",
+        "automating status movement that hides actual flow"
+      ],
+      "aiFalseConfidence": "A clean AI-maintained board can make overloaded work look controlled while WIP, aging, and outcomes remain unchanged.",
+      "aiSpecificNotes": "Use AI to expose system behavior; do not let automated ticket hygiene stand in for explicit commitment and capacity policies.",
+      "oftenLeadsToFailureModes": [
+        "ticket-theater",
+        "intake-overload",
+        "priority-inflation"
+      ],
+      "adjacentDecisions": [
+        "continuous-delivery-vs-milestone-releases",
+        "team-health-vs-output-metrics",
+        "date-driven-vs-scope-driven-delivery"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "team-health-vs-output-metrics",
+          "distinction": "This decision designs the work system; team-health vs output metrics decides how its effects are measured."
+        }
+      ],
+      "relatedRedFlags": [
+        "work-enters-faster-than-it-leaves",
+        "board-looks-healthy-while-release-reality-does-not",
+        "everything-is-urgent"
+      ],
+      "relatedPlaybooks": [
+        "cap-intake",
+        "make-work-exit-rate-visible",
+        "restore-priority-meaning"
+      ],
+      "frequency": "very common",
+      "severityIfWrong": "medium",
+      "audiences": [
+        "engineering managers",
+        "product managers",
+        "delivery leads",
+        "team leads"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "centralized-vs-team-owned-reporting",
+      "title": "Centralized vs Team-Owned Reporting",
+      "decisionQuestion": "Should delivery and outcome reporting be produced centrally or owned by the teams closest to the work?",
+      "category": "team-operations",
+      "summary": "Usually a comparability-versus-context decision, not a choice between governance and trust.",
+      "decisionHeuristic": "Centralize definitions, minimum evidence, and aggregation; keep explanation and corrective action with the teams that own the underlying system.",
+      "whatThisIsReallyAbout": "How to create comparable organizational evidence without disconnecting reports from operational truth.",
+      "notActuallyAbout": "Which group should build dashboards.",
+      "whyItFeelsHard": "Central reporting can standardize language but create reporting theater; team-owned reporting preserves context but can make portfolio comparison unreliable.",
+      "optionA": {
+        "name": "Centralized reporting",
+        "bestWhen": [
+          "portfolio decisions require comparable measures",
+          "regulatory or contractual reporting is shared",
+          "definitions currently vary enough to mislead",
+          "data pipelines benefit from common stewardship"
+        ],
+        "strengths": [
+          "standardizes definitions",
+          "reduces duplicated reporting infrastructure",
+          "supports portfolio-level analysis"
+        ],
+        "costs": [
+          "adds distance from source context",
+          "creates a request queue",
+          "can optimize presentation over truth"
+        ],
+        "hiddenCosts": [
+          "central analysts may become responsible for explaining systems they do not own",
+          "teams may treat report quality as someone else's job"
+        ],
+        "failureModesWhenMisused": [
+          "ticket-theater",
+          "metric-myopia",
+          "decision-diffusion"
+        ],
+        "realWorldFits": [
+          "regulated reporting",
+          "executive portfolio views",
+          "cross-product reliability reporting"
+        ]
+      },
+      "optionB": {
+        "name": "Team-owned reporting",
+        "bestWhen": [
+          "teams own clear services or outcomes",
+          "local context materially changes interpretation",
+          "fast corrective action matters",
+          "shared definitions already exist"
+        ],
+        "strengths": [
+          "keeps evidence close to action",
+          "improves explanatory context",
+          "makes teams responsible for data quality"
+        ],
+        "costs": [
+          "can duplicate tooling",
+          "definitions may drift",
+          "portfolio aggregation takes work"
+        ],
+        "hiddenCosts": [
+          "teams can select flattering measures",
+          "local reports can hide cross-team effects"
+        ],
+        "failureModesWhenMisused": [
+          "local-optimization",
+          "metric-myopia",
+          "weak-governance-structures"
+        ],
+        "realWorldFits": [
+          "service health",
+          "product experiments",
+          "team-level flow improvement"
+        ]
+      },
+      "keyFactors": [
+        "need for comparability",
+        "decision audience",
+        "data lineage",
+        "local context",
+        "report latency",
+        "incentive risk"
+      ],
+      "questionsToAsk": [
+        "Which decision depends on this report?",
+        "Which definitions must be common?",
+        "Who can explain and act on an anomaly?",
+        "Can every number be traced to a maintained source?",
+        "What context is lost during aggregation?"
+      ],
+      "evidenceNeeded": [
+        "report usage data",
+        "metric definitions and lineage",
+        "decision logs citing reports",
+        "correction and dispute history",
+        "time spent producing reports"
+      ],
+      "defaultBias": "Use a federated model: common definitions and aggregation, with accountable teams owning source quality, interpretation, and action.",
+      "reversibility": "medium-high",
+      "whenToRevisit": [
+        "teams spend more time reconciling numbers than acting",
+        "central reports routinely contradict delivery reality",
+        "metrics are unused",
+        "source ownership changes"
+      ],
+      "commonBadReasons": [
+        "leadership needs one dashboard",
+        "teams know their own truth",
+        "centralization makes data objective",
+        "automation removes interpretation"
+      ],
+      "antiPatterns": [
+        "manual status translation through layers",
+        "team-specific definitions with identical labels",
+        "dashboards without named decisions",
+        "central reporting owners accountable for operational outcomes"
+      ],
+      "goodSignalsForA": [
+        "common obligations require one definition",
+        "portfolio trade-offs need comparable evidence",
+        "aggregation infrastructure is a genuine shared capability"
+      ],
+      "goodSignalsForB": [
+        "local context determines meaning",
+        "teams can correct source data",
+        "reports drive immediate operational action"
+      ],
+      "costBearer": {
+        "optionA": [
+          "central data teams",
+          "teams supplying context",
+          "decision makers waiting for corrections"
+        ],
+        "optionB": [
+          "teams maintaining evidence",
+          "portfolio analysts reconciling differences",
+          "leaders interpreting varied context"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Creates short-term comparability but degrades if source ownership and feedback loops remain distant.",
+        "optionB": "Improves local action, while consistency requires sustained shared definitions and governance."
+      },
+      "aiCanHelpWith": [
+        "checking definition drift and data lineage",
+        "summarizing local context alongside common measures",
+        "detecting contradictions between reports and source systems"
+      ],
+      "aiCanMakeWorseBy": [
+        "generating polished narratives for weak data",
+        "removing exceptions and uncertainty during aggregation"
+      ],
+      "aiFalseConfidence": "An automatically generated report can look consistent even when teams disagree on definitions or source data is stale.",
+      "aiSpecificNotes": "AI should preserve provenance, caveats, and accountable interpretation rather than manufacture a single frictionless narrative.",
+      "oftenLeadsToFailureModes": [
+        "ticket-theater",
+        "metric-myopia",
+        "decision-diffusion"
+      ],
+      "adjacentDecisions": [
+        "okrs-vs-kpis",
+        "team-health-vs-output-metrics",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "okrs-vs-kpis",
+          "distinction": "OKRs vs KPIs chooses measurement structures; this decision assigns production, interpretation, and governance of reporting."
+        }
+      ],
+      "relatedRedFlags": [
+        "reporting-looks-healthier-than-delivery-feels",
+        "metrics-are-visible-but-not-trusted",
+        "each-team-is-green-but-delivery-is-late"
+      ],
+      "relatedPlaybooks": [
+        "restore-truthful-status-reporting",
+        "repair-metric-trust-by-usage",
+        "measure-durable-outcomes-not-artifact-volume"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "medium-high",
+      "audiences": [
+        "engineering leaders",
+        "delivery leaders",
+        "data leaders",
+        "team leads"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "continuous-delivery-vs-milestone-releases",
+      "title": "Continuous Delivery vs Milestone Releases",
+      "decisionQuestion": "Should the product maintain an always-deployable flow of small changes or organize delivery around larger release milestones?",
+      "category": "quality-delivery",
+      "summary": "Usually a release-risk and coordination decision; continuous delivery capability can still support milestone-based product launches.",
+      "decisionHeuristic": "Keep software deployable continuously wherever possible, then use milestones only where customer, regulatory, or multi-party coordination creates real release boundaries.",
+      "whatThisIsReallyAbout": "Whether technical integration and deployment must wait for a business release event.",
+      "notActuallyAbout": "Whether every successful change must be exposed immediately to every user.",
+      "whyItFeelsHard": "Milestones simplify communication and coordination, but large batches delay integration feedback; continuous delivery reduces batch risk but demands automation and operational discipline.",
+      "optionA": {
+        "name": "Continuous delivery",
+        "bestWhen": [
+          "changes can be integrated and validated independently",
+          "deployment automation and rollback are credible",
+          "feedback speed matters",
+          "release exposure can be controlled separately"
+        ],
+        "strengths": [
+          "reduces batch size and deployment risk",
+          "keeps readiness observable",
+          "accelerates technical and user feedback"
+        ],
+        "costs": [
+          "requires sustained test and deployment investment",
+          "demands feature exposure controls",
+          "makes weak ownership visible quickly"
+        ],
+        "hiddenCosts": [
+          "frequent deployment can be mistaken for indiscriminate release",
+          "fragile pipelines create constant interruption"
+        ],
+        "failureModesWhenMisused": [
+          "weak-operational-discipline",
+          "test-theater",
+          "human-in-the-loop-decay"
+        ],
+        "realWorldFits": [
+          "online services",
+          "independently deployable components",
+          "products with progressive delivery"
+        ]
+      },
+      "optionB": {
+        "name": "Milestone releases",
+        "bestWhen": [
+          "external coordination creates a real date boundary",
+          "certification or regulated approval is required",
+          "offline distribution limits update frequency",
+          "the release is a coherent market event"
+        ],
+        "strengths": [
+          "creates a clear coordination point",
+          "supports synchronized communication and training",
+          "fits external approval constraints"
+        ],
+        "costs": [
+          "increases batch size",
+          "delays integration and user feedback",
+          "creates stabilization pressure"
+        ],
+        "hiddenCosts": [
+          "hardening can become a recurring late phase",
+          "release status may replace deployable evidence"
+        ],
+        "failureModesWhenMisused": [
+          "long-tail-release",
+          "scope-negotiation-theater",
+          "ticket-theater"
+        ],
+        "realWorldFits": [
+          "hardware-coupled software",
+          "regulated releases",
+          "major customer migrations"
+        ]
+      },
+      "keyFactors": [
+        "deployment independence",
+        "external approval constraints",
+        "rollback capability",
+        "batch risk",
+        "customer exposure controls",
+        "coordination cost"
+      ],
+      "questionsToAsk": [
+        "Can we deploy without releasing to all users?",
+        "Which constraint genuinely requires a milestone?",
+        "How long does code wait before production-like validation?",
+        "Can every change be rolled back or disabled?",
+        "What grows when release batches grow?"
+      ],
+      "evidenceNeeded": [
+        "deployment frequency and failure data",
+        "lead time",
+        "rollback evidence",
+        "release dependency map",
+        "approval and customer constraints"
+      ],
+      "defaultBias": "Build continuous delivery capability, then coordinate market or compliance milestones without allowing code integration and deployability to decay.",
+      "reversibility": "medium",
+      "whenToRevisit": [
+        "release stabilization dominates delivery time",
+        "pipeline reliability degrades",
+        "milestones exist only from habit",
+        "customer or approval constraints change"
+      ],
+      "commonBadReasons": [
+        "customers cannot handle frequent releases",
+        "continuous delivery means no planning",
+        "a release train is easier to report",
+        "automation is too risky"
+      ],
+      "antiPatterns": [
+        "long-lived release branches",
+        "manual hardening as the main quality strategy",
+        "calling deployment and release the same event",
+        "feature flags without removal ownership"
+      ],
+      "goodSignalsForA": [
+        "small changes can be isolated",
+        "production readiness is automated",
+        "exposure and deployment are separable"
+      ],
+      "goodSignalsForB": [
+        "external parties must coordinate",
+        "certification is tied to a version",
+        "the product cannot update incrementally"
+      ],
+      "costBearer": {
+        "optionA": [
+          "teams maintaining pipelines",
+          "operators supporting frequent change",
+          "product owners managing exposure"
+        ],
+        "optionB": [
+          "teams integrating large batches",
+          "release managers coordinating dependencies",
+          "users waiting for fixes"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Requires ongoing investment but lowers the recurring cost and risk of each deployment.",
+        "optionB": "Can reduce near-term coordination overhead while accumulating integration and stabilization risk inside the batch."
+      },
+      "aiCanHelpWith": [
+        "analyzing change risk and deployment evidence",
+        "drafting release notes from traceable changes",
+        "detecting recurring pipeline and stabilization failures"
+      ],
+      "aiCanMakeWorseBy": [
+        "increasing change volume beyond review and pipeline capacity",
+        "summarizing milestone readiness from ticket status instead of deployable evidence"
+      ],
+      "aiFalseConfidence": "High automated test volume can make a large release look ready without proving rollback, integration, or production behavior.",
+      "aiSpecificNotes": "AI-generated change should move through the same small-batch, observable, reversible delivery controls as human-authored change.",
+      "oftenLeadsToFailureModes": [
+        "long-tail-release",
+        "scope-negotiation-theater",
+        "weak-operational-discipline"
+      ],
+      "adjacentDecisions": [
+        "feature-flags-vs-branch-based-release-isolation",
+        "date-driven-vs-scope-driven-delivery",
+        "speed-vs-robustness"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "date-driven-vs-scope-driven-delivery",
+          "distinction": "Date vs scope chooses which commitment flexes; this decision chooses the technical and operational release cadence."
+        }
+      ],
+      "relatedRedFlags": [
+        "release-confidence-depends-on-luck-and-timing",
+        "the-release-has-been-almost-ready-for-more-than-two-weeks",
+        "release-branches-routinely-diverge-too-long"
+      ],
+      "relatedPlaybooks": [
+        "increase-release-safety-through-repeatable-controls",
+        "build-a-practical-rollback-strategy",
+        "design-a-safe-rollout-path"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "high",
+      "audiences": [
+        "engineering leaders",
+        "release managers",
+        "platform engineers",
+        "product leaders"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "continuous-discovery-vs-project-based-research",
+      "title": "Continuous Discovery vs Project-Based Research",
+      "decisionQuestion": "Should product learning run continuously alongside delivery or through bounded research projects at specific decision points?",
+      "category": "product-delivery",
+      "summary": "Usually a learning-cadence decision; continuous discovery and focused research projects can complement each other.",
+      "decisionHeuristic": "Use continuous discovery for recurring product decisions and assumption tracking; commission bounded research when the question needs specialist depth, broad synthesis, or a deliberate pause.",
+      "whatThisIsReallyAbout": "How quickly evidence reaches product decisions and which questions require deeper research capability.",
+      "notActuallyAbout": "Whether researchers or product teams care more about users.",
+      "whyItFeelsHard": "Continuous contact improves relevance but can produce shallow convenience samples; research projects create depth but often arrive after commitments are fixed.",
+      "optionA": {
+        "name": "Continuous discovery",
+        "bestWhen": [
+          "teams make frequent reversible product decisions",
+          "access to users and behavioral evidence is regular",
+          "assumptions can be tested in small increments",
+          "the team can act on learning"
+        ],
+        "strengths": [
+          "shortens learning loops",
+          "keeps evidence close to decisions",
+          "builds product judgment in the team"
+        ],
+        "costs": [
+          "requires sustained access and cadence",
+          "can favor immediate questions",
+          "may underinvest in research rigor"
+        ],
+        "hiddenCosts": [
+          "weekly contact can become discovery theater",
+          "teams may repeatedly sample the easiest users"
+        ],
+        "failureModesWhenMisused": [
+          "discovery-theater",
+          "feature-factory-trap",
+          "metric-myopia"
+        ],
+        "realWorldFits": [
+          "mature product teams",
+          "iterative service design",
+          "products with observable usage"
+        ]
+      },
+      "optionB": {
+        "name": "Project-based research",
+        "bestWhen": [
+          "a strategic question needs deep investigation",
+          "specialist methods or broad sampling are required",
+          "a new market or domain is poorly understood",
+          "the research decision and sponsor are explicit"
+        ],
+        "strengths": [
+          "supports methodological depth",
+          "creates space for synthesis",
+          "can investigate beyond the current roadmap"
+        ],
+        "costs": [
+          "has longer lead time",
+          "handoff can weaken ownership",
+          "findings may age before use"
+        ],
+        "hiddenCosts": [
+          "research can become a deliverable without a decision",
+          "teams may outsource all user understanding"
+        ],
+        "failureModesWhenMisused": [
+          "discovery-theater",
+          "stakeholder-capture",
+          "decision-diffusion"
+        ],
+        "realWorldFits": [
+          "new-market studies",
+          "foundational service research",
+          "regulated or sensitive domains"
+        ]
+      },
+      "keyFactors": [
+        "decision frequency",
+        "research depth",
+        "user access",
+        "method risk",
+        "time to evidence",
+        "ability to act"
+      ],
+      "questionsToAsk": [
+        "Which decision will the learning change?",
+        "How quickly does the decision recur?",
+        "Does the question require specialist research design?",
+        "Can the delivery team observe real use safely?",
+        "When will findings be reviewed against the roadmap?"
+      ],
+      "evidenceNeeded": [
+        "decision and assumption backlog",
+        "research lead times",
+        "user-access constraints",
+        "examples of findings changing decisions",
+        "coverage and sampling limits"
+      ],
+      "defaultBias": "Maintain a continuous learning loop for ordinary product decisions and add bounded specialist research for questions the loop cannot answer rigorously.",
+      "reversibility": "high",
+      "whenToRevisit": [
+        "research findings routinely arrive after commitments",
+        "continuous discovery repeats shallow interviews",
+        "teams cannot name which evidence changed a decision",
+        "the product enters a new domain or risk class"
+      ],
+      "commonBadReasons": [
+        "good teams talk to users every week",
+        "research should happen before delivery",
+        "analytics already tells us what users need",
+        "a research report proves discovery happened"
+      ],
+      "antiPatterns": [
+        "research after roadmap commitment",
+        "continuous interviews without an assumption backlog",
+        "handoffs with no decision owner",
+        "treating frequency as rigor"
+      ],
+      "goodSignalsForA": [
+        "decisions recur frequently",
+        "teams can access representative evidence",
+        "learning can change near-term work"
+      ],
+      "goodSignalsForB": [
+        "the question is strategic or high-risk",
+        "specialist methods are necessary",
+        "broad synthesis matters more than immediate cadence"
+      ],
+      "costBearer": {
+        "optionA": [
+          "teams maintaining discovery cadence",
+          "users repeatedly engaged",
+          "product leaders protecting learning time"
+        ],
+        "optionB": [
+          "research specialists",
+          "teams waiting for findings",
+          "sponsors integrating results"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Compounds product understanding over time when learning remains connected to decisions.",
+        "optionB": "Produces deeper evidence for a bounded question, but value decays if the decision window closes first."
+      },
+      "aiCanHelpWith": [
+        "organizing research evidence and assumption histories",
+        "finding contradictions across interviews and usage data",
+        "making prior findings searchable"
+      ],
+      "aiCanMakeWorseBy": [
+        "substituting synthetic users for real evidence",
+        "flattening minority or contradictory findings into a confident summary"
+      ],
+      "aiFalseConfidence": "A comprehensive AI research synthesis can conceal weak sampling, missing context, and the absence of an actual decision owner.",
+      "aiSpecificNotes": "Use AI for evidence handling and traceability; claims about users still need real observations, appropriate methods, and explicit limits.",
+      "oftenLeadsToFailureModes": [
+        "discovery-theater",
+        "feature-factory-trap",
+        "stakeholder-capture"
+      ],
+      "adjacentDecisions": [
+        "okrs-vs-kpis",
+        "experimentation-vs-operational-stability",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "experimentation-vs-operational-stability",
+          "distinction": "Experimentation vs stability governs exposure to product changes; this decision governs how product questions are researched."
+        }
+      ],
+      "relatedRedFlags": [
+        "research-is-always-scheduled-after-roadmap-is-committed",
+        "research-findings-never-appear-in-design-reviews",
+        "team-cannot-name-which-features-moved-key-metrics"
+      ],
+      "relatedPlaybooks": [
+        "connect-research-to-open-decisions",
+        "separate-problem-framing-from-ticketing"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "medium-high",
+      "audiences": [
+        "product managers",
+        "product researchers",
+        "designers",
+        "engineering leaders"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "platform-vs-stream-aligned-teams",
+      "title": "Platform vs Stream-Aligned Teams",
+      "decisionQuestion": "Should a capability be provided by a platform team or owned within the stream-aligned teams that use it?",
+      "category": "team-operations",
+      "summary": "Usually a cognitive-load and ownership-boundary decision; platform and stream-aligned teams are complementary topologies, not competing organizational models.",
+      "decisionHeuristic": "Create a platform capability only when multiple stream-aligned teams have a repeated need and a platform can reduce their cognitive load through a compelling, supported internal product.",
+      "whatThisIsReallyAbout": "Where a shared capability can be owned without creating either duplicated burden or a central dependency queue.",
+      "notActuallyAbout": "Whether infrastructure engineers should be centralized.",
+      "whyItFeelsHard": "Local ownership preserves autonomy and context, while a platform can remove repeated work; either choice fails when adoption, interfaces, and end-to-end responsibility are implicit.",
+      "optionA": {
+        "name": "Platform-team ownership",
+        "bestWhen": [
+          "multiple teams have the same proven need",
+          "the capability can be offered through a stable self-service interface",
+          "specialist operation materially reduces cognitive load",
+          "adoption can be measured"
+        ],
+        "strengths": [
+          "removes repeated undifferentiated work",
+          "concentrates specialist ownership",
+          "can standardize safe defaults"
+        ],
+        "costs": [
+          "creates an internal product to fund and operate",
+          "introduces a dependency boundary",
+          "requires support and adoption work"
+        ],
+        "hiddenCosts": [
+          "the platform can become mandatory without being useful",
+          "feature output can replace consumer outcomes"
+        ],
+        "failureModesWhenMisused": [
+          "platform-before-product",
+          "local-optimization",
+          "dependency-fog"
+        ],
+        "realWorldFits": [
+          "deployment platforms",
+          "developer portals",
+          "shared observability capabilities"
+        ]
+      },
+      "optionB": {
+        "name": "Stream-aligned ownership",
+        "bestWhen": [
+          "the need is specific to one value stream",
+          "consumer context dominates implementation",
+          "the capability is still being discovered",
+          "cross-team reuse is unproven"
+        ],
+        "strengths": [
+          "keeps ownership close to outcomes",
+          "avoids premature generalization",
+          "supports rapid local learning"
+        ],
+        "costs": [
+          "duplicates some work",
+          "increases team cognitive load",
+          "can create inconsistent operational quality"
+        ],
+        "hiddenCosts": [
+          "every team may rebuild complex infrastructure",
+          "critical cross-cutting risk may lack specialist stewardship"
+        ],
+        "failureModesWhenMisused": [
+          "local-optimization",
+          "hero-trap",
+          "weak-operational-discipline"
+        ],
+        "realWorldFits": [
+          "domain-specific workflows",
+          "early product capabilities",
+          "single-consumer services"
+        ]
+      },
+      "keyFactors": [
+        "number of real consumers",
+        "cognitive load",
+        "interface stability",
+        "specialist operational need",
+        "adoption evidence",
+        "end-to-end ownership"
+      ],
+      "questionsToAsk": [
+        "Which teams actively need this capability today?",
+        "What cognitive load will the platform remove?",
+        "Can consumers adopt it without platform-team intervention?",
+        "Who owns incidents across the boundary?",
+        "What would justify retiring the platform capability?"
+      ],
+      "evidenceNeeded": [
+        "consumer interviews and adoption data",
+        "duplicated-work inventory",
+        "support and lead-time data",
+        "cognitive-load assessment",
+        "service and interface ownership map"
+      ],
+      "defaultBias": "Keep emerging capability with a stream-aligned team until repeated demand and a stable self-service boundary justify a platform product.",
+      "reversibility": "medium-low",
+      "whenToRevisit": [
+        "consumer teams route around the platform",
+        "several teams independently rebuild the same capability",
+        "platform support demand grows faster than adoption",
+        "domain or team boundaries change"
+      ],
+      "commonBadReasons": [
+        "platforms are more scalable",
+        "teams should own everything end to end",
+        "centralization will create standards",
+        "three roadmap sponsors requested it"
+      ],
+      "antiPatterns": [
+        "platform mandate before consumer evidence",
+        "shared services with ticket-based self-service",
+        "local ownership of specialist risk without support",
+        "measuring platform success by features shipped"
+      ],
+      "goodSignalsForA": [
+        "several active consumers share the need",
+        "a stable interface can reduce cognitive load",
+        "the team will operate it as an internal product"
+      ],
+      "goodSignalsForB": [
+        "one stream owns the outcome",
+        "requirements are still changing locally",
+        "a platform boundary would add more coordination than it removes"
+      ],
+      "costBearer": {
+        "optionA": [
+          "platform team operating the product",
+          "consumer teams adopting its interfaces",
+          "leadership funding long-term support"
+        ],
+        "optionB": [
+          "stream-aligned teams carrying capability load",
+          "customers exposed to local inconsistency",
+          "specialists supporting multiple implementations"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Costs more to establish and only compounds value when active adoption grows.",
+        "optionB": "Optimizes near-term learning and ownership, but repeated needs can accumulate duplicated cognitive load."
+      },
+      "aiCanHelpWith": [
+        "analyzing repeated support and implementation patterns",
+        "summarizing consumer adoption friction",
+        "mapping platform dependencies and change impact"
+      ],
+      "aiCanMakeWorseBy": [
+        "generating a broad platform surface before demand is proven",
+        "making duplicated local implementations look cheaper than their operational ownership"
+      ],
+      "aiFalseConfidence": "A polished generated portal and documentation set can make an internal platform look adopted before teams rely on it successfully.",
+      "aiSpecificNotes": "AI can lower implementation cost on both sides, so base the boundary on cognitive load, reliability, and consumer outcomes rather than code volume.",
+      "oftenLeadsToFailureModes": [
+        "platform-before-product",
+        "local-optimization",
+        "dependency-fog"
+      ],
+      "adjacentDecisions": [
+        "shared-platform-vs-team-owned-components",
+        "team-topologies",
+        "central-platform-team-vs-embedded-enablement"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "shared-platform-vs-team-owned-components",
+          "distinction": "Shared platform vs components chooses a technical ownership boundary; this decision focuses on the team topology and cognitive-load consequences."
+        }
+      ],
+      "relatedRedFlags": [
+        "consumer-teams-route-around-the-platform",
+        "platform-has-more-features-than-active-users",
+        "teams-look-independent-but-escalate-to-the-same-few-experts"
+      ],
+      "relatedPlaybooks": [
+        "validate-internal-platform-demand",
+        "review-team-topology",
+        "audit-shared-layer-usage"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "high",
+      "audiences": [
+        "engineering leaders",
+        "platform leaders",
+        "software architects",
+        "team leads"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "rag-architecture-choices",
+      "title": "RAG Architecture Choices",
+      "decisionQuestion": "Should a retrieval-augmented generation system begin with a simple retrieval pipeline or use a multi-stage retrieval and orchestration architecture?",
+      "category": "ai-systems",
+      "summary": "Usually an evidence-and-failure-surface decision, not a race to add retrieval techniques.",
+      "decisionHeuristic": "Start with the simplest traceable retrieval pipeline that meets task-level evidence; add rewriting, hybrid search, reranking, routing, or iteration only for measured failure classes.",
+      "whatThisIsReallyAbout": "How much retrieval and orchestration complexity the task evidence justifies and the team can evaluate operationally.",
+      "notActuallyAbout": "Which vector database, embedding model, or orchestration framework is most popular.",
+      "whyItFeelsHard": "Each stage can improve a known retrieval failure, but also adds latency, cost, tuning interactions, and new ways to lose provenance.",
+      "optionA": {
+        "name": "Simple single-stage retrieval",
+        "bestWhen": [
+          "the corpus and task are bounded",
+          "baseline retrieval quality is adequate",
+          "traceability and iteration speed matter",
+          "the team is still establishing evals"
+        ],
+        "strengths": [
+          "is easier to evaluate and debug",
+          "preserves clear provenance",
+          "reduces latency and operational surface"
+        ],
+        "costs": [
+          "may miss vocabulary mismatch or complex questions",
+          "offers fewer controls for ranking",
+          "can over-retrieve to compensate"
+        ],
+        "hiddenCosts": [
+          "prompt growth may conceal retrieval weakness",
+          "one aggregate metric can hide task-specific misses"
+        ],
+        "failureModesWhenMisused": [
+          "rag-without-ground-truth",
+          "context-window-hoarding",
+          "weak-evaluation-discipline"
+        ],
+        "realWorldFits": [
+          "bounded support assistants",
+          "well-structured knowledge bases",
+          "first production RAG baseline"
+        ]
+      },
+      "optionB": {
+        "name": "Multi-stage retrieval and orchestration",
+        "bestWhen": [
+          "measured failures require query transformation or reranking",
+          "the corpus spans distinct sources or permissions",
+          "complex tasks need decomposition",
+          "each stage can be observed and evaluated"
+        ],
+        "strengths": [
+          "can improve recall and ranking for hard queries",
+          "supports source routing and policy controls",
+          "allows targeted optimization by stage"
+        ],
+        "costs": [
+          "adds latency, cost, and failure modes",
+          "complicates evaluation and attribution",
+          "requires operational ownership for every stage"
+        ],
+        "hiddenCosts": [
+          "complexity can outrun ground-truth evidence",
+          "agentic loops can weaken source traceability"
+        ],
+        "failureModesWhenMisused": [
+          "abstraction-addiction",
+          "weak-operational-discipline",
+          "eval-goodhart"
+        ],
+        "realWorldFits": [
+          "multi-corpus enterprise search",
+          "high-value domain workflows",
+          "tasks with proven multi-hop retrieval needs"
+        ]
+      },
+      "keyFactors": [
+        "task-level retrieval failures",
+        "corpus diversity and permissions",
+        "latency budget",
+        "provenance requirements",
+        "evaluation maturity",
+        "operational ownership"
+      ],
+      "questionsToAsk": [
+        "Is failure caused by retrieval, context assembly, or generation?",
+        "Which measured failure does each stage address?",
+        "Can we inspect candidates and scores at every stage?",
+        "How are permissions and freshness enforced?",
+        "What is the latency and cost budget by task?"
+      ],
+      "evidenceNeeded": [
+        "task-grounded eval set",
+        "retrieval relevance judgments",
+        "source trust and freshness model",
+        "latency and cost traces",
+        "failure analysis by pipeline stage"
+      ],
+      "defaultBias": "Use a simple observable baseline and add one stage at a time against a named failure and task-sliced evaluation.",
+      "reversibility": "medium",
+      "whenToRevisit": [
+        "retrieval misses dominate task failures",
+        "latency or cost exceeds the task budget",
+        "corpus permissions or source mix changes",
+        "stages cannot be evaluated independently"
+      ],
+      "commonBadReasons": [
+        "advanced RAG is more accurate",
+        "the framework supports agents",
+        "more context reduces hallucination",
+        "a vector search demo looked good"
+      ],
+      "antiPatterns": [
+        "adding reranking without relevance labels",
+        "using prompt changes to compensate for missing sources",
+        "evaluating only final answer fluency",
+        "logging answers without retrieved-source traces"
+      ],
+      "goodSignalsForA": [
+        "task coverage is bounded",
+        "failures are easy to attribute",
+        "the baseline meets quality and latency needs"
+      ],
+      "goodSignalsForB": [
+        "specific retrieval failures recur",
+        "stages can be measured",
+        "task value justifies added cost and operations"
+      ],
+      "costBearer": {
+        "optionA": [
+          "users facing baseline retrieval limits",
+          "teams curating corpus quality",
+          "domain experts judging relevance"
+        ],
+        "optionB": [
+          "engineers operating more stages",
+          "users paying added latency",
+          "evaluators maintaining stage-specific evidence"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Creates a fast, inspectable baseline and remains best while failure modes are simple.",
+        "optionB": "Can improve difficult tasks, but maintenance and interaction costs grow with every stage."
+      },
+      "aiCanHelpWith": [
+        "clustering retrieval failures by cause",
+        "generating candidate queries for reviewed eval cases",
+        "comparing retrieved evidence across pipeline variants"
+      ],
+      "aiCanMakeWorseBy": [
+        "proposing architecture stages without measured need",
+        "grading its own fluent answers as evidence of retrieval quality"
+      ],
+      "aiFalseConfidence": "Citations and a sophisticated pipeline can make answers look grounded even when the retrieved passages do not support the claims.",
+      "aiSpecificNotes": "Evaluate retrieval and answer support separately; source presence is not the same as source entailment or task success.",
+      "oftenLeadsToFailureModes": [
+        "rag-without-ground-truth",
+        "context-window-hoarding",
+        "weak-evaluation-discipline"
+      ],
+      "adjacentDecisions": [
+        "rag-vs-fine-tuning",
+        "online-vs-batch-evaluation",
+        "prompt-layer-vs-workflow-tooling-layer"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "rag-vs-fine-tuning",
+          "distinction": "RAG vs fine-tuning chooses where adaptation and knowledge live; this decision designs the retrieval path after RAG is chosen."
+        }
+      ],
+      "relatedRedFlags": [
+        "source-list-is-not-defined-or-maintained",
+        "demos-are-impressive-but-production-behavior-is-not-tested",
+        "behavior-quality-is-discussed-without-task-grounded-eval"
+      ],
+      "relatedPlaybooks": [
+        "build-a-grounded-rag-system",
+        "define-source-trust-model",
+        "build-a-task-grounded-evaluation-harness"
+      ],
+      "frequency": "increasing",
+      "severityIfWrong": "high",
+      "audiences": [
+        "AI engineers",
+        "software architects",
+        "ML engineers",
+        "product engineers"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "rfc-vs-dri-model",
+      "title": "RFC vs DRI Model",
+      "decisionQuestion": "Should a consequential decision be driven primarily through an open RFC process or by a directly responsible individual who gathers input and decides?",
+      "category": "team-operations",
+      "summary": "Usually a participation-and-accountability design; an RFC is an artifact and consultation process, while a DRI names decision responsibility, so they can be combined.",
+      "decisionHeuristic": "Use an RFC to widen evidence and expose consequences; name a DRI whenever one person must integrate that input, make the call, and own follow-through.",
+      "whatThisIsReallyAbout": "How to gain relevant participation without allowing consultation to dissolve decision ownership.",
+      "notActuallyAbout": "Whether decisions should be democratic or authoritarian.",
+      "whyItFeelsHard": "Open review improves evidence and legitimacy but can drift into consensus seeking; a DRI creates closure but can ignore affected expertise if consultation is weak.",
+      "optionA": {
+        "name": "RFC-led process",
+        "bestWhen": [
+          "the decision affects many consumers",
+          "alternatives and constraints need durable review",
+          "asynchronous participation matters",
+          "the decision can wait for a defined comment period"
+        ],
+        "strengths": [
+          "widens review",
+          "creates durable rationale",
+          "surfaces compatibility and operational effects"
+        ],
+        "costs": [
+          "takes authoring and review time",
+          "can attract unbounded comments",
+          "may leave final authority ambiguous"
+        ],
+        "hiddenCosts": [
+          "silence may be misread as agreement",
+          "document volume can substitute for a decision"
+        ],
+        "failureModesWhenMisused": [
+          "consensus-trap",
+          "decision-diffusion",
+          "synthetic-velocity"
+        ],
+        "realWorldFits": [
+          "public API changes",
+          "architecture standards",
+          "cross-team platform decisions"
+        ]
+      },
+      "optionB": {
+        "name": "DRI-led decision",
+        "bestWhen": [
+          "timely closure matters",
+          "one owner can integrate the necessary expertise",
+          "scope and authority are clear",
+          "reversal or escalation paths exist"
+        ],
+        "strengths": [
+          "creates clear accountability",
+          "shortens decision lead time",
+          "makes follow-through visible"
+        ],
+        "costs": [
+          "concentrates judgment",
+          "requires deliberate consultation",
+          "can overfit to one owner's context"
+        ],
+        "hiddenCosts": [
+          "DRI can become unilateral approver",
+          "accountability may be named without real authority"
+        ],
+        "failureModesWhenMisused": [
+          "stakeholder-capture",
+          "hero-trap",
+          "weak-governance-structures"
+        ],
+        "realWorldFits": [
+          "bounded product decisions",
+          "incident follow-up choices",
+          "reversible architecture changes"
+        ]
+      },
+      "keyFactors": [
+        "blast radius",
+        "decision urgency",
+        "stakeholder diversity",
+        "need for durable rationale",
+        "authority",
+        "reversibility"
+      ],
+      "questionsToAsk": [
+        "Who is the DRI?",
+        "Whose evidence must be included?",
+        "What is the review deadline?",
+        "Is consensus required, or only consultation?",
+        "Who can escalate or reopen the decision?"
+      ],
+      "evidenceNeeded": [
+        "decision scope and affected-party map",
+        "alternatives and constraints",
+        "authority statement",
+        "comment and decision timeline",
+        "follow-through owner"
+      ],
+      "defaultBias": "Combine them for material decisions: a lightweight RFC proportional to blast radius, a named DRI, a deadline, and a recorded decision.",
+      "reversibility": "high",
+      "whenToRevisit": [
+        "RFCs remain open without decisions",
+        "DRIs repeatedly miss affected expertise",
+        "decisions lack implementation follow-through",
+        "the blast radius grows"
+      ],
+      "commonBadReasons": [
+        "everyone needs to agree",
+        "one owner is always faster",
+        "the document proves due diligence",
+        "comments equal participation"
+      ],
+      "antiPatterns": [
+        "RFC without a decider",
+        "DRI without authority",
+        "unbounded comment periods",
+        "decisions announced before consultation starts"
+      ],
+      "goodSignalsForA": [
+        "many consumers carry consequences",
+        "durable rationale matters",
+        "asynchronous expertise must be included"
+      ],
+      "goodSignalsForB": [
+        "scope is bounded",
+        "authority is explicit",
+        "timely integration of input matters"
+      ],
+      "costBearer": {
+        "optionA": [
+          "authors preparing evidence",
+          "reviewers spending attention",
+          "teams waiting for closure"
+        ],
+        "optionB": [
+          "the DRI carrying judgment",
+          "affected groups supplying input",
+          "leaders ensuring authority"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Costs more before the decision and can improve long-term legibility for high-blast-radius choices.",
+        "optionB": "Creates faster closure but needs review discipline to avoid accumulating unseen externalities."
+      },
+      "aiCanHelpWith": [
+        "summarizing comments without dropping objections",
+        "checking the RFC against known constraints",
+        "maintaining a decision and follow-through log"
+      ],
+      "aiCanMakeWorseBy": [
+        "producing long RFCs with little evidence",
+        "turning dissent into an apparently aligned summary"
+      ],
+      "aiFalseConfidence": "A complete-looking RFC and consensus summary can obscure that no authorized person made the trade-off.",
+      "aiSpecificNotes": "Keep source comments, objections, and the human decision owner visible when AI assists synthesis.",
+      "oftenLeadsToFailureModes": [
+        "consensus-trap",
+        "decision-diffusion",
+        "stakeholder-capture"
+      ],
+      "adjacentDecisions": [
+        "team-autonomy-boundaries",
+        "strong-ownership-vs-shared-ownership",
+        "documentation-first-vs-tacit-coordination"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "documentation-first-vs-tacit-coordination",
+          "distinction": "Documentation vs tacit coordination governs how knowledge is preserved; RFC vs DRI governs participation and authority in a specific decision."
+        }
+      ],
+      "relatedRedFlags": [
+        "nobody-can-name-who-owns-a-key-decision",
+        "proposals-get-softer-over-time",
+        "no-pushback-in-planning-sessions"
+      ],
+      "relatedPlaybooks": [
+        "make-decisions-with-a-dri",
+        "run-decision-records-with-trade-offs",
+        "record-open-objections"
+      ],
+      "frequency": "common",
+      "severityIfWrong": "medium-high",
+      "audiences": [
+        "technical leads",
+        "engineering leaders",
+        "product leaders",
+        "software architects"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "tdd-vs-test-after",
+      "title": "TDD vs Test-After",
+      "decisionQuestion": "Should automated tests drive implementation in short red-green-refactor loops or be added after behavior has been implemented?",
+      "category": "quality-delivery",
+      "summary": "Usually a feedback-and-design technique decision, not a choice between testing and not testing.",
+      "decisionHeuristic": "Use TDD when examples can clarify behavior and interface design before implementation; use test-after deliberately for exploratory, legacy, or integration-heavy work, while still requiring credible regression evidence before completion.",
+      "whatThisIsReallyAbout": "When executable feedback enters the design loop and how the team proves that tests can detect the intended failure.",
+      "notActuallyAbout": "Whether every test must be a unit test or whether coverage should reach a particular percentage.",
+      "whyItFeelsHard": "TDD can improve feedback and interface thinking but becomes mechanical when behavior is unclear; test-after preserves exploration but can make difficult code expensive to test retroactively.",
+      "optionA": {
+        "name": "Test-driven development",
+        "bestWhen": [
+          "behavior can be expressed through small examples",
+          "fast deterministic feedback is available",
+          "interface design benefits from outside-in use",
+          "the team will preserve the refactor step"
+        ],
+        "strengths": [
+          "proves the test fails before implementation",
+          "creates short feedback loops",
+          "encourages testable interfaces"
+        ],
+        "costs": [
+          "requires skill in test and example selection",
+          "can slow uncertain exploratory work",
+          "can overuse mocks or narrow units"
+        ],
+        "hiddenCosts": [
+          "tests can drive implementation detail instead of behavior",
+          "green tests can be mistaken for sufficient system confidence"
+        ],
+        "failureModesWhenMisused": [
+          "test-theater",
+          "abstraction-addiction",
+          "local-optimization"
+        ],
+        "realWorldFits": [
+          "business rules",
+          "algorithmic behavior",
+          "incremental feature work with fast tests"
+        ]
+      },
+      "optionB": {
+        "name": "Test-after development",
+        "bestWhen": [
+          "the work is exploratory",
+          "legacy behavior must first be characterized",
+          "feedback depends on a real integration environment",
+          "implementation understanding must precede stable examples"
+        ],
+        "strengths": [
+          "supports rapid exploration",
+          "allows tests to target observed behavior",
+          "can fit integration-first constraints"
+        ],
+        "costs": [
+          "testability problems appear late",
+          "tests may mirror implementation",
+          "failure observation can be skipped"
+        ],
+        "hiddenCosts": [
+          "deadline pressure can turn test-after into no meaningful tests",
+          "passing tests may never have been seen to catch the defect"
+        ],
+        "failureModesWhenMisused": [
+          "test-theater",
+          "weak-evaluation-discipline",
+          "long-tail-release"
+        ],
+        "realWorldFits": [
+          "spikes later discarded",
+          "legacy characterization",
+          "hardware or external-system integration"
+        ]
+      },
+      "keyFactors": [
+        "behavior clarity",
+        "feedback speed",
+        "test seam quality",
+        "exploration level",
+        "integration constraints",
+        "team skill"
+      ],
+      "questionsToAsk": [
+        "Can the next behavior be expressed as an observable example?",
+        "Will we see the test fail for the expected reason?",
+        "Is the test coupled to behavior or implementation?",
+        "What integration evidence is still required?",
+        "When does exploratory code become production code?"
+      ],
+      "evidenceNeeded": [
+        "test feedback time",
+        "defect and regression history",
+        "mutation or fault-detection evidence where useful",
+        "test-maintenance cost",
+        "examples of design friction"
+      ],
+      "defaultBias": "Use test-first for stable behavior in small steps, but choose the technique by feedback quality rather than doctrine; no production path is complete without credible automated and integration evidence.",
+      "reversibility": "high",
+      "whenToRevisit": [
+        "tests are brittle or mirror implementation",
+        "feedback becomes too slow for small loops",
+        "exploratory code is moving to production",
+        "defects escape despite high coverage"
+      ],
+      "commonBadReasons": [
+        "TDD guarantees good design",
+        "test-after is always faster",
+        "AI can generate tests later",
+        "coverage proves quality"
+      ],
+      "antiPatterns": [
+        "skipping refactoring",
+        "writing a passing test first and assuming it is useful",
+        "mocking every collaborator",
+        "leaving exploratory code uncharacterized"
+      ],
+      "goodSignalsForA": [
+        "behavior is exampleable",
+        "tests run quickly",
+        "the next interface decision is still open"
+      ],
+      "goodSignalsForB": [
+        "the code is a disposable spike",
+        "current behavior must first be discovered",
+        "real integrations dominate the feedback"
+      ],
+      "costBearer": {
+        "optionA": [
+          "developers learning test design",
+          "teams maintaining fast feedback",
+          "designers clarifying behavior"
+        ],
+        "optionB": [
+          "developers retrofitting seams",
+          "testers reconstructing intent",
+          "maintainers handling gaps"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Adds discipline during implementation and pays off when the code changes repeatedly.",
+        "optionB": "Can reduce interruption during discovery but becomes expensive once untested structure hardens."
+      },
+      "aiCanHelpWith": [
+        "suggesting boundary and edge-case examples for human review",
+        "running small red-green-refactor loops",
+        "identifying untested changed behavior"
+      ],
+      "aiCanMakeWorseBy": [
+        "writing tests that merely confirm its implementation",
+        "skipping or faking the failing-test observation",
+        "inflating test count with low-value cases"
+      ],
+      "aiFalseConfidence": "AI-generated tests can produce rapid green feedback without demonstrating that the tests fail for the intended defect or encode the right behavior.",
+      "aiSpecificNotes": "Require observable red-green evidence and human review of intent when the same AI system proposes both implementation and tests.",
+      "oftenLeadsToFailureModes": [
+        "test-theater",
+        "autocomplete-architecture",
+        "weak-evaluation-discipline"
+      ],
+      "adjacentDecisions": [
+        "unit-vs-integration-test-balance",
+        "test-pyramid-vs-heavy-end-to-end",
+        "manual-review-depth-vs-automation-dependence"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "unit-vs-integration-test-balance",
+          "distinction": "TDD vs test-after chooses when tests guide implementation; unit vs integration chooses the boundary and fidelity of those tests."
+        }
+      ],
+      "relatedRedFlags": [
+        "engineers-describe-tests-as-a-formality",
+        "bugs-appear-in-high-coverage-areas",
+        "test-count-is-high-but-confidence-is-low"
+      ],
+      "relatedPlaybooks": [
+        "improve-testability-without-stopping-delivery",
+        "refactor-for-testability",
+        "rebalance-test-strategy"
+      ],
+      "frequency": "very common",
+      "severityIfWrong": "medium-high",
+      "audiences": [
+        "developers",
+        "technical leads",
+        "quality engineers",
+        "engineering managers"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "team-autonomy-boundaries",
+      "title": "Team Autonomy Boundaries",
+      "decisionQuestion": "Which decisions should teams make independently, and which require shared guardrails, consultation, or escalation?",
+      "category": "team-operations",
+      "summary": "Usually a decision-rights design problem, not a choice between autonomous teams and central control.",
+      "decisionHeuristic": "Grant autonomy where a team owns the outcome and externalities are bounded; add the lightest guardrail that controls material cross-team, security, reliability, or regulatory risk.",
+      "whatThisIsReallyAbout": "Aligning local authority with the consequences a team can observe, own, and reverse.",
+      "notActuallyAbout": "Whether leaders trust engineers.",
+      "whyItFeelsHard": "Broad autonomy speeds local decisions but exports hidden costs; tight controls reduce variance but create queues and weaken ownership.",
+      "optionA": {
+        "name": "Broad local autonomy",
+        "bestWhen": [
+          "teams own clear end-to-end outcomes",
+          "decisions are reversible",
+          "externalities are limited",
+          "capability and observability are strong"
+        ],
+        "strengths": [
+          "shortens decision loops",
+          "builds local judgment",
+          "supports ownership close to outcomes"
+        ],
+        "costs": [
+          "creates variation",
+          "requires strong team capability",
+          "can duplicate learning"
+        ],
+        "hiddenCosts": [
+          "cross-team risks may appear late",
+          "autonomy can be claimed without operational accountability"
+        ],
+        "failureModesWhenMisused": [
+          "local-optimization",
+          "ownership-drift",
+          "weak-governance-structures"
+        ],
+        "realWorldFits": [
+          "product experiments",
+          "local implementation choices",
+          "reversible service improvements"
+        ]
+      },
+      "optionB": {
+        "name": "Shared guardrails and escalation",
+        "bestWhen": [
+          "decisions create material cross-team effects",
+          "security, compliance, or reliability constraints are non-negotiable",
+          "reversal is difficult",
+          "specialist review changes outcomes"
+        ],
+        "strengths": [
+          "controls shared risk",
+          "creates consistency where it matters",
+          "makes escalation paths visible"
+        ],
+        "costs": [
+          "adds coordination and lead time",
+          "requires guardrail maintenance",
+          "can weaken local accountability"
+        ],
+        "hiddenCosts": [
+          "every choice can become an approval",
+          "controls may survive after their risk disappears"
+        ],
+        "failureModesWhenMisused": [
+          "consensus-trap",
+          "decision-diffusion",
+          "intake-overload"
+        ],
+        "realWorldFits": [
+          "data protection controls",
+          "public API compatibility",
+          "high-blast-radius infrastructure changes"
+        ]
+      },
+      "keyFactors": [
+        "blast radius",
+        "reversibility",
+        "team capability",
+        "externalities",
+        "regulatory constraints",
+        "feedback speed"
+      ],
+      "questionsToAsk": [
+        "Who bears the consequence if this decision is wrong?",
+        "Can the team observe and reverse it?",
+        "Which minimum constraint controls the shared risk?",
+        "Does consultation change outcomes or only add ceremony?",
+        "When does an exception expire?"
+      ],
+      "evidenceNeeded": [
+        "decision-rights map",
+        "incident and exception history",
+        "approval lead times",
+        "risk classification",
+        "team ownership and capability evidence"
+      ],
+      "defaultBias": "Default reversible local decisions to teams; publish explicit guardrails and escalation for irreversible or shared-risk decisions.",
+      "reversibility": "medium-high",
+      "whenToRevisit": [
+        "approvals become routine bottlenecks",
+        "local choices repeatedly harm other teams",
+        "team capability or ownership changes",
+        "exceptions become the normal path"
+      ],
+      "commonBadReasons": [
+        "autonomy is part of our culture",
+        "architecture must be consistent",
+        "leaders remain accountable for everything",
+        "teams should ask permission when unsure"
+      ],
+      "antiPatterns": [
+        "autonomy without outcome ownership",
+        "guardrails implemented as person-dependent approval",
+        "undocumented exception paths",
+        "central teams accountable for local execution"
+      ],
+      "goodSignalsForA": [
+        "the team owns consequences",
+        "the choice is reversible",
+        "local evidence is better than central context"
+      ],
+      "goodSignalsForB": [
+        "risk crosses team boundaries",
+        "reversal is costly",
+        "a stable control can be automated or made self-service"
+      ],
+      "costBearer": {
+        "optionA": [
+          "teams carrying full ownership",
+          "neighboring teams exposed to variation",
+          "leaders tolerating local difference"
+        ],
+        "optionB": [
+          "control owners maintaining guardrails",
+          "teams paying coordination cost",
+          "reviewers carrying shared-risk judgment"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Builds capability and speed over time when consequences remain observable and owned.",
+        "optionB": "Reduces immediate shared risk but accumulates queues and dependence if controls are not automated or retired."
+      },
+      "aiCanHelpWith": [
+        "classifying decisions by reversibility and blast radius",
+        "checking proposed changes against explicit guardrails",
+        "making exception and approval patterns visible"
+      ],
+      "aiCanMakeWorseBy": [
+        "making teams move faster than their review and operational capability",
+        "encoding vague policy as overly broad automated control"
+      ],
+      "aiFalseConfidence": "Automated policy checks can make a decision look safe even when the important externality was never represented in the rule set.",
+      "aiSpecificNotes": "Use AI and automation for explicit controls, while keeping exception authority and consequence ownership human and visible.",
+      "oftenLeadsToFailureModes": [
+        "local-optimization",
+        "decision-diffusion",
+        "weak-governance-structures"
+      ],
+      "adjacentDecisions": [
+        "local-autonomy-vs-central-governance",
+        "rfc-vs-dri-model",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "local-autonomy-vs-central-governance",
+          "distinction": "Local autonomy vs central governance chooses an organizational operating model; this entry defines concrete decision rights and escalation boundaries."
+        }
+      ],
+      "relatedRedFlags": [
+        "teams-differ-in-critical-behaviors-without-clear-intent",
+        "ownership-and-authority-do-not-match",
+        "nobody-can-name-who-owns-a-key-decision"
+      ],
+      "relatedPlaybooks": [
+        "align-authority-with-accountability",
+        "define-minimum-viable-governance",
+        "reduce-governance-to-controls-that-change-outcomes"
+      ],
+      "frequency": "very common",
+      "severityIfWrong": "high",
+      "audiences": [
+        "engineering leaders",
+        "security leaders",
+        "team leads",
+        "software architects"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "unit-vs-integration-test-balance",
+      "title": "Unit vs Integration Test Balance",
+      "decisionQuestion": "How much confidence should come from fast isolated tests versus tests across real component and system boundaries?",
+      "category": "quality-delivery",
+      "summary": "Usually a feedback-speed versus boundary-fidelity decision, not a fixed percentage or universal pyramid.",
+      "decisionHeuristic": "Put each important risk at the lowest test level that can detect it faithfully, then add integration evidence for contracts, configuration, data, and runtime behavior isolation cannot prove.",
+      "whatThisIsReallyAbout": "Matching test boundaries to failure boundaries while keeping feedback fast enough to use continuously.",
+      "notActuallyAbout": "Maximizing unit-test count or eliminating slower tests.",
+      "whyItFeelsHard": "Unit tests localize failures and run quickly but can validate false assumptions at boundaries; integration tests raise fidelity but are slower, broader, and harder to diagnose.",
+      "optionA": {
+        "name": "Unit-heavy balance",
+        "bestWhen": [
+          "business logic can be isolated meaningfully",
+          "fast feedback is essential",
+          "interfaces are stable and separately contract-tested",
+          "failures localize well"
+        ],
+        "strengths": [
+          "runs quickly",
+          "pinpoints logic failures",
+          "supports design iteration"
+        ],
+        "costs": [
+          "uses substitutes for real dependencies",
+          "can miss wiring and configuration",
+          "requires careful boundary design"
+        ],
+        "hiddenCosts": [
+          "mock expectations may reproduce implementation rather than contracts",
+          "coverage can rise while system confidence stays flat"
+        ],
+        "failureModesWhenMisused": [
+          "test-theater",
+          "interface-contract-neglect",
+          "local-optimization"
+        ],
+        "realWorldFits": [
+          "domain logic",
+          "parsers and transformations",
+          "well-bounded components"
+        ]
+      },
+      "optionB": {
+        "name": "Integration-heavy balance",
+        "bestWhen": [
+          "risk lives at system boundaries",
+          "framework, database, or protocol behavior matters",
+          "real dependencies can be tested deterministically",
+          "contracts change frequently"
+        ],
+        "strengths": [
+          "tests real wiring and behavior",
+          "detects contract and configuration failures",
+          "reduces assumptions about dependencies"
+        ],
+        "costs": [
+          "runs slower",
+          "requires environments and test data",
+          "failures can be harder to localize"
+        ],
+        "hiddenCosts": [
+          "large suites can become flaky and ignored",
+          "few broad tests may block fast design feedback"
+        ],
+        "failureModesWhenMisused": [
+          "test-theater",
+          "weak-operational-discipline",
+          "long-tail-release"
+        ],
+        "realWorldFits": [
+          "database mappings",
+          "service contracts",
+          "framework configuration and migrations"
+        ]
+      },
+      "keyFactors": [
+        "failure location",
+        "feedback time",
+        "dependency realism",
+        "test determinism",
+        "diagnostic quality",
+        "environment cost"
+      ],
+      "questionsToAsk": [
+        "Which real failure can this test catch?",
+        "Which assumption is replaced by a mock or fake?",
+        "Where have defects escaped recently?",
+        "Can boundary behavior be tested through a stable contract?",
+        "How quickly does a failed test identify an owner?"
+      ],
+      "evidenceNeeded": [
+        "escaped-defect taxonomy",
+        "suite duration and flake rate",
+        "failure localization time",
+        "contract-change history",
+        "test maintenance cost"
+      ],
+      "defaultBias": "Build many fast behavior-focused tests and a deliberate set of integration tests around every material boundary; adjust from escaped failures, not ideology.",
+      "reversibility": "high",
+      "whenToRevisit": [
+        "boundary defects escape repeatedly",
+        "the fast suite becomes coupled to implementation",
+        "integration feedback is too slow or flaky",
+        "architecture boundaries change"
+      ],
+      "commonBadReasons": [
+        "the pyramid says most tests must be unit tests",
+        "integration tests catch more",
+        "coverage is below target",
+        "AI makes tests cheap"
+      ],
+      "antiPatterns": [
+        "mocking contracts the team does not control",
+        "using end-to-end tests for every branch",
+        "counting tests instead of risks",
+        "accepting flaky integration tests as normal"
+      ],
+      "goodSignalsForA": [
+        "logic is separable",
+        "feedback must be sub-second or near it",
+        "real boundaries have independent contract coverage"
+      ],
+      "goodSignalsForB": [
+        "configuration and contracts dominate risk",
+        "dependencies can be exercised reliably",
+        "isolated tests have missed real failures"
+      ],
+      "costBearer": {
+        "optionA": [
+          "developers maintaining test seams",
+          "teams validating mocks against contracts",
+          "integrators covering remaining risk"
+        ],
+        "optionB": [
+          "teams operating test environments",
+          "developers waiting for feedback",
+          "maintainers diagnosing broad failures"
+        ]
+      },
+      "timeHorizonNotes": {
+        "optionA": "Optimizes daily change feedback and pays off as logic evolves.",
+        "optionB": "Costs more per run but prevents false confidence where real boundaries dominate system behavior."
+      },
+      "aiCanHelpWith": [
+        "mapping changed code to relevant test layers",
+        "identifying duplicated cases and coverage gaps",
+        "classifying escaped defects by missing boundary evidence"
+      ],
+      "aiCanMakeWorseBy": [
+        "generating large low-value unit suites",
+        "replacing real dependencies with convenient mocks",
+        "adding integration tests without deterministic data and ownership"
+      ],
+      "aiFalseConfidence": "A large generated suite can cover lines and branches while never exercising the contract or configuration that fails in production.",
+      "aiSpecificNotes": "Ask what failure each generated test can detect and preserve a smaller, intentional suite over raw test volume.",
+      "oftenLeadsToFailureModes": [
+        "test-theater",
+        "interface-contract-neglect",
+        "weak-evaluation-discipline"
+      ],
+      "adjacentDecisions": [
+        "tdd-vs-test-after",
+        "test-pyramid-vs-heavy-end-to-end",
+        "ci-gate-strictness-vs-developer-throughput"
+      ],
+      "easilyConfusedWith": [
+        {
+          "decision": "test-pyramid-vs-heavy-end-to-end",
+          "distinction": "The test pyramid decision sets the broad suite shape; this entry focuses specifically on evidence across isolated and real boundaries."
+        }
+      ],
+      "relatedRedFlags": [
+        "bugs-appear-in-high-coverage-areas",
+        "test-count-is-high-but-confidence-is-low",
+        "pipeline-is-slow-and-flaky"
+      ],
+      "relatedPlaybooks": [
+        "rebalance-test-strategy",
+        "improve-testability-without-stopping-delivery",
+        "add-consumer-driven-contract-tests"
+      ],
+      "frequency": "universal",
+      "severityIfWrong": "high",
+      "audiences": [
+        "developers",
+        "quality engineers",
+        "technical leads",
+        "platform engineers"
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

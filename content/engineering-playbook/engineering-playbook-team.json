@@ -1784,6 +1784,231 @@
         "Where does this decision record name responsibility but not authority?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "review-for-understanding-not-approval",
+      "title": "Review for understanding, not approval",
+      "situation": "Code, design, operational, or AI-output review has become a fast approval step, and reviewers cannot reliably explain the behavior or risks they are accepting.",
+      "category": "team",
+      "summary": "Redesign review around a risk-based understanding check: clear author intent, small reviewable units, targeted evidence, explicit uncertainty, and accountable approval.",
+      "goal": "Restore review as a mechanism for finding problems, spreading understanding, and making risk ownership visible.",
+      "useWhen": [
+        "approvals are faster than meaningful comprehension",
+        "generated changes exceed reviewer capacity",
+        "the same defects escape review",
+        "reviewers describe the step as a formality",
+        "large changes receive shallow comments"
+      ],
+      "doNotUseWhen": [
+        "the change is a verified mechanical transformation and the review has an explicitly narrow purpose",
+        "an emergency path is active and retrospective review plus containment is already defined"
+      ],
+      "whyThisMatters": "Approval is only useful when it represents an informed judgment. Understanding-shaped review directs scarce human attention toward intent, failure behavior, structure, and operational consequences.",
+      "whatGoodLooksLike": [
+        "the author can explain intent and evidence without delegating to a generated summary",
+        "review depth matches risk",
+        "critical paths receive explicit human inspection",
+        "reviewers record uncertainty or requested follow-up",
+        "review outcomes include changes, escalations, and learning—not only approvals"
+      ],
+      "inputs": [
+        "recent review samples",
+        "escaped defects and incidents",
+        "review queue and timing data",
+        "change-risk criteria",
+        "automated check coverage",
+        "reviewer and author feedback"
+      ],
+      "rolesInvolved": [
+        "change authors",
+        "reviewers",
+        "technical lead",
+        "engineering manager",
+        "quality or security specialists where risk requires"
+      ],
+      "primaryOwner": "engineering manager or technical lead responsible for review quality",
+      "estimatedTimeHorizon": "one to two weeks to redesign and trial; ongoing calibration",
+      "difficulty": "medium",
+      "prerequisites": [
+        "authority to change review policy and change size",
+        "access to recent review outcomes",
+        "agreement that approval speed is not the sole success measure"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Define what review must understand",
+          "purpose": "Separate human judgment from checks that automation can perform reliably.",
+          "actions": [
+            "list recent failures review should have caught",
+            "identify decisions involving intent, architecture, security, data, or operations",
+            "map automated checks and their limits",
+            "write risk tiers with required human questions"
+          ],
+          "outputs": [
+            "review-risk model",
+            "human-judgment checklist",
+            "automation boundary"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Make the change reviewable",
+          "purpose": "Reduce the amount of context a reviewer must reconstruct at once.",
+          "actions": [
+            "split changes by coherent behavior or decision",
+            "separate mechanical movement from semantic edits",
+            "require authors to state intent, risk, evidence, and rollback",
+            "link generated change to source requirements and tests"
+          ],
+          "outputs": [
+            "reviewable change plan",
+            "author context block",
+            "change decomposition"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Run an understanding check",
+          "purpose": "Test comprehension before approval.",
+          "actions": [
+            "have the reviewer restate intended behavior and main risks",
+            "inspect critical paths and boundaries rather than sampling only easy code",
+            "challenge assumptions with failure examples",
+            "record unknowns that require a specialist or experiment"
+          ],
+          "outputs": [
+            "review findings",
+            "risk and uncertainty record",
+            "specialist escalation if needed"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Close the evidence loop",
+          "purpose": "Make approval depend on proportionate verification and accountable follow-through.",
+          "actions": [
+            "verify tests and checks address named risks",
+            "confirm operational observation and rollback for material changes",
+            "assign follow-up work that cannot block safely",
+            "record why remaining risk is acceptable and who owns it"
+          ],
+          "outputs": [
+            "approval rationale",
+            "verification evidence",
+            "follow-up owners",
+            "residual-risk record"
+          ]
+        },
+        {
+          "step": 5,
+          "title": "Calibrate from outcomes",
+          "purpose": "Improve review using what it catches and what escapes.",
+          "actions": [
+            "sample reviews by risk tier",
+            "track material changes, defects caught, and defects escaped",
+            "review queue and capacity",
+            "remove ceremonial checks and update guidance from incidents"
+          ],
+          "outputs": [
+            "review-quality sample",
+            "capacity findings",
+            "updated review policy",
+            "learning log"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "What requires human judgment for this risk tier?",
+        "Is the change small enough to understand?",
+        "Which uncertainty needs a specialist rather than another general approver?",
+        "What evidence supports accepting the residual risk?",
+        "Should volume be reduced or review capacity increased?"
+      ],
+      "commonMistakes": [
+        "adding more approvers",
+        "turning the understanding check into another checkbox",
+        "requiring long author narratives for trivial changes",
+        "trusting generated summaries without inspecting critical paths",
+        "measuring comments or review time as quality"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "reviewers repeat the summary but cannot explain behavior",
+        "every risk tier uses the same checklist",
+        "change size remains too large",
+        "approvals stay near automatic",
+        "authors treat review as transferred accountability"
+      ],
+      "artifactsToProduce": [
+        "review-risk model",
+        "human-judgment checklist",
+        "author context block",
+        "risk and uncertainty record",
+        "approval rationale",
+        "review-quality learning log"
+      ],
+      "successSignals": [
+        "reviewers can explain critical behavior and risk",
+        "material defects and structural issues are caught earlier",
+        "generated changes receive explicit authorship accountability",
+        "review load fits available attention",
+        "ceremonial checks are automated or removed"
+      ],
+      "followUpActions": [
+        "update risk tiers after incidents",
+        "train reviewers through paired reviews",
+        "reduce recurring change-size and ownership problems",
+        "review what automation still cannot judge"
+      ],
+      "metricsOrSignals": [
+        "material findings by risk tier",
+        "escaped defects linked to review gaps",
+        "change size",
+        "review queue age",
+        "rework after review",
+        "percentage of reviews requiring follow-up or escalation"
+      ],
+      "aiCanHelpWith": [
+        "navigating large diffs and identifying changed boundaries",
+        "checking consistency against explicit local rules",
+        "suggesting failure questions for reviewer judgment",
+        "summarizing exact evidence with links"
+      ],
+      "aiCanMakeWorseBy": [
+        "creating plausible summaries that substitute for comprehension",
+        "increasing change volume beyond attention capacity",
+        "reviewing its own generated implementation and tests as one closed loop"
+      ],
+      "aiSpecificNotes": "AI can focus human attention, but the author and reviewer remain accountable for understanding intent, risk, evidence, and operational consequences.",
+      "relatedFailureModes": [
+        "human-in-the-loop-decay",
+        "synthetic-velocity",
+        "autocomplete-architecture"
+      ],
+      "relatedRedFlags": [
+        "review-becomes-approval-shaped-instead-of-understanding-shaped",
+        "review-is-described-as-a-formality",
+        "prs-are-approved-faster-than-they-are-understood",
+        "generated-code-is-merged-without-deep-review"
+      ],
+      "relatedTechDecisions": [
+        "manual-review-depth-vs-automation-dependence",
+        "where-to-allow-ai-assisted-development",
+        "tdd-vs-test-after"
+      ],
+      "relatedPlaybooks": [
+        "upgrade-code-review-for-ai-assisted-work",
+        "reduce-review-bottlenecks-without-lowering-quality",
+        "improve-testability-without-stopping-delivery"
+      ],
+      "examplePromptsOrQuestions": [
+        "Can the reviewer explain the behavior and highest-risk boundary?",
+        "Which check proves the named failure would be detected?",
+        "What part of this change requires human judgment?",
+        "Which uncertainty remains, and who owns it?"
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

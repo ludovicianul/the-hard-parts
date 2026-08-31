@@ -2175,6 +2175,230 @@
         "What should happen if human review catches fewer issues over time?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "version-prompts-and-evaluations",
+      "title": "Version prompts and evaluations",
+      "situation": "Prompts, model settings, retrieval configuration, tools, or evaluation cases change frequently, and the team cannot reliably reproduce or compare AI behavior across releases.",
+      "category": "ai",
+      "summary": "Treat prompts, AI workflow configuration, and evaluation evidence as linked release artifacts with immutable versions, provenance, and rollback paths.",
+      "goal": "Make every meaningful AI behavior change reproducible, comparable, attributable, and reversible.",
+      "useWhen": [
+        "AI behavior changes without a code deployment",
+        "teams tune prompts in provider consoles",
+        "evaluation results cannot be tied to a release",
+        "a good or bad result cannot be reproduced"
+      ],
+      "doNotUseWhen": [
+        "the work is a disposable local exploration with no retained product claim",
+        "version labels would be added without capturing immutable content and configuration"
+      ],
+      "whyThisMatters": "AI behavior is produced by a configuration bundle, not prompt text alone. Without linked versions, teams cannot diagnose regressions, compare evals fairly, or roll back safely.",
+      "whatGoodLooksLike": [
+        "every production response identifies a deployable configuration version",
+        "prompt and workflow content are immutable per version",
+        "evaluation runs record the exact configuration and case-set version",
+        "release logs include AI behavior changes",
+        "rollback restores the complete compatible bundle"
+      ],
+      "inputs": [
+        "current prompt and workflow sources",
+        "model and provider configuration",
+        "retrieval and tool configuration",
+        "evaluation datasets and graders",
+        "deployment and observability systems"
+      ],
+      "rolesInvolved": [
+        "AI feature owner",
+        "AI or ML engineer",
+        "platform engineer",
+        "quality lead",
+        "domain evaluator",
+        "release owner"
+      ],
+      "primaryOwner": "AI feature owner",
+      "estimatedTimeHorizon": "several days for a basic path; one to three weeks for full release integration",
+      "difficulty": "medium-hard",
+      "prerequisites": [
+        "a named production AI feature owner",
+        "access to runtime configuration and logs",
+        "an evaluation set or plan to create one"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Inventory behavior-shaping artifacts",
+          "purpose": "Define the complete configuration required to reproduce behavior.",
+          "actions": [
+            "list system and user prompts, templates, and examples",
+            "record resolved model identifiers and sampling settings",
+            "include retrieval, tools, routing, policies, and post-processing",
+            "name external dependencies that cannot be frozen"
+          ],
+          "outputs": [
+            "behavior-artifact inventory",
+            "reproducibility boundary",
+            "external-dependency list"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Create immutable configuration versions",
+          "purpose": "Ensure a release can be reconstructed rather than approximately remembered.",
+          "actions": [
+            "store behavior-shaping content in a version-controlled or immutable registry",
+            "assign one configuration version to a compatible bundle",
+            "record authorship, rationale, and approval",
+            "prevent unlogged production edits or capture them automatically"
+          ],
+          "outputs": [
+            "versioned configuration bundle",
+            "change metadata",
+            "production edit controls"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Version evaluation evidence",
+          "purpose": "Make comparisons use known tasks, graders, and criteria.",
+          "actions": [
+            "version cases, task labels, expected behavior, and grading logic",
+            "retain source and provenance for each case",
+            "separate case-set changes from system changes",
+            "record known evaluation limitations"
+          ],
+          "outputs": [
+            "versioned eval set",
+            "grader version",
+            "case provenance",
+            "evaluation limitations"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Link evaluation, deployment, and runtime",
+          "purpose": "Create an auditable chain from tested configuration to served behavior.",
+          "actions": [
+            "run the versioned bundle against the versioned eval",
+            "attach results and approval to the release record",
+            "emit configuration version in runtime traces",
+            "verify the deployed bundle matches the evaluated bundle"
+          ],
+          "outputs": [
+            "release evidence record",
+            "runtime version trace",
+            "deployment verification"
+          ]
+        },
+        {
+          "step": 5,
+          "title": "Rehearse comparison and rollback",
+          "purpose": "Prove the versioning model works during a regression.",
+          "actions": [
+            "replay representative cases on current and previous versions",
+            "roll back the complete bundle in a non-production or controlled environment",
+            "verify dependent indexes, tools, and schemas remain compatible",
+            "document recovery time and exceptions"
+          ],
+          "outputs": [
+            "version comparison",
+            "rollback rehearsal",
+            "compatibility findings",
+            "recovery procedure"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which artifacts materially shape behavior?",
+        "What must be versioned atomically?",
+        "Which provider dependencies cannot be reproduced exactly?",
+        "What evaluation change requires a new baseline?",
+        "How quickly must rollback complete?"
+      ],
+      "commonMistakes": [
+        "versioning prompt text but not model or retrieval configuration",
+        "using mutable model aliases as versions",
+        "overwriting evaluation cases",
+        "evaluating one bundle and deploying another",
+        "assuming provider console history is a release system"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "teams still save good outputs as screenshots",
+        "runtime logs cannot identify configuration",
+        "rollback requires manual copying",
+        "eval improvements mix system and case changes",
+        "prompt edits bypass deployment records"
+      ],
+      "artifactsToProduce": [
+        "behavior-artifact inventory",
+        "versioned configuration bundle",
+        "versioned eval set",
+        "release evidence record",
+        "runtime trace field",
+        "rollback procedure"
+      ],
+      "successSignals": [
+        "a past output can be replayed within known provider limits",
+        "every production change appears in deployment history",
+        "eval comparisons identify both system and case versions",
+        "rollback restores a known compatible configuration",
+        "incident responders can identify what changed"
+      ],
+      "followUpActions": [
+        "monitor drift against configuration versions",
+        "add production failures as new versioned eval cases",
+        "audit out-of-band edits",
+        "review retention and privacy requirements for traces"
+      ],
+      "metricsOrSignals": [
+        "percentage of requests with configuration version",
+        "unlogged production change count",
+        "reproduction success rate",
+        "rollback time",
+        "eval-to-deployment mismatch count",
+        "age of evaluation baseline"
+      ],
+      "aiCanHelpWith": [
+        "summarizing semantic differences between prompt versions",
+        "checking configuration manifests for missing dependencies",
+        "clustering regressions by version change",
+        "drafting release notes from immutable diffs"
+      ],
+      "aiCanMakeWorseBy": [
+        "rewriting prompts without preserving exact diffs",
+        "generating misleading semantic summaries that omit consequential wording",
+        "changing eval cases and system behavior in the same optimization loop"
+      ],
+      "aiSpecificNotes": "Do not let AI-generated summaries replace immutable artifacts, exact diffs, or replayable traces.",
+      "relatedFailureModes": [
+        "prompt-ops-chaos",
+        "weak-operational-discipline",
+        "silent-model-drift",
+        "eval-goodhart"
+      ],
+      "relatedRedFlags": [
+        "prompt-changes-are-not-in-the-deployment-log",
+        "nobody-can-reproduce-the-good-version",
+        "model-drift-is-noticed-informally-not-measured"
+      ],
+      "relatedTechDecisions": [
+        "online-vs-batch-evaluation",
+        "prompt-layer-vs-workflow-tooling-layer",
+        "continuous-delivery-vs-milestone-releases"
+      ],
+      "relatedPlaybooks": [
+        "build-a-task-grounded-evaluation-harness",
+        "monitor-model-behavior-in-production",
+        "build-a-practical-rollback-strategy"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which exact artifacts are required to replay this behavior?",
+        "Did the eval set change, the system change, or both?",
+        "Can runtime traces identify the evaluated bundle?",
+        "What cannot be reproduced because the provider controls it?"
+      ],
+      "patternConfidence": "high"
     }
   ]
 }

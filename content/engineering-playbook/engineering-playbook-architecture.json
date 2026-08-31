@@ -1587,6 +1587,672 @@
         "How will we know the hotspot is genuinely safer, not just cleaner-looking?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "validate-internal-platform-demand",
+      "title": "Validate internal platform demand",
+      "situation": "A shared platform, service, framework, or developer capability is being proposed or expanded, but evidence of repeated consumer need and successful adoption is incomplete.",
+      "category": "architecture",
+      "summary": "Validate real consumer tasks, repeated demand, cognitive-load reduction, and willingness to adopt before committing to a platform roadmap.",
+      "goal": "Decide whether a platform investment has enough proven demand and a viable consumer boundary to justify shared ownership.",
+      "useWhen": [
+        "a platform proposal is based mainly on sponsor requests",
+        "several teams appear to duplicate a capability",
+        "an existing platform has weak adoption",
+        "a local solution is being generalized"
+      ],
+      "doNotUseWhen": [
+        "a mandated control has a fixed implementation requirement and no product choice",
+        "the capability has one known consumer and should remain local for now",
+        "the exercise is being used to justify a platform decision already made"
+      ],
+      "whyThisMatters": "An internal platform creates a long-lived product and dependency boundary. Validating demand before scaling avoids turning plausible reuse into mandatory complexity.",
+      "whatGoodLooksLike": [
+        "named teams have recurring tasks the platform can make materially easier",
+        "consumer pain is observed rather than inferred",
+        "the proposed boundary reduces cognitive load",
+        "adoption and support costs are estimated",
+        "a stop or local-ownership decision is acceptable"
+      ],
+      "inputs": [
+        "candidate consumer list",
+        "support and delivery data",
+        "existing workarounds",
+        "platform or capability proposal",
+        "operational and compliance constraints"
+      ],
+      "rolesInvolved": [
+        "platform product manager",
+        "platform engineer",
+        "consumer-team engineers",
+        "engineering leader",
+        "security or operations representative"
+      ],
+      "primaryOwner": "platform product manager or accountable platform lead",
+      "estimatedTimeHorizon": "one to three weeks for an initial demand decision",
+      "difficulty": "medium",
+      "prerequisites": [
+        "access to candidate consumer teams",
+        "permission to recommend no platform investment",
+        "a bounded capability hypothesis"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "State the capability hypothesis",
+          "purpose": "Make the proposed consumer value and boundary falsifiable.",
+          "actions": [
+            "name the consumer task and current burden",
+            "describe what the platform would own and what consumers would still own",
+            "write the expected cognitive-load or lead-time improvement",
+            "list assumptions that would make the platform unnecessary"
+          ],
+          "outputs": [
+            "capability hypothesis",
+            "initial ownership boundary",
+            "assumption list"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Observe real consumer work",
+          "purpose": "Replace sponsor demand and architectural intuition with task evidence.",
+          "actions": [
+            "select at least two meaningfully independent candidate consumers",
+            "walk through how each completes the task today",
+            "record waiting, specialist help, workarounds, risk, and maintenance",
+            "separate shared needs from superficially similar local needs"
+          ],
+          "outputs": [
+            "consumer journey notes",
+            "pain and variation map",
+            "current-cost baseline"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Test the smallest shared path",
+          "purpose": "Learn whether a stable self-service boundary can serve real consumers.",
+          "actions": [
+            "offer the smallest capability that addresses the repeated need",
+            "have a consumer use it without hidden author intervention",
+            "record onboarding, support, and integration effort",
+            "keep consumer-specific exceptions visible"
+          ],
+          "outputs": [
+            "bounded platform trial",
+            "adoption-friction log",
+            "support-effort record"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Compare ownership options",
+          "purpose": "Evaluate the platform against credible local and enabling alternatives.",
+          "actions": [
+            "compare platform ownership with team-owned components and time-bounded enablement",
+            "estimate platform operating and support cost",
+            "identify reliability, security, and dependency consequences",
+            "test whether the platform actually reduces consumer cognitive load"
+          ],
+          "outputs": [
+            "ownership-options comparison",
+            "cost and risk model",
+            "recommended boundary"
+          ]
+        },
+        {
+          "step": 5,
+          "title": "Make an evidence-gated decision",
+          "purpose": "Commit only to investment proportional to proven adoption.",
+          "actions": [
+            "name active consumers and successful tasks",
+            "define adoption, task-success, reliability, and support measures",
+            "set the next evidence threshold and review date",
+            "record a build, narrow, defer, or stop decision"
+          ],
+          "outputs": [
+            "platform demand decision",
+            "adoption measures",
+            "next evidence gate",
+            "retirement or stop condition"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Are there at least two independent consumers with a materially similar need?",
+        "Does the shared path reduce cognitive load after integration and support are counted?",
+        "Can consumers succeed without a platform-team ticket?",
+        "Is a platform team better than local ownership or temporary enablement?"
+      ],
+      "commonMistakes": [
+        "interviewing only sponsors or managers",
+        "counting stated interest as adoption",
+        "building a broad platform before testing one task",
+        "hiding platform-team assistance during the trial",
+        "treating duplicated code as sufficient demand evidence"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "every consumer need is being generalized",
+        "the trial requires custom work for each team",
+        "success is defined as onboarding",
+        "the platform roadmap grows before repeat use",
+        "a stop decision is politically unavailable"
+      ],
+      "artifactsToProduce": [
+        "capability hypothesis",
+        "consumer journey and variation map",
+        "bounded trial",
+        "ownership-options comparison",
+        "platform demand decision",
+        "adoption evidence plan"
+      ],
+      "successSignals": [
+        "independent consumers complete a real task through the shared path",
+        "consumer lead time or cognitive load falls",
+        "support burden is visible and sustainable",
+        "the ownership boundary is understood",
+        "continued investment depends on adoption evidence"
+      ],
+      "followUpActions": [
+        "review adoption by capability, not only by team",
+        "remove or narrow unused features",
+        "revisit ownership when consumer needs diverge",
+        "publish support and escalation boundaries"
+      ],
+      "metricsOrSignals": [
+        "active consumers by capability",
+        "time to first successful use",
+        "consumer lead time",
+        "platform support effort",
+        "self-service completion rate",
+        "workaround and exception rate"
+      ],
+      "aiCanHelpWith": [
+        "clustering support and workaround evidence",
+        "comparing repeated consumer journeys",
+        "drafting a capability hypothesis from observed data",
+        "summarizing adoption friction with source traceability"
+      ],
+      "aiCanMakeWorseBy": [
+        "generating a broad platform implementation before demand is tested",
+        "turning hypothetical use cases into apparent consumer evidence",
+        "hiding variation in a smooth requirements summary"
+      ],
+      "aiSpecificNotes": "Use AI to analyze real consumer evidence, not to simulate consumer demand or manufacture a platform roadmap.",
+      "relatedFailureModes": [
+        "platform-before-product",
+        "promotion-driven-architecture",
+        "abstraction-addiction"
+      ],
+      "relatedRedFlags": [
+        "platform-has-more-features-than-active-users",
+        "consumer-teams-route-around-the-platform",
+        "platform-work-has-no-users-only-sponsors",
+        "reusability-is-discussed-more-than-actual-usage"
+      ],
+      "relatedTechDecisions": [
+        "platform-vs-stream-aligned-teams",
+        "shared-platform-vs-team-owned-components",
+        "platform-first-vs-product-first"
+      ],
+      "relatedPlaybooks": [
+        "wait-for-second-real-consumer",
+        "audit-a-shared-layer-for-accidental-complexity",
+        "reduce-change-fan-out"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which named consumer task repeats across independent teams?",
+        "What work and cognitive load does the platform remove after integration?",
+        "Could a consumer succeed without help from the platform team?",
+        "What evidence would make us stop or keep the capability local?"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "simplify-before-scaling",
+      "title": "Simplify before scaling",
+      "situation": "A team is preparing to scale traffic, teams, features, or AI-assisted delivery around a system whose complexity, ownership, and operational behavior are already difficult to understand.",
+      "category": "architecture",
+      "summary": "Remove unnecessary variation, abstractions, paths, and operational dependencies before multiplying the system's load or organizational surface.",
+      "goal": "Reduce the amount of complexity that scaling will amplify and establish a measured baseline for the complexity that must remain.",
+      "useWhen": [
+        "a scale initiative is triggering new infrastructure or abstractions",
+        "simple changes touch many layers",
+        "the system has multiple overlapping paths",
+        "capacity concerns are based mainly on forecasts",
+        "AI-generated change volume is rising"
+      ],
+      "doNotUseWhen": [
+        "measured capacity is already near a hard limit and immediate mitigation is required",
+        "simplification would delay a safety-critical fix",
+        "the exercise is a disguised rewrite without bounded targets"
+      ],
+      "whyThisMatters": "Scaling multiplies existing coordination, failure, and maintenance costs. Removing avoidable complexity first often improves capacity while making the remaining scaling work safer and easier to measure.",
+      "whatGoodLooksLike": [
+        "the scale target and bottleneck are measured",
+        "unused paths and options are removed",
+        "ownership and change boundaries are clearer",
+        "the baseline becomes simpler to load-test and operate",
+        "new scaling mechanisms address a demonstrated constraint"
+      ],
+      "inputs": [
+        "traffic and workload profile",
+        "architecture and dependency map",
+        "change and incident history",
+        "feature and configuration usage",
+        "capacity and latency measurements"
+      ],
+      "rolesInvolved": [
+        "technical lead",
+        "service owner",
+        "platform or operations engineer",
+        "product manager",
+        "developers familiar with hotspots"
+      ],
+      "primaryOwner": "service or system owner",
+      "estimatedTimeHorizon": "one to four weeks for a bounded simplification pass",
+      "difficulty": "medium-hard",
+      "prerequisites": [
+        "a measurable scale target",
+        "access to runtime and usage evidence",
+        "authority to remove or consolidate low-value paths"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Define the scale claim",
+          "purpose": "Separate a measured constraint from generalized fear about future growth.",
+          "actions": [
+            "state expected workload, time horizon, and service objective",
+            "measure the current limit and safety margin",
+            "identify the first observed or modeled bottleneck",
+            "record assumptions and confidence"
+          ],
+          "outputs": [
+            "scale target",
+            "capacity baseline",
+            "bottleneck hypothesis",
+            "assumption log"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Map complexity around the bottleneck",
+          "purpose": "Find what makes the constrained path hard to change, test, and operate.",
+          "actions": [
+            "trace the end-to-end request or work path",
+            "mark duplicate stages, abstractions, configurations, and handoffs",
+            "identify unused or rarely used variation",
+            "connect incidents and change delays to the map"
+          ],
+          "outputs": [
+            "change and runtime map",
+            "complexity inventory",
+            "incident and delay overlays"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Remove before adding",
+          "purpose": "Improve the baseline without introducing another scaling layer.",
+          "actions": [
+            "retire unused paths and configuration",
+            "collapse abstractions that no longer protect real variation",
+            "eliminate duplicate work and unnecessary serialization",
+            "make ownership and operational limits explicit"
+          ],
+          "outputs": [
+            "simplification changes",
+            "retirement record",
+            "updated ownership boundary"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Measure the new baseline",
+          "purpose": "Verify which constraints simplification changed and which remain real.",
+          "actions": [
+            "repeat representative load and failure tests",
+            "compare latency, throughput, resource cost, and operability",
+            "check change lead time and diagnostic quality",
+            "retain results that contradict the original hypothesis"
+          ],
+          "outputs": [
+            "before-and-after measurements",
+            "remaining constraint list",
+            "updated risk assessment"
+          ]
+        },
+        {
+          "step": 5,
+          "title": "Add the smallest justified scaling mechanism",
+          "purpose": "Tie any new distribution, caching, queueing, or platform work to the remaining constraint.",
+          "actions": [
+            "compare simple capacity, optimization, and architectural options",
+            "select the lowest-complexity option that meets the target",
+            "define rollback and observation",
+            "set a revisit threshold instead of speculative headroom"
+          ],
+          "outputs": [
+            "scaling decision",
+            "rollout and rollback plan",
+            "capacity threshold",
+            "monitoring plan"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Is the bottleneck measured or forecast?",
+        "Which complexity is necessary for current product behavior?",
+        "Can capacity be improved by removal or straightforward optimization?",
+        "What is the simplest mechanism that meets the target with margin?"
+      ],
+      "commonMistakes": [
+        "starting with a target architecture",
+        "removing only code while leaving options and ownership intact",
+        "optimizing a non-critical path",
+        "using average load instead of representative peaks and failure conditions",
+        "keeping every old path as fallback"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the architecture diagram gains more components",
+        "no behavior or path is removed",
+        "the scale target changes to justify the preferred solution",
+        "load tests use unrealistic traffic",
+        "operations become harder before capacity evidence improves"
+      ],
+      "artifactsToProduce": [
+        "scale target and baseline",
+        "complexity inventory",
+        "retirement record",
+        "before-and-after measurements",
+        "scaling decision",
+        "rollout and observation plan"
+      ],
+      "successSignals": [
+        "the system has fewer active paths and options",
+        "capacity or latency improves before major architecture change",
+        "remaining bottlenecks are measured",
+        "changes and incidents are easier to localize",
+        "new scaling work has an explicit trigger and owner"
+      ],
+      "followUpActions": [
+        "remove temporary fallback paths",
+        "review capacity at the defined threshold",
+        "track complexity and operational cost of the scaling mechanism",
+        "repeat simplification before the next large scale step"
+      ],
+      "metricsOrSignals": [
+        "p95 and p99 latency",
+        "throughput and saturation",
+        "resource cost per unit of work",
+        "active path and configuration count",
+        "change fan-out",
+        "incident diagnosis time"
+      ],
+      "aiCanHelpWith": [
+        "mapping dependencies and repeated paths",
+        "finding unused configuration and duplicate implementations for review",
+        "analyzing workload and incident traces",
+        "comparing before-and-after behavior"
+      ],
+      "aiCanMakeWorseBy": [
+        "generating a distributed target architecture from generic scale assumptions",
+        "adding abstraction faster than the team can evaluate it",
+        "declaring code unused without runtime and owner evidence"
+      ],
+      "aiSpecificNotes": "Use AI to accelerate evidence collection and bounded removal; keep scale assumptions, retirement decisions, and operational trade-offs accountable to system owners.",
+      "relatedFailureModes": [
+        "premature-scaling",
+        "abstraction-addiction",
+        "local-optimization"
+      ],
+      "relatedRedFlags": [
+        "infrastructure-complexity-exceeds-product-complexity",
+        "load-tests-are-for-traffic-that-has-never-occurred",
+        "simple-work-requires-a-guided-tour"
+      ],
+      "relatedTechDecisions": [
+        "monolith-vs-microservices",
+        "modular-monolith-vs-distributed-services",
+        "framework-vs-library"
+      ],
+      "relatedPlaybooks": [
+        "reduce-change-fan-out",
+        "refactor-a-dangerous-hotspot",
+        "review-service-boundaries"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which measured constraint requires this new component?",
+        "What can we remove before adding capacity mechanisms?",
+        "Which product variation is still used?",
+        "How did simplification change capacity and diagnostic quality?"
+      ],
+      "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-03",
+      "slug": "wait-for-second-real-consumer",
+      "title": "Wait for the second real consumer",
+      "situation": "A useful solution for one team or product is about to be generalized into a shared abstraction, library, service, or platform before another independent consumer has adopted it.",
+      "category": "architecture",
+      "summary": "Keep the first solution locally owned, then use a real second consumer to discover which parts are genuinely shared before extracting them.",
+      "goal": "Avoid speculative reuse while creating evidence for the smallest stable shared capability.",
+      "useWhen": [
+        "a first implementation is being proposed as a company standard",
+        "similar future use cases are expected but not committed",
+        "a shared layer is growing around one product",
+        "AI has made generic extraction unusually cheap"
+      ],
+      "doNotUseWhen": [
+        "an external standard or security control already defines the shared contract",
+        "the first implementation must expose a public compatibility boundary immediately",
+        "waiting would create an unacceptable safety or compliance risk"
+      ],
+      "whyThisMatters": "One consumer reveals one set of needs. A genuinely independent second consumer exposes variation, adoption friction, and ownership costs that design speculation usually misses.",
+      "whatGoodLooksLike": [
+        "the first solution remains easy to change",
+        "the second consumer has a real funded task",
+        "shared and consumer-specific needs are separated from observed work",
+        "extraction happens after both uses are understood",
+        "shared ownership and deprecation are explicit"
+      ],
+      "inputs": [
+        "first implementation and owner",
+        "candidate consumer request",
+        "usage and change history",
+        "support and operational requirements",
+        "proposed shared boundary"
+      ],
+      "rolesInvolved": [
+        "first-consumer engineer",
+        "second-consumer engineer",
+        "technical lead",
+        "product or platform owner",
+        "operations representative"
+      ],
+      "primaryOwner": "owner of the proposed shared capability",
+      "estimatedTimeHorizon": "one delivery cycle through the second consumer's first production use",
+      "difficulty": "medium",
+      "prerequisites": [
+        "a real second consumer with its own outcome",
+        "permission to duplicate temporarily",
+        "a named owner for any extracted capability"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Keep the first use honest",
+          "purpose": "Prevent the initial implementation from pretending to represent unknown variation.",
+          "actions": [
+            "document the first consumer's actual task and constraints",
+            "mark assumptions that may be consumer-specific",
+            "avoid extension points without a current use",
+            "record the cost of operating and changing the solution"
+          ],
+          "outputs": [
+            "first-consumer profile",
+            "assumption list",
+            "local ownership record"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Qualify the second consumer",
+          "purpose": "Ensure demand is independent, real, and valuable enough to test reuse.",
+          "actions": [
+            "confirm the consumer has a funded near-term task",
+            "verify it is not the same team or workflow under a different name",
+            "identify its owner, constraints, and success measure",
+            "agree that the trial may result in no shared abstraction"
+          ],
+          "outputs": [
+            "second-consumer brief",
+            "independence check",
+            "trial success criteria"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Adopt with minimal extraction",
+          "purpose": "Learn from real integration before designing the final shared surface.",
+          "actions": [
+            "start with direct reuse or deliberate duplication where safe",
+            "observe integration and support effort",
+            "record where the first solution does and does not fit",
+            "avoid adding generic options until variation is demonstrated"
+          ],
+          "outputs": [
+            "second-consumer implementation",
+            "fit and variation log",
+            "adoption-cost record"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Separate stable commonality from coincidence",
+          "purpose": "Extract only behavior both consumers need for durable reasons.",
+          "actions": [
+            "compare tasks, change reasons, reliability, and lifecycle",
+            "identify a coherent ownership boundary",
+            "leave consumer-specific policy with consumers",
+            "test whether the shared interface can evolve without lockstep releases"
+          ],
+          "outputs": [
+            "commonality analysis",
+            "proposed shared contract",
+            "consumer-owned variation list"
+          ]
+        },
+        {
+          "step": 5,
+          "title": "Choose share, duplicate, or defer",
+          "purpose": "Make the ownership decision from evidence rather than aversion to duplication.",
+          "actions": [
+            "compare maintenance and coordination costs",
+            "name the shared owner and support model if extracting",
+            "define compatibility and deprecation rules",
+            "record why temporary or permanent duplication may be cheaper"
+          ],
+          "outputs": [
+            "reuse decision",
+            "ownership and support model",
+            "compatibility policy",
+            "revisit trigger"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Is the second consumer independent and committed?",
+        "Which similarities are stable behavior rather than implementation coincidence?",
+        "Does sharing reduce total maintenance after coordination is counted?",
+        "Can the shared owner support both consumers without coupling their delivery?"
+      ],
+      "commonMistakes": [
+        "using a hypothetical second consumer",
+        "forcing the second consumer through the first design",
+        "treating all duplication as debt",
+        "extracting before observing change reasons",
+        "creating shared ownership without funding support"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the second consumer needs many flags or callbacks",
+        "the original authors perform every integration",
+        "the shared API mirrors the first consumer's internal model",
+        "adoption requires lockstep releases",
+        "future consumers dominate the design again"
+      ],
+      "artifactsToProduce": [
+        "consumer profiles",
+        "fit and variation log",
+        "adoption-cost record",
+        "commonality analysis",
+        "reuse decision",
+        "ownership and compatibility model"
+      ],
+      "successSignals": [
+        "the second consumer delivers a real outcome",
+        "shared behavior is supported by observed needs",
+        "consumer-specific variation remains local",
+        "the shared boundary has a named owner",
+        "either extraction or duplication has an explicit economic rationale"
+      ],
+      "followUpActions": [
+        "observe a third consumer without expanding automatically",
+        "track support and coordination cost",
+        "remove speculative extension points",
+        "revisit ownership when change reasons diverge"
+      ],
+      "metricsOrSignals": [
+        "independent active consumers",
+        "time to first successful adoption",
+        "support effort per consumer",
+        "consumer-specific option count",
+        "lockstep release frequency",
+        "change requests by consumer"
+      ],
+      "aiCanHelpWith": [
+        "comparing implementations and change histories",
+        "identifying candidate common behavior",
+        "summarizing integration friction",
+        "estimating the surface introduced by generalization"
+      ],
+      "aiCanMakeWorseBy": [
+        "making speculative generalization almost free to implement",
+        "generating many extension points from hypothetical scenarios",
+        "flattening important consumer differences"
+      ],
+      "aiSpecificNotes": "AI lowers the cost of both duplication and extraction; use real consumer evidence and total ownership cost to decide between them.",
+      "relatedFailureModes": [
+        "abstraction-addiction",
+        "platform-before-product",
+        "promotion-driven-architecture"
+      ],
+      "relatedRedFlags": [
+        "reusability-is-discussed-more-than-actual-usage",
+        "shared-utility-layer-grows-faster-than-products",
+        "platform-has-more-features-than-active-users"
+      ],
+      "relatedTechDecisions": [
+        "generic-solution-vs-case-specific-solution",
+        "shared-platform-vs-team-owned-components",
+        "framework-vs-library"
+      ],
+      "relatedPlaybooks": [
+        "validate-internal-platform-demand",
+        "audit-a-shared-layer-for-accidental-complexity",
+        "simplify-before-scaling"
+      ],
+      "examplePromptsOrQuestions": [
+        "Who is the second independent consumer and what outcome is funded?",
+        "What did real integration teach that the first design could not?",
+        "Which variation belongs with consumers?",
+        "Is temporary duplication cheaper than permanent coordination?"
+      ],
+      "patternConfidence": "high"
     }
   ]
 }
