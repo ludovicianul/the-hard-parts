@@ -18,6 +18,7 @@
       "situation",
       "category",
       "summary",
+      "introduction",
       "goal",
       "useWhen",
       "doNotUseWhen",
@@ -56,6 +57,7 @@
       "situation": "An incident happened and the team needs to learn from it usefully.",
       "category": "operations",
       "summary": "Turn an incident review into a system-learning exercise that explains what happened, why it made sense at the time, what conditions enabled it, and what changes will reduce recurrence.",
+      "introduction": "An incident has ended, and the team needs to understand how its systems and decisions produced the outcome. Starting with blame or a preferred explanation can obscure the conditions responders actually faced. Reconstruct the timeline and use the evidence to choose changes that would make a similar event easier to prevent, detect, or handle.",
       "goal": "Improve the system, operating model, and team judgment after an incident rather than producing blame, theater, or generic action items.",
       "useWhen": [
         "a service incident, degraded release, security event, or serious near-miss occurred",
@@ -252,6 +254,7 @@
       "situation": "A team needs operational guidance that works under pressure.",
       "category": "operations",
       "summary": "Write a runbook for real operational use: quick orientation, clear triggers, diagnostic paths, safe actions, escalation criteria, and links to trustworthy deeper context.",
+      "introduction": "Someone responding to a service problem needs to act safely without already knowing its history or private shortcuts. A list of commands provides little help if the responder cannot tell when they apply or what results mean. Build the runbook around real operational questions so guidance remains usable under uncertainty and time pressure.",
       "goal": "Enable responders to act more safely and consistently during operational work, especially when stress, ambiguity, or unfamiliarity is high.",
       "useWhen": [
         "a service or recurring operational process lacks clear response guidance",
@@ -442,6 +445,7 @@
       "situation": "A team needs credible recovery options when a release or change goes wrong.",
       "category": "operations",
       "summary": "Design rollback as a practical recovery system, not a comforting word: understand what can be reversed, what cannot, how quickly, by whom, and under what evidence thresholds.",
+      "introduction": "A release goes wrong, and the team needs to decide whether it can reverse the change, contain the impact, or recover another way. Code, stored data, and external effects may have different recovery paths. Classify those differences in advance and establish a credible response so incident decisions do not depend on an untested promise to roll back.",
       "goal": "Reduce damage and decision hesitation when a change must be paused, reversed, or contained.",
       "useWhen": [
         "a service or product ships changes that can materially fail in production",
@@ -633,6 +637,7 @@
       "situation": "Operations, incidents, or risky changes depend on a small number of people.",
       "category": "operations",
       "summary": "Make operations less person-fragile by exposing where hero dependence exists, redistributing capability through practice and artifacts, and improving the system conditions that keep creating heroics.",
+      "introduction": "Operations run smoothly because a few experienced people know the hidden steps, dangerous edges, and quickest recovery paths. Their availability is quietly part of the service's reliability model. Make those dependencies visible and transfer usable knowledge and operating capability so routine support and incident response can continue when an expert is absent.",
       "goal": "Ensure operational safety and continuity do not depend on a single expert, rescuer, or informal escalation hub.",
       "useWhen": [
         "on-call or incident response depends heavily on one or two people",
@@ -825,6 +830,7 @@
       "situation": "Alerting is noisy, weak, or not tied to meaningful operational action.",
       "category": "operations",
       "summary": "Design alerts around actionable operational meaning: what is wrong, who should care, how urgent it is, and what first action or investigation path should follow.",
+      "introduction": "The team receives many notifications but still learns about important problems from users or support. Some alerts report conditions without explaining what action is needed, making them easier to ignore over time. Review the existing signals against real operational decisions so an alert can direct attention toward a problem someone can meaningfully investigate or resolve.",
       "goal": "Reduce noisy, low-trust alerting and improve the team’s ability to detect and respond to important issues quickly.",
       "useWhen": [
         "on-call responders ignore, mute, or distrust alerts",
@@ -1013,6 +1019,7 @@
       "situation": "Operational pain is accumulating faster than the team can address it all at once.",
       "category": "operations",
       "summary": "Triage operational debt by identifying recurring pain patterns, ranking them by impact and drag, and choosing what to eliminate, reduce, contain, or deliberately tolerate for now.",
+      "introduction": "Manual fixes, noisy alerts, awkward deployments, and recurring service problems are taking more time than the team can address at once. A long list of complaints makes it difficult to decide where to begin. Group the pain into recognizable patterns and prioritize their consequences so operational improvements can compete honestly with other delivery commitments.",
       "goal": "Turn operational debt from background suffering into an explicit, prioritized reliability and delivery problem.",
       "useWhen": [
         "the team lives with too many known operational rough edges",
@@ -1205,6 +1212,7 @@
       "situation": "Knowledge, ownership, or operational responsibility needs to transfer from one person or team to another.",
       "category": "operations",
       "summary": "Prepare a handover as a transfer of capability and accountability, not just files and meetings. Make sure the receiving side can actually operate, decide, and recover safely.",
+      "introduction": "A service or responsibility is moving to a new person or team, and its documentation appears ready to transfer. The incoming owner still needs the authority, access, and practical knowledge to handle ordinary work and difficult events. Establish what is actually being handed over so acceptance reflects operating capability as well as receipt of information.",
       "goal": "Ensure continuity of operation and ownership when responsibility moves between people or teams.",
       "useWhen": [
         "a service or system is changing owning team",
@@ -1396,6 +1404,7 @@
       "situation": "The team can ship, but does not truly trust what happens when it does.",
       "category": "operations",
       "summary": "Improve release confidence by strengthening the system of evidence, controls, ownership, and recovery around deployment-not by asking people to feel calmer about the same fragile process.",
+      "introduction": "The team deploys successfully, but each release still needs extra coordination, special people, or nervous manual checking. Those habits may be compensating for weak evidence about readiness and recovery. Identify where confidence currently comes from and strengthen the repeatable controls that would make a normal release safe without relying on favorable circumstances.",
       "goal": "Make releases safer, more routine, and less dependent on luck, rituals, or specific people being present.",
       "useWhen": [
         "deployments create unusual anxiety",
@@ -1590,6 +1599,7 @@
       "situation": "A live service exists, but ownership, operating responsibility, decision rights, or maintenance accountability have become unclear.",
       "category": "operations",
       "summary": "Rebuild service ownership around live behavior: who operates it, who can change it, who funds maintenance, and who is accountable when it fails.",
+      "introduction": "A production service remains important after reorganizations or staff changes, but its operating obligations have become unclear. People may agree on a nominal owner while incidents and maintenance still bounce between groups. Inspect how work is actually handled and establish responsibility, authority, and contribution paths that make ownership visible in daily operation.",
       "goal": "Make service ownership observable in incidents, changes, maintenance, and stakeholder communication.",
       "useWhen": [
         "incidents bounce between teams",

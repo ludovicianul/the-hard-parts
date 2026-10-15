@@ -1,6 +1,8 @@
 ---
 import EntryDetailLayout from "@/layouts/EntryDetailLayout.astro";
 import Tag from "@/components/Tag.astro";
+import EntryAiNotes from "@/components/EntryAiNotes.astro";
+import InlineList from "@/components/InlineList.astro";
 import { listEntries } from "@/lib/load";
 import { formatRefCode, partitionRefs } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
@@ -31,10 +33,26 @@ const capItems = (items: readonly string[] | undefined | null): string[] =>
 const pretty = (value: string): string =>
   value.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 
+// Preserve distinct conditions while removing exact repetitions across lists.
+const itemKey = (item: string) => item.trim().replace(/[.!?]+$/, "").toLowerCase();
+const uniqueItems = (...groups: (readonly string[] | undefined)[]): string[] => {
+  const seen = new Set<string>();
+  return capItems(groups.flatMap((items) => items ?? [])).filter((item) => {
+    const key = itemKey(item);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
+const decisionQuestions = uniqueItems(entry.decisionPoints, entry.examplePromptsOrQuestions);
+const completionChecks = uniqueItems(entry.whatGoodLooksLike, entry.successSignals);
+const stepOutputs = new Set(entry.steps.flatMap((step) => step.outputs).map(itemKey));
+const additionalArtifacts = uniqueItems(entry.artifactsToProduce).filter((item) => !stepOutputs.has(itemKey(item)));
+
 const hasSituation = Boolean(entry.useWhen?.length || entry.doNotUseWhen?.length);
 const hasBefore = Boolean(entry.inputs?.length || entry.prerequisites?.length);
 const hasJudgment = Boolean(entry.decisionPoints?.length || entry.examplePromptsOrQuestions?.length || entry.commonMistakes?.length || entry.warningSignsYouAreDoingItWrong?.length);
-const hasOutcomes = Boolean(entry.artifactsToProduce?.length || entry.successSignals?.length || entry.followUpActions?.length || entry.metricsOrSignals?.length);
+const hasOutcomes = Boolean(entry.artifactsToProduce?.length || completionChecks.length || entry.followUpActions?.length || entry.metricsOrSignals?.length);
 const hasAi = Boolean(entry.aiCanHelpWith?.length || entry.aiCanMakeWorseBy?.length || entry.aiSpecificNotes);
 const relationshipGroups = [
   { label: "Related failure modes", refs: entry.relatedFailureModes },
@@ -47,17 +65,16 @@ const relationshipGroups = [
 const sections = [
   { id: "situation", label: "The situation", shown: hasSituation },
   { id: "why", label: "Why this matters", shown: true },
-  { id: "what-good", label: "What good looks like", shown: Boolean(entry.whatGoodLooksLike?.length) },
   { id: "before", label: "Before you start", shown: hasBefore },
   { id: "procedure", label: "The procedure", shown: Boolean(entry.steps?.length) },
-  { id: "judgment", label: "Judgment calls and pitfalls", shown: hasJudgment },
-  { id: "outcomes", label: "Outcomes and signals", shown: hasOutcomes },
+  { id: "judgment", label: "Decisions and pitfalls", shown: hasJudgment },
+  { id: "outcomes", label: "Completion and follow-up", shown: hasOutcomes },
   { id: "ai", label: "AI effects", shown: hasAi },
   { id: "connected", label: "Connected playbooks", shown: relationshipGroups.length > 0 },
 ].filter((section) => section.shown).map((section, index) => ({ ...section, step: String(index + 1).padStart(2, "0") }));
 const numberFor = (id: string) => sections.find((section) => section.id === id)?.step ?? "";
 ---
-<EntryDetailLayout code="EP" title={entry.title} summary={entry.summary} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug} tocItems={sections}>
+<EntryDetailLayout code="EP" title={entry.title} summary={entry.summary} introduction={entry.introduction} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug} tocItems={sections}>
   <Fragment slot="header-stamp">
     {entry.difficulty && <Tag label={`Difficulty ${entry.difficulty}`} variant={difficultyVariant} size="sm" />}
     <Tag label={`Owner ${entry.primaryOwner}`} variant="yellow" size="sm" />
@@ -74,52 +91,60 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
       <div><span>Situation</span><p>{entry.situation}</p></div>
       <div><span>Goal</span><p>{entry.goal}</p></div>
       <div><span>Roles involved</span><p>{entry.rolesInvolved.join(" · ")}</p></div>
-      {entry.doNotUseWhen?.[0] && <div><span>Do not use when</span><p>{capFirst(entry.doNotUseWhen[0])}</p></div>}
     </div>
   </section>
 
-  {hasSituation && <section class="sg-section sg-section--white" id="situation">
-    <header class="sg-section__head"><span>{numberFor("situation")} · Fit</span><h2>The situation</h2></header>
-    <div class="sg-two-grid">{entry.useWhen?.length && <section class="sg-card"><h3>Use when</h3><ul>{capItems(entry.useWhen).map((item) => <li>{item}</li>)}</ul></section>}{entry.doNotUseWhen?.length && <section class="sg-card sg-card--warn"><h3>Do not use when</h3><ul>{capItems(entry.doNotUseWhen).map((item) => <li>{item}</li>)}</ul></section>}</div>
+  {hasSituation && <section class="sg-section" id="situation">
+    <header class="sg-section__head"><span>{numberFor("situation")} · Fit</span><h2>The situation</h2><p>Confirm that the procedure fits the problem and constraints you actually have before investing in its steps.</p></header>
+    <div class="sg-two-grid">{entry.useWhen?.length && <section class="sg-card"><h3>Use when</h3><ul>{capItems(entry.useWhen).map((item) => <li>{item}</li>)}</ul></section>}{entry.doNotUseWhen?.length && <section class="sg-card"><h3>Do not use when</h3><ul>{capItems(entry.doNotUseWhen).map((item) => <li>{item}</li>)}</ul></section>}</div>
   </section>}
 
-  <section class="sg-section" id="why"><header class="sg-section__head"><span>{numberFor("why")} · Purpose</span><h2>Why this matters</h2></header><p class="sg-lede">{capFirst(entry.whyThisMatters)}</p></section>
+  <section class="sg-section" id="why"><header class="sg-section__head"><span>{numberFor("why")} · Purpose</span><h2>Why this matters</h2></header><div class="sg-prose"><p class="sg-lede">{capFirst(entry.whyThisMatters)}</p></div></section>
 
-  {entry.whatGoodLooksLike?.length && <section class="sg-section" id="what-good"><header class="sg-section__head"><span>{numberFor("what-good")} · Quality bar</span><h2>What good looks like</h2></header><ul class="sg-list">{capItems(entry.whatGoodLooksLike).map((item) => <li>{item}</li>)}</ul></section>}
+  {hasBefore && <section class="sg-section" id="before">
+    <header class="sg-section__head"><span>{numberFor("before")} · Preparation</span><h2>Before you start</h2><p>Gather the information the work depends on and resolve the prerequisites that would otherwise block progress partway through.</p></header>
+    <div class="sg-stack">
+      {entry.inputs?.length && <p class="ep-inventory"><strong>Have ready:</strong> <InlineList items={entry.inputs} /></p>}
+      {entry.prerequisites?.length && <section class="sg-card"><h3>Prerequisites</h3><ul>{capItems(entry.prerequisites).map((item) => <li>{item}</li>)}</ul></section>}
+    </div>
+  </section>}
 
-  {hasBefore && <section class="sg-section sg-section--white" id="before"><header class="sg-section__head"><span>{numberFor("before")} · Preparation</span><h2>Before you start</h2></header><div class="sg-two-grid">{entry.inputs?.length && <section class="sg-card"><h3>Inputs</h3><ul>{capItems(entry.inputs).map((item) => <li>{item}</li>)}</ul></section>}{entry.prerequisites?.length && <section class="sg-card"><h3>Prerequisites</h3><ul>{capItems(entry.prerequisites).map((item) => <li>{item}</li>)}</ul></section>}</div></section>}
-
-  {entry.steps?.length && <section class="sg-section ep-procedure-section" id="procedure">
-    <header class="sg-section__head"><span>{numberFor("procedure")} · Procedure</span><h2>The procedure</h2></header>
-    <ul class="ep-procedure">{entry.steps.map((step) => <li>
-      <div class="ep-procedure__number">·</div>
-      <header><h3>{step.title}</h3><p>{capFirst(step.purpose)}</p></header>
-      <section><h4>Actions</h4><ul>{capItems(step.actions).map((item) => <li>{item}</li>)}</ul></section>
-      <section class="ep-procedure__outputs"><h4>Outputs</h4><ul>{capItems(step.outputs).map((item) => <li>{item}</li>)}</ul></section>
-    </li>)}</ul>
+  {entry.steps?.length && <section class="sg-section" id="procedure">
+    <header class="sg-section__head"><span>{numberFor("procedure")} · Procedure</span><h2>The procedure</h2><p>Follow the steps in order, retaining the outputs as evidence of the work. Each purpose statement explains what the step is intended to establish.</p></header>
+    <ol class="ep-procedure" role="list">{entry.steps.map((step) => <li value={step.step}>
+      <span class="ep-procedure__number" aria-hidden="true">{String(step.step).padStart(2, "0")}</span>
+      <div class="ep-procedure__body">
+        <h3>{step.title}</h3>
+        <p class="ep-procedure__purpose">{capFirst(step.purpose)}</p>
+        <ul class="sg-list">{capItems(step.actions).map((item) => <li>{item}</li>)}</ul>
+        <p class="ep-procedure__output"><strong>{step.outputs.length === 1 ? "Output:" : "Outputs:"}</strong> <InlineList items={step.outputs} /></p>
+      </div>
+    </li>)}</ol>
   </section>}
 
   {hasJudgment && <section class="sg-section" id="judgment">
-    <header class="sg-section__head"><span>{numberFor("judgment")} · Judgment</span><h2>Judgment calls and pitfalls</h2></header>
-    <div class="sg-two-grid">
-      {entry.decisionPoints?.length && <section class="sg-card"><h3>Decision points</h3><ul>{capItems(entry.decisionPoints).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.examplePromptsOrQuestions?.length && <section class="sg-card"><h3>Prompts and questions</h3><ul>{capItems(entry.examplePromptsOrQuestions).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.commonMistakes?.length && <section class="sg-card sg-card--warn"><h3>Common mistakes</h3><ul>{capItems(entry.commonMistakes).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.warningSignsYouAreDoingItWrong?.length && <section class="sg-card sg-card--warn"><h3>Warning signs you are doing it wrong</h3><ul>{capItems(entry.warningSignsYouAreDoingItWrong).map((item) => <li>{item}</li>)}</ul></section>}
+    <header class="sg-section__head"><span>{numberFor("judgment")} · Judgment</span><h2>Decisions and pitfalls</h2><p>Resolve these choices with the people who own the work. If the warning signs appear, revisit the approach before continuing.</p></header>
+    <div class="sg-stack">
+      {decisionQuestions.length > 0 && <section class="sg-card"><h3>Questions to resolve</h3><ul>{decisionQuestions.map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.commonMistakes?.length && <section class="sg-card"><h3>Common mistakes</h3><ul>{capItems(entry.commonMistakes).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.warningSignsYouAreDoingItWrong?.length && <section class="sg-card"><h3>Signs to adjust course</h3><ul>{capItems(entry.warningSignsYouAreDoingItWrong).map((item) => <li>{item}</li>)}</ul></section>}
     </div>
   </section>}
 
   {hasOutcomes && <section class="sg-section" id="outcomes">
-    <header class="sg-section__head"><span>{numberFor("outcomes")} · Completion</span><h2>Outcomes and signals</h2></header>
-    <div class="sg-two-grid">
-      {entry.artifactsToProduce?.length && <section class="sg-card"><h3>Artifacts to produce</h3><ul>{capItems(entry.artifactsToProduce).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.successSignals?.length && <section class="sg-card"><h3>Success signals</h3><ul>{capItems(entry.successSignals).map((item) => <li>{item}</li>)}</ul></section>}
+    <header class="sg-section__head"><span>{numberFor("outcomes")} · Completion</span><h2>Completion and follow-up</h2><p>Use these checks to establish whether the work achieved its purpose and what needs continued attention after the procedure ends.</p></header>
+    <div class="sg-stack">
+      <section class="sg-card" id="what-good"><h3>What good looks like</h3><ul>{completionChecks.map((item) => <li>{item}</li>)}</ul></section>
+      {additionalArtifacts.length > 0 && <p class="ep-inventory"><strong>Additional artifacts:</strong> <InlineList items={additionalArtifacts} /></p>}
       {entry.followUpActions?.length && <section class="sg-card"><h3>Follow-up actions</h3><ul>{capItems(entry.followUpActions).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.metricsOrSignals?.length && <section class="sg-card"><h3>Metrics or signals</h3><ul>{capItems(entry.metricsOrSignals).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.metricsOrSignals?.length && <p class="ep-inventory"><strong>Keep measuring:</strong> <InlineList items={entry.metricsOrSignals} /></p>}
     </div>
   </section>}
 
-  {hasAi && <section class="sg-section" id="ai"><header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects this playbook</h2></header><div class="sg-two-grid">{entry.aiCanHelpWith?.length && <section class="sg-card"><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>}{entry.aiCanMakeWorseBy?.length && <section class="sg-card"><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>}</div>{entry.aiSpecificNotes && <dl class="sg-takeaway sg-takeaway--ai"><div><dt>AI synthesis</dt><dd>{capFirst(entry.aiSpecificNotes)}</dd></div></dl>}</section>}
+  {hasAi && <section class="sg-section" id="ai">
+    <header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects this playbook</h2></header>
+    <EntryAiNotes helps={entry.aiCanHelpWith} risks={entry.aiCanMakeWorseBy} synthesis={capFirst(entry.aiSpecificNotes)} />
+  </section>}
 
   {relationshipGroups.length > 0 && <section class="sg-section" id="connected"><header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected playbooks</h2></header><div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>PEND</small></li>)}</ul></section>)}</div></section>}
 
@@ -127,18 +152,30 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
 </EntryDetailLayout>
 
 <style>
-  .ep-procedure-section { background: var(--color-surface); }
-  .ep-procedure { margin: 0; list-style: none; }
-  .ep-procedure > li { display: grid; grid-template-columns: 4rem 1fr 1fr; gap: var(--space-5); padding: var(--space-6) 0; border-top: 3px solid var(--color-frame); }
-  .ep-procedure__number { grid-row: span 2; font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 900; color: var(--accent-current); }
-  .ep-procedure > li > header { grid-column: 2 / -1; }
-  .ep-procedure > li > header h3 { margin: 0; font-size: var(--text-xl); font-weight: 900; }
-  .ep-procedure > li > header p { max-width: 42rem; margin: var(--space-2) 0 0; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-ink-soft); }
-  .ep-procedure > li > section h4 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
-  .ep-procedure > li > section ul { margin-bottom: 0; list-style: none; margin-left: 0; }
-  .ep-procedure > li > section li { position: relative; padding-left: var(--space-5); }
-  .ep-procedure > li > section li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
-  .ep-procedure__outputs h4 { color: var(--color-blue-deep); }
-  .ep-procedure__outputs h4::before { content: "● "; color: var(--color-blue); }
-  @media (max-width: 640px) { .ep-procedure > li { grid-template-columns: 3rem 1fr; } .ep-procedure > li > header, .ep-procedure > li > section { grid-column: 2; } .ep-procedure__number { grid-row: span 3; } }
+  .ep-procedure { margin: 0; padding: 0; list-style: none; }
+  .ep-procedure > li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-rule);
+  }
+  .ep-procedure > li:first-child { border-top: 0; padding-top: 0; }
+  .ep-procedure__number {
+    padding-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent-current-deep);
+  }
+  .ep-procedure__body { min-width: 0; }
+  .ep-procedure h3 { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.35; }
+  .ep-procedure__purpose { margin: var(--space-2) 0 var(--space-4); line-height: 1.7; }
+  .ep-procedure__output { margin: var(--space-4) 0 0; font-size: var(--text-sm); line-height: 1.65; color: var(--color-ink-soft); }
+  .ep-procedure__output strong { font-family: var(--font-sans); font-weight: 700; }
+  .ep-inventory { margin: 0; line-height: 1.7; }
+  .ep-inventory strong { font-family: var(--font-sans); font-size: var(--text-sm); }
+  @media (max-width: 640px) {
+    .ep-procedure > li { grid-template-columns: 1.6rem minmax(0, 1fr); gap: var(--space-3); }
+  }
 </style>

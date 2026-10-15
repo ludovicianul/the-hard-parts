@@ -65,18 +65,10 @@ entries.forEach((e, i) => {
 >
   <header class="nsb-landing-prelude" aria-label="About this catalog">
     <LandingIntroPanel>
-      Each entry in this catalog is a <strong>trade-off</strong>, not a
-      recommendation. Two concrete options are laid out side by side with
-      their real conditions, costs, hidden costs, and the failure modes
-      each invites when misapplied. The grid below groups decisions by the <em>axis</em> of the
-      call (architecture shape, delivery posture, team model, quality
-      bar, AI systems), not by the kind of team making it. Card weight
-      reflects <strong>severity if wrong</strong> on a five-step
-      grayscale ramp: paper at <em>low</em>, near-black at
-      <em>critical</em>.
+      Compare two options against their conditions, costs, and failure modes. Entries are grouped by the kind of decision below.
     </LandingIntroPanel>
 
-    <ReadingGuide>
+    <ReadingGuide weightHint="Darker cards mean greater severity if the decision is wrong.">
       <AttributeLegend
         title="Severity if wrong"
         scale={SEVERITY_SCALE}

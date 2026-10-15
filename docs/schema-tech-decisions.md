@@ -129,6 +129,7 @@ Each Tech Decision entry uses this structure:
   "decisionQuestion": "",
   "category": "",
   "summary": "",
+  "introduction": "",
 
   "decisionHeuristic": "",
   "whatThisIsReallyAbout": "",
@@ -209,6 +210,7 @@ These fields are required for every Tech Decision entry:
 * `decisionQuestion`
 * `category`
 * `summary`
+* `introduction`
 * `optionA`
 * `optionB`
 * `questionsToAsk`
@@ -331,6 +333,18 @@ Example:
 ```json
 "summary": "Usually a team-shape and operational-maturity decision disguised as an architecture ideology debate."
 ```
+
+---
+
+### `introduction`
+
+Required plain-text paragraph, normally 45–80 words, rendered before the
+orientation facts. Establish a recognizable situation, explain the mechanism
+or choice, and make the stakes clear to a reader who is new to the subject.
+Add context beyond the concise `summary`.
+
+Follow the shared authoring contract in
+[`content-schema.md`](content-schema.md#introduction-required-every-catalog-entry).
 
 ---
 

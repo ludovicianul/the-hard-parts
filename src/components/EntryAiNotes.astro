@@ -1,0 +1,23 @@
+---
+import InlineList from "./InlineList.astro";
+
+interface Props {
+  helps?: readonly string[];
+  risks?: readonly string[];
+  falseConfidence?: string;
+  synthesis?: string;
+  helpLabel?: string;
+  riskLabel?: string;
+}
+
+const {
+  helps, risks, falseConfidence, synthesis,
+  helpLabel = "Where AI helps", riskLabel = "Where it adds risk",
+} = Astro.props;
+---
+<div class="sg-prose sg-ai-notes">
+  {synthesis && <p>{synthesis}</p>}
+  {helps?.length && <p><strong>{helpLabel}.</strong> <InlineList items={helps} /></p>}
+  {risks?.length && <p><strong>{riskLabel}.</strong> <InlineList items={risks} /></p>}
+  {falseConfidence && <aside class="sg-callout sg-callout--red"><strong>False confidence</strong><p>{falseConfidence}</p></aside>}
+</div>

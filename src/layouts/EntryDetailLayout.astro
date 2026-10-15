@@ -10,6 +10,7 @@ export interface Props {
   code: CategoryCode;
   title: string;
   summary?: string;
+  introduction: string;
   subcategory?: string;
   description?: string;
   refCode?: string;
@@ -18,7 +19,7 @@ export interface Props {
   tocItems?: SectionItem[];
 }
 
-const { code, title, summary, subcategory, description, refCode, slug, noIndex, tocItems } = Astro.props;
+const { code, title, summary, introduction, subcategory, description, refCode, slug, noIndex, tocItems } = Astro.props;
 const category = categoryByCode(code);
 const accent = code.toLowerCase() as "fm" | "td" | "rf" | "ep";
 const pagePath = slug ? `/${category.route}/${slug}` : `/${category.route}`;
@@ -79,6 +80,9 @@ const structuredData = [
         </div>
       )}
       <div class="fm-stage-body">
+        <section class="sg-introduction" id="introduction" aria-label="Introduction">
+          <div class="sg-prose"><p>{introduction}</p></div>
+        </section>
         <slot />
 
         {/* PEND legend (Fix 11) — persistent sitewide key explaining the

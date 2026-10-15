@@ -18,6 +18,7 @@
       "situation",
       "category",
       "summary",
+      "introduction",
       "goal",
       "useWhen",
       "doNotUseWhen",
@@ -56,6 +57,7 @@
       "situation": "You need to evaluate whether current service boundaries are helping or hurting.",
       "category": "architecture",
       "summary": "Review service boundaries by looking at change patterns, ownership reality, dependency shape, and runtime behavior - not just diagrams or intended architecture.",
+      "introduction": "Teams find that small features cross several services, or that responsibility for important behavior is difficult to locate. Existing boundaries may reflect historical implementation choices more closely than current business ownership. Review what each service owns and how real changes move between them to identify boundaries that create unnecessary coordination or operational risk.",
       "goal": "Determine whether current boundaries are reducing complexity, clarifying ownership, and localizing change, or whether they are creating coupling, coordination cost, and fuzzy responsibility.",
       "useWhen": [
         "simple changes require coordination across too many services or teams",
@@ -256,6 +258,7 @@
       "situation": "Small changes spread across too many files, modules, or teams.",
       "category": "architecture",
       "summary": "Reduce fan-out by finding the responsibilities and contracts that make ordinary changes travel too far, then redesigning for locality of change instead of only tidier structure.",
+      "introduction": "Routine requests require edits across many files, layers, or teams, making even small changes difficult to review and release. That spread may come from scattered rules or dependencies that no longer match the domain. Use real examples to locate the causes and make changes more local without beginning an open-ended redesign.",
       "goal": "Make common changes smaller, safer, and more local by reducing hidden coupling and misplaced logic.",
       "useWhen": [
         "routine changes require edits across many services, layers, or repos",
@@ -445,6 +448,7 @@
       "situation": "A producer and consumer depend on behavior that is currently implicit or informal.",
       "category": "architecture",
       "summary": "Turn accidental behavior into an explicit contract by naming what is guaranteed, what is incidental, who owns compatibility, and how consumers will learn about change.",
+      "introduction": "A producer and consumer depend on each other's behavior, but their agreement exists mainly in code, messages, and incident history. Changes are risky because neither side can state exactly which assumptions must remain compatible. Start with actual consumer dependence and turn it into an owned, inspectable contract that both teams can validate and evolve.",
       "goal": "Reduce integration fragility by moving from assumption-based compatibility to clear, owned contract behavior.",
       "useWhen": [
         "consumers rely on undocumented behavior",
@@ -637,6 +641,7 @@
       "situation": "The system is hard to test, but delivery cannot pause for a large rewrite.",
       "category": "architecture",
       "summary": "Improve testability incrementally by adding seams, isolating side effects, simplifying change hotspots, and rebalancing confidence creation across layers while real work continues.",
+      "introduction": "Ordinary changes need large fixtures, complete environments, or repeated manual checking before the team feels safe. A full redesign would take too long, so the testing difficulty keeps being carried into new work. Tie the worst test pain to concrete design problems and improve those boundaries incrementally while delivery continues.",
       "goal": "Make routine changes safer and cheaper to validate without waiting for a total redesign.",
       "useWhen": [
         "small changes are expensive to test",
@@ -827,6 +832,7 @@
       "situation": "A business rule is duplicated or inconsistently implemented across layers.",
       "category": "architecture",
       "summary": "Choose rule placement by deciding where the authoritative truth belongs, what other layers may mirror or guard, and how the team will prevent behavior drift across boundaries.",
+      "introduction": "A business rule has acquired several implementations across the interface, backend, and data layer. Each copy solves a local need, but changing the rule risks leaving the system with inconsistent behavior. Describe the rule in domain language and establish its authoritative home, then make any supporting copies and their obligations explicit.",
       "goal": "Reduce inconsistency, coordination cost, and ambiguity by giving business rules a clear home and explicit supporting copies where needed.",
       "useWhen": [
         "the same rule exists in UI, API, batch jobs, or database logic differently",
@@ -1018,6 +1024,7 @@
       "situation": "A common/shared layer keeps growing and may be hiding speculative abstraction.",
       "category": "architecture",
       "summary": "Audit the shared layer by testing whether it serves real repeated needs, has clear consumers, and simplifies product work - or whether it has become a prestige dumping ground for abstracted uncertainty.",
+      "introduction": "A shared package has become the default home for logic that might be reused someday. Its dependencies and options grow, while consumers struggle to tell which capabilities they actually need. Map the layer against real usage so the team can identify useful common behavior and reduce abstractions whose ownership costs exceed their demonstrated benefit.",
       "goal": "Separate real leverage from speculative reuse and reduce shared-layer complexity that is costing teams more than it helps them.",
       "useWhen": [
         "common or shared packages keep expanding",
@@ -1211,6 +1218,7 @@
       "situation": "A change is ready to ship, but rollout strategy matters as much as the code itself.",
       "category": "architecture",
       "summary": "Design rollout as a control system: decide how to limit blast radius, observe early effects, pause or reverse safely, and learn from each stage before widening exposure.",
+      "introduction": "A change passes its checks, but releasing it will still expose real users, data, or dependent systems to new behavior. The team needs a plan for limiting that exposure, recognizing trouble, and deciding how to respond. Design those controls alongside the change so deployment is a deliberate operating decision with credible recovery options.",
       "goal": "Reduce the chance that a valid code change becomes a production incident because exposure, detection, or reversal was poorly designed.",
       "useWhen": [
         "a change affects critical workflows or large user populations",
@@ -1403,6 +1411,7 @@
       "situation": "A frequently changing or high-risk code area is slowing delivery and raising risk.",
       "category": "architecture",
       "summary": "Refactor a hotspot by targeting the specific reasons it is dangerous: high churn, poor testability, unclear ownership, or oversized responsibility - and improving it in narrow, repeatable steps.",
+      "introduction": "A frequently edited part of the codebase causes disproportionate review effort, defects, or concern. People want to clean it up, but a broad refactor could create the same risks they are trying to reduce. Identify the specific sources of danger and improve them in bounded changes whose effects the team can understand and verify.",
       "goal": "Make a risky high-churn area safer to change without turning refactoring into a disguised rewrite.",
       "useWhen": [
         "one file, module, or service keeps appearing in risky changes and incidents",
@@ -1595,6 +1604,7 @@
       "situation": "A shared platform, service, framework, or developer capability is being proposed or expanded, but evidence of repeated consumer need and successful adoption is incomplete.",
       "category": "architecture",
       "summary": "Validate real consumer tasks, repeated demand, cognitive-load reduction, and willingness to adopt before committing to a platform roadmap.",
+      "introduction": "A shared platform is being proposed or expanded on the promise that several teams need the same capability. Their actual workflows, adoption costs, and willingness to depend on a common service are still uncertain. Turn that promise into a testable demand hypothesis before committing a platform team to a product consumers may struggle to use.",
       "goal": "Decide whether a platform investment has enough proven demand and a viable consumer boundary to justify shared ownership.",
       "useWhen": [
         "a platform proposal is based mainly on sponsor requests",
@@ -1817,6 +1827,7 @@
       "situation": "A team is preparing to scale traffic, teams, features, or AI-assisted delivery around a system whose complexity, ownership, and operational behavior are already difficult to understand.",
       "category": "architecture",
       "summary": "Remove unnecessary variation, abstractions, paths, and operational dependencies before multiplying the system's load or organizational surface.",
+      "introduction": "The team expects more traffic, more contributors, or more generated code, while the current system is already difficult to explain and operate. Scaling can multiply the costs of those unclear boundaries and fragile habits. Establish what growth is actually expected and remove unnecessary complexity before making it a larger operational commitment.",
       "goal": "Reduce the amount of complexity that scaling will amplify and establish a measured baseline for the complexity that must remain.",
       "useWhen": [
         "a scale initiative is triggering new infrastructure or abstractions",
@@ -2040,6 +2051,7 @@
       "situation": "A useful solution for one team or product is about to be generalized into a shared abstraction, library, service, or platform before another independent consumer has adopted it.",
       "category": "architecture",
       "summary": "Keep the first solution locally owned, then use a real second consumer to discover which parts are genuinely shared before extracting them.",
+      "introduction": "A useful local solution is about to become a shared library, service, or platform. Its proposed flexibility is based mainly on what future consumers might need. Keep the first use concrete and learn from a second independent adopter before deciding which behavior is stable enough to share and support as a common capability.",
       "goal": "Avoid speculative reuse while creating evidence for the smallest stable shared capability.",
       "useWhen": [
         "a first implementation is being proposed as a company standard",

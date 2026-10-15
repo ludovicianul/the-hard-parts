@@ -1,6 +1,5 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve as pathResolve, basename } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { CategoryCode } from "@/content/schemas/shared";
 import { CATEGORIES } from "./categories";
 
@@ -19,9 +18,7 @@ import { CATEGORIES } from "./categories";
  * Loading is synchronous and build-time only. Safe for Astro static output.
  */
 
-const REPO_ROOT = pathResolve(
-  fileURLToPath(new URL("../../", import.meta.url)),
-);
+const REPO_ROOT = process.cwd();
 const FIELD_NOTES_DIR = pathResolve(REPO_ROOT, "content/field-notes");
 
 export type FieldNoteReference = {

@@ -363,6 +363,32 @@ A good detail page should feel like:
 
 ---
 
+## Reading inside entries
+
+Keep the assertive mastheads, outer frames, section index, and closing bands.
+The body uses a quieter hierarchy so that explanations and actions remain easy to follow.
+
+Every catalog entry begins its body with a short authored introduction before
+the orientation facts. It establishes the situation, mechanism, and stakes in
+plain prose; it does not need another heading or visual treatment. Section
+lead-ins explain the purpose of comparisons, checklists, and procedures where
+that context is needed.
+
+- Use connected prose for definitions, causal explanations, and the failure arc.
+- Use bullets for independent signs, conditions, and checks. Keep one neutral marker style without rules between every item.
+- Number actual playbook steps. Read each step vertically: title, purpose, actions, then a quieter output line.
+- Use parallel columns for direct comparisons. Supporting explanations flow in one reading column.
+- Keep body section headings below masthead scale, in sentence case. Use thin internal rules and ordinary subsection headings.
+- Reserve callouts for a first intervention, a decision stance, or a consequential caution. Supporting AI notes use the same prose rhythm as other explanations.
+- Render short inventories of artifacts, outputs, or metrics inline. Do not turn independent fragments into purported narrative prose.
+- Give repeated information one primary home. Preserve distinct observations and prerequisites even when they look similar.
+- Keep catalog attribute guides expandable with a compact visible card-weight key. Core entry content stays visible.
+
+Reading width belongs to the main entry column. Prose, lists, notes, and procedure steps fill its available width; avoid narrower fixed caps inside that column.
+These treatments are shared across templates; differences should follow the reader's task.
+
+---
+
 ## Category Identity
 
 The four categories should feel related, but not identical.

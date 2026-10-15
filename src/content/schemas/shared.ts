@@ -10,6 +10,9 @@ import { z } from "zod";
  * whether to migrate content or update docs. No invented schema changes here.
  */
 
+/** Reader context before the structured reference: situation, mechanism, stakes. */
+export const EntryIntroductionSchema = z.string().trim().min(1);
+
 export const SlugSchema = z
   .string()
   .min(1)
@@ -121,11 +124,9 @@ export const RelatedRefs = z.object({
 });
 
 /** Top-level `template` block present in every category file. */
-export const TemplateBlock = z
-  .object({
+export const TemplateBlock = z.looseObject({
     fields: z.array(z.string()).optional(),
-  })
-  .passthrough();
+  });
 
 /**
  * Edition / issue identifier present on every entry.

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   EditionSchema,
+  EntryIntroductionSchema,
   FrequencyEnum,
   IssueStatusSchema,
   PatternConfidenceSchema,
@@ -100,14 +101,14 @@ export const TechDecisionEasilyConfusedWithSchema = z
   })
   .strict();
 
-export const TechDecisionEntrySchema = z
-  .object({
+export const TechDecisionEntrySchema = z.looseObject({
     // Identity
     slug: SlugSchema,
     title: z.string().min(1),
     decisionQuestion: z.string().min(1),
     category: z.string().min(1), // validated against category.categories
     summary: z.string().min(1),
+    introduction: EntryIntroductionSchema,
 
     // Framing
     decisionHeuristic: z.string().optional(),
@@ -176,8 +177,7 @@ export const TechDecisionEntrySchema = z
     /* Edition / issue tracking — see shared.ts for full semantics. */
     edition: EditionSchema,
     issueStatus: IssueStatusSchema.optional(),
-  })
-  .passthrough();
+  });
 
 export type TechDecisionEntry = z.infer<typeof TechDecisionEntrySchema>;
 

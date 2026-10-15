@@ -1,105 +1,38 @@
 ---
-/**
- * ReadingGuide — the grid container that holds the 2–4 reading-guide
- * tiles (one `AttributeLegend` plus N `AttributeCard`s) on every
- * category landing page.
- *
- * Extracted from per-category `.xx-landing__attr-row` rules. All four
- * categories share the exact same layout contract:
- *
- *   · 1 column on narrow viewports
- *   · 2 columns at ≥640px
- *   · `--space-4` gap
- *
- * FM, TD, RF fill 4 tiles (2×2); EP fills 2 tiles (single row at
- * desktop). Both fit the same grid without special-casing.
- *
- * Takes a default slot. Renders as a semantic `<ul>` so the tiles
- * are announced as a list by assistive tech.
- */
+import { SEVERITY_SCALE } from "@/lib/attribute-scales";
 
-export interface Props {
-  /** Optional accessible label — defaults to "Reading guide". */
+interface Props {
   ariaLabel?: string;
+  weightScale?: readonly string[];
+  weightHint?: string;
 }
 
-const { ariaLabel = "Reading guide" } = Astro.props;
+const {
+  ariaLabel = "Reading guide",
+  weightScale = SEVERITY_SCALE,
+  weightHint = "Darker cards mean greater severity.",
+} = Astro.props;
 ---
-<details class="nsb-reading-guide-shell" open>
-  <summary class="nsb-reading-guide-summary">
-    <span>How to read this catalog</span>
-    <small>Scales and card-weight key</small>
-  </summary>
-  <ul class="nsb-reading-guide" aria-label={ariaLabel}>
-    <slot />
-  </ul>
-</details>
-
-<script>
-  const readingGuideMedia = window.matchMedia("(max-width: 639px)");
-  const syncReadingGuides = (event: MediaQueryList | MediaQueryListEvent) => {
-    for (const guide of document.querySelectorAll<HTMLDetailsElement>(".nsb-reading-guide-shell")) {
-      guide.open = !event.matches;
-    }
-  };
-  syncReadingGuides(readingGuideMedia);
-  readingGuideMedia.addEventListener("change", syncReadingGuides);
-</script>
+<div class="nsb-reading-guide-shell">
+  <p class="nsb-reading-guide-key">
+    <span class="nsb-reading-guide-swatches" aria-hidden="true">
+      {weightScale.map((level) => <span style={`background: var(--sev-${level})`} />)}
+    </span>
+    <span>{weightHint}</span>
+  </p>
+  <details class="nsb-reading-guide-details">
+    <summary>How to read this catalog</summary>
+    <ul class="nsb-reading-guide" aria-label={ariaLabel}><slot /></ul>
+  </details>
+</div>
 
 <style>
-  .nsb-reading-guide-shell { margin: 0; }
-  .nsb-reading-guide-summary { display: none; }
-  .nsb-reading-guide {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-  }
-  @media (min-width: 640px) {
-    .nsb-reading-guide {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 639px) {
-    .nsb-reading-guide-shell {
-      border: 3px solid var(--color-frame);
-      background: var(--color-surface);
-    }
-    .nsb-reading-guide-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      padding: var(--space-4);
-      cursor: pointer;
-      list-style: none;
-      background: var(--color-frame);
-      color: var(--color-surface);
-      font-family: var(--font-sans);
-      font-size: var(--text-xs);
-      font-weight: 900;
-      letter-spacing: var(--tracking-label);
-      text-transform: uppercase;
-    }
-    .nsb-reading-guide-summary::-webkit-details-marker { display: none; }
-    .nsb-reading-guide-summary small {
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: var(--color-yellow);
-    }
-    .nsb-reading-guide-summary::after {
-      content: "+";
-      flex: 0 0 auto;
-      font-family: var(--font-mono);
-      font-size: var(--text-lg);
-      line-height: 1;
-      color: var(--color-yellow);
-    }
-    .nsb-reading-guide-shell[open] .nsb-reading-guide-summary::after { content: "−"; }
-    .nsb-reading-guide-shell[open] .nsb-reading-guide-summary { border-bottom: 3px solid var(--color-frame); }
-    .nsb-reading-guide { padding: var(--space-4); }
-  }
+  .nsb-reading-guide-shell { display: grid; gap: var(--space-3); }
+  .nsb-reading-guide-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: 0; font-size: var(--text-sm); color: var(--color-ink-soft); }
+  .nsb-reading-guide-swatches { display: inline-flex; border: 1px solid var(--color-rule-strong); }
+  .nsb-reading-guide-swatches > span { width: 1.2rem; height: 0.7rem; }
+  .nsb-reading-guide-details { border-block: 1px solid var(--color-rule); }
+  summary { padding-block: var(--space-3); cursor: pointer; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 700; }
+  .nsb-reading-guide { list-style: none; padding: 0 0 var(--space-4); margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  @media (max-width: 639px) { .nsb-reading-guide { grid-template-columns: 1fr; } }
 </style>

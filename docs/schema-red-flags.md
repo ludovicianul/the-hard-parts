@@ -170,6 +170,7 @@ Each Red Flag entry uses this structure:
   "layer": "",
   "signalType": "",
   "summary": "",
+  "introduction": "",
   "decisionHeuristic": "",
 
   "whatYouNotice": "",
@@ -221,6 +222,7 @@ These fields are required for every Red Flag entry:
 * `layer`
 * `signalType`
 * `summary`
+* `introduction`
 * `whatYouNotice`
 * `whyItMatters`
 * `whatItUsuallyIndicates`
@@ -332,6 +334,18 @@ Example:
 ```json
 "summary": "A team says a system is owned, but responsibility is not visible in routing, decisions, or maintenance. This often signals accountability drift rather than healthy shared ownership."
 ```
+
+---
+
+### `introduction`
+
+Required plain-text paragraph, normally 45–80 words, rendered before the
+orientation facts. Establish a recognizable situation, explain the mechanism
+or choice, and make the stakes clear to a reader who is new to the subject.
+Add context beyond the concise `summary`.
+
+Follow the shared authoring contract in
+[`content-schema.md`](content-schema.md#introduction-required-every-catalog-entry).
 
 ---
 

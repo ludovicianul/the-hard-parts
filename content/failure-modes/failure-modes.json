@@ -19,6 +19,7 @@
       "alternativeNames",
       "category",
       "summary",
+      "introduction",
       "whoNoticesFirst",
       "mistakenFor",
       "severity",
@@ -72,6 +73,7 @@
       ],
       "category": "planning",
       "summary": "A rewrite framed as cleanup becomes a long-running replacement with no stable landing zone.",
+      "introduction": "Your team spends more time working around the existing system than improving it. Starting again promises cleaner code and fewer compromises, but moving real users and behavior into the replacement receives less attention than building it. Scope grows, both systems need maintenance, and the promised clean start becomes another delivery burden.",
       "whoNoticesFirst": [
         "tech lead",
         "architect",
@@ -205,6 +207,7 @@
       ],
       "category": "people",
       "summary": "One person becomes the informal system of record for critical knowledge, decisions, and rescue work.",
+      "introduction": "An experienced colleague always knows which service to restart, who to ask, and how to rescue a difficult release. Their help becomes the normal way work gets done, so fewer people learn those paths for themselves. Delivery gradually depends on that person's availability, and ordinary absence can expose how little knowledge the team actually shares.",
       "whoNoticesFirst": [
         "engineering manager",
         "support lead",
@@ -338,6 +341,7 @@
       ],
       "category": "technical",
       "summary": "The system grows more layers, indirection, and generic structure than current reality actually demands.",
+      "introduction": "A small change takes you through interfaces, factories, adapters, and configuration before you reach the behavior you need to alter. Each layer once promised flexibility, yet the team now spends more effort understanding the framework around its work than doing the work itself. Extra structure becomes a recurring cost paid by every change and every new colleague.",
       "whoNoticesFirst": [
         "staff engineer",
         "new joiner",
@@ -466,6 +470,7 @@
       ],
       "category": "process",
       "summary": "Work tracking becomes performance for stakeholders instead of coordination for delivery.",
+      "introduction": "The board is tidy, tickets move, and status reports arrive on time. Keeping those signals healthy starts consuming more attention than resolving the dependencies and unfinished work behind them. When people learn which updates satisfy a review, the tracking system becomes a poor guide to whether anything useful is getting closer to release.",
       "whoNoticesFirst": [
         "delivery lead",
         "engineering manager",
@@ -596,6 +601,7 @@
       ],
       "category": "leadership",
       "summary": "A date exists socially or politically, but not explicitly enough for the team to manage the trade-offs honestly.",
+      "introduction": "Someone mentions a launch window or makes a promise in a meeting, and the team starts behaving as if a delivery date has been agreed. Nobody has explicitly settled the scope, capacity, or consequences of missing it. The hidden commitment eventually resurfaces as an emergency, after the opportunity to make sensible trade-offs has passed.",
       "whoNoticesFirst": [
         "product manager",
         "engineering manager",
@@ -727,6 +733,7 @@
       ],
       "category": "leadership",
       "summary": "A team's direction gets distorted by one loud stakeholder's agenda at the expense of broader product coherence.",
+      "introduction": "A request from an influential stakeholder bypasses the normal discussion and goes straight to the top of the queue. The team adapts, and soon everyone learns that influence is the quickest way to change the roadmap. Individual requests can sound reasonable while their combined effect leaves the product without a coherent direction.",
       "whoNoticesFirst": [
         "product manager",
         "engineering manager",
@@ -857,6 +864,7 @@
       ],
       "category": "process",
       "summary": "Critical upstream and downstream dependencies exist, but are discovered too late and managed too weakly.",
+      "introduction": "Each team can explain how it will finish its own part of a release, yet nobody can show how those parts become a working whole. Interface assumptions, approvals, and handoffs emerge only when someone is blocked. A collection of plausible local plans turns into a delivery schedule that depends on work nobody has properly coordinated.",
       "whoNoticesFirst": [
         "delivery lead",
         "architect",
@@ -989,6 +997,7 @@
       ],
       "category": "leadership",
       "summary": "One team improves its own metric while creating or worsening bottlenecks in the wider system.",
+      "introduction": "One team clears its queue faster, improves utilization, or closes more tickets, while the next team waits longer or receives harder work. The local dashboard records a success because it does not capture those downstream costs. Improvements keep accumulating in separate departments even as the time needed to deliver a complete outcome gets worse.",
       "whoNoticesFirst": [
         "architect",
         "director",
@@ -1119,6 +1128,7 @@
       ],
       "category": "people",
       "summary": "Decision-making slows or stalls as the team seeks broad agreement that never fully arrives.",
+      "introduction": "A consequential proposal circulates for another round of comments because someone might still disagree. Each revision removes a contested choice, and nobody feels authorized to close the discussion. Agreement becomes harder to reach as responsibility gets less explicit, leaving the team with well-reviewed proposals and very few decisions it can act on.",
       "whoNoticesFirst": [
         "engineering manager",
         "product manager",
@@ -1248,6 +1258,7 @@
       ],
       "category": "leadership",
       "summary": "Teams overvalue what is measurable and systematically underweight what actually matters.",
+      "introduction": "A team is asked to improve a visible number, such as throughput, coverage, or activity. People adapt their work until the number rises, even when the behavior behind it no longer produces the intended benefit. Once the dashboard becomes the main evidence of success, problems outside its measurement can remain invisible for a long time.",
       "whoNoticesFirst": [
         "engineering manager",
         "delivery lead",
@@ -1379,6 +1390,7 @@
       ],
       "category": "technical",
       "summary": "Internal platform investment grows significantly beyond proven user or product need.",
+      "introduction": "Several teams appear to need similar capabilities, so a shared platform looks like an efficient investment. Its roadmap expands before those teams have proved they will adopt and depend on it. The platform starts consuming substantial engineering effort while potential users keep finding simpler ways to meet their immediate needs.",
       "whoNoticesFirst": [
         "architect",
         "product lead",
@@ -1509,6 +1521,7 @@
       ],
       "category": "people",
       "summary": "Responsibility for systems, services, or decisions becomes unclear over time as teams and structures evolve.",
+      "introduction": "A service had a clear owner when it launched, but teams have reorganized and its original authors have moved on. Small changes still happen, so the missing responsibility stays easy to overlook. When an incident or difficult decision arrives, work bounces between groups because nobody has an accepted obligation to carry it through.",
       "whoNoticesFirst": [
         "engineering manager",
         "support lead",
@@ -1639,6 +1652,7 @@
       ],
       "category": "ai",
       "summary": "Output volume rises sharply while true understanding, maintainability, and durable progress do not.",
+      "introduction": "Pull requests, documentation, and prototypes arrive faster after the team adopts better generation tools. Reviewing and understanding that output still takes human attention, and those activities soon fall behind production. The team appears more productive while accumulating work that fewer people can explain, maintain, or confidently change.",
       "whoNoticesFirst": [
         "staff engineer",
         "engineering manager",
@@ -1769,6 +1783,7 @@
       ],
       "category": "ai",
       "summary": "Model behavior changes materially in production before the organization notices or responds effectively.",
+      "introduction": "An AI feature worked well enough at launch, so the team assumes its behavior remains stable. Changes in user requests, source data, prompts, or the provider gradually affect which answers are reliable. Without repeated checks on real tasks, support complaints can become the first clear evidence that the production system has changed.",
       "whoNoticesFirst": [
         "ai engineer",
         "support lead",
@@ -1899,6 +1914,7 @@
       ],
       "category": "ai",
       "summary": "Teams accept AI-suggested structures faster than they understand or own them, embedding design decisions nobody made consciously.",
+      "introduction": "A generated service looks plausible, passes its tests, and becomes the example for the next feature. Its choices about dependencies, boundaries, and error handling spread before anyone explicitly evaluates them. Over time the codebase acquires an architecture through repeated copying, leaving the team responsible for decisions it never consciously made.",
       "whoNoticesFirst": [
         "senior engineer",
         "architect",
@@ -2027,6 +2043,7 @@
       ],
       "category": "ai",
       "summary": "Model selection or evaluation is guided by benchmark performance that does not reflect real production behavior.",
+      "introduction": "A model looks strong in a published ranking, so the team expects similar performance on its own feature. Real requests contain different documents, formats, edge cases, and definitions of success from the benchmark. Choosing on that borrowed evidence can produce a convincing demo while leaving the most important production tasks poorly served.",
       "whoNoticesFirst": [
         "ai engineer",
         "product lead",
@@ -2157,6 +2174,7 @@
       ],
       "category": "ai",
       "summary": "A retrieval-augmented system is built and deployed before source quality, citation reliability, and answer validation are established.",
+      "introduction": "A system searches internal documents and uses the results to generate answers, giving its responses an appearance of authority. The team has not established which sources are current, trustworthy, or appropriate for each question. Fluent explanations and plausible citations can then turn weak source material into confident mistakes that users find difficult to detect.",
       "whoNoticesFirst": [
         "ai engineer",
         "support lead",
@@ -2286,6 +2304,7 @@
       ],
       "category": "ai",
       "summary": "Prompts, model settings, and hidden instructions change without version control, making system behavior unpredictable and undebuggable.",
+      "introduction": "Someone improves an AI response by editing a prompt in a document, console, or configuration file. Other settings change elsewhere, and there is no reliable record linking the complete configuration to what users received. When behavior regresses, the team has to reconstruct a release from memory before it can explain or reverse the change.",
       "whoNoticesFirst": [
         "ai engineer",
         "platform engineer",
@@ -2414,6 +2433,7 @@
       ],
       "category": "technical",
       "summary": "Teams design and build for scale that has not arrived, creating unnecessary complexity before product-market fit is established.",
+      "introduction": "A small product team prepares for heavy traffic by introducing distributed infrastructure, extra services, and sophisticated deployment controls. Maintaining those choices takes time immediately, while their expected benefits depend on growth that is still uncertain. The system becomes harder to change before the team has learned which parts of the product will actually need to scale.",
       "whoNoticesFirst": [
         "architect",
         "staff engineer",
@@ -2545,6 +2565,7 @@
       ],
       "category": "technical",
       "summary": "APIs, events, and data contracts between teams degrade silently as systems evolve without formal contract management.",
+      "introduction": "Two services exchange requests or events based on an understanding formed when their teams first integrated. Each side continues evolving, while assumptions about fields, errors, timing, and compatibility remain informal. A seemingly local change can then break another team's behavior because the shared agreement was never maintained as carefully as either implementation.",
       "whoNoticesFirst": [
         "architect",
         "backend engineer",
@@ -2675,6 +2696,7 @@
       ],
       "category": "people",
       "summary": "A team stops raising risks, pushing back on decisions, or flagging problems - appearing harmonious while actually disengaged.",
+      "introduction": "A team that once challenged plans now accepts them with very little discussion. Previous concerns were repeatedly dismissed or penalized, so people have learned that speaking up costs more than staying quiet. Meetings become easier just as the organization loses access to the risks, doubts, and practical knowledge that could prevent failure.",
       "whoNoticesFirst": [
         "engineering manager",
         "staff engineer",
@@ -2805,6 +2827,7 @@
       ],
       "category": "people",
       "summary": "Technical decisions are made primarily to create visible impact for career advancement rather than product or engineering need.",
+      "introduction": "A technically ambitious project offers a clear story of leadership, scope, and visible impact. Those incentives start shaping the solution before the team has established a corresponding product need. After the project gains attention, its ongoing complexity and maintenance can fall to colleagues who had little influence over the original decision.",
       "whoNoticesFirst": [
         "staff engineer",
         "architect",
@@ -2935,6 +2958,7 @@
       ],
       "category": "technical",
       "summary": "A planned migration starts well but stalls mid-execution, leaving the system permanently split across old and new states.",
+      "introduction": "A team moves part of a system to a new database, framework, or deployment model and plans to finish later. Delivery pressure then sends new work into both versions, making the temporary arrangement increasingly difficult to unwind. The unfinished migration becomes an operating model with duplicated maintenance, unclear boundaries, and no affordable path to completion.",
       "whoNoticesFirst": [
         "staff engineer",
         "architect",
@@ -3066,6 +3090,7 @@
       ],
       "category": "technical",
       "summary": "A team has high coverage numbers and a passing CI pipeline, but tests that do not catch real regressions.",
+      "introduction": "The pipeline is green and coverage meets its target, yet routine changes still cause surprises in production. Many tests execute code without checking the behavior that users or other systems depend on. Because the visible quality signals look healthy, the team can keep investing in tests that add little protection against its actual failures.",
       "whoNoticesFirst": [
         "staff engineer",
         "senior engineer",
@@ -3196,6 +3221,7 @@
       ],
       "category": "people",
       "summary": "User research and discovery activities produce artifacts but do not meaningfully change decisions.",
+      "introduction": "Interviews, workshops, and research reports are part of the delivery process, but the intended solution is already settled. Findings are selected or softened until they support that direction. Discovery continues producing credible artifacts while the team loses the opportunity to learn something that would change what it builds.",
       "whoNoticesFirst": [
         "product lead",
         "UX researcher",
@@ -3325,6 +3351,7 @@
       ],
       "category": "leadership",
       "summary": "A team ships features continuously but never pauses to measure whether any of them worked, prioritizing delivery speed over learning.",
+      "introduction": "A team has become good at releasing features and immediately starting the next one. Nobody returns to establish which changes helped users, which added friction, or which should be removed. As the product grows, engineering and support costs accumulate without a corresponding understanding of what is creating value.",
       "whoNoticesFirst": [
         "product lead",
         "engineering manager",
@@ -3455,6 +3482,7 @@
       ],
       "category": "ai",
       "summary": "Internal evaluation sets become optimization targets rather than honest capability measures, producing models or prompts that score well but behave poorly in production.",
+      "introduction": "A team repeatedly tunes a model or prompt against the same evaluation cases and celebrates each score increase. Eventually the changes begin matching the familiar test set more closely than the wider range of user tasks. The evaluation still looks objective, even as it becomes a weaker predictor of what happens outside the test environment.",
       "whoNoticesFirst": [
         "ai engineer",
         "staff engineer",
@@ -3585,6 +3613,7 @@
       ],
       "category": "ai",
       "summary": "Teams fill context windows maximally with documents, history, and examples without understanding what actually helps, leading to unpredictable behavior, high cost, and debugging nightmares.",
+      "introduction": "When an AI answer disappoints, the team adds another document, example, or piece of conversation history to its input. Old instructions and conflicting material accumulate without a clear account of what each contributes. The larger context costs more to process and makes it harder to trace which information caused a particular answer.",
       "whoNoticesFirst": [
         "ai engineer",
         "platform engineer",
@@ -3714,6 +3743,7 @@
       ],
       "category": "ai",
       "summary": "Human review steps designed to catch AI errors are gradually skipped as volume increases and confidence grows, removing oversight before the risk does.",
+      "introduction": "A review step catches AI mistakes early on, so the team grows comfortable with the system. As volume rises, reviewers inspect less, accept more defaults, and gradually treat approval as routine. The control can still appear in the workflow after meaningful human judgment has largely disappeared from it.",
       "whoNoticesFirst": [
         "ai engineer",
         "operations lead",
@@ -3844,6 +3874,7 @@
       ],
       "category": "leadership",
       "summary": "Scope negotiation processes exist and are followed, but the real scope is never actually reduced - only the formal acknowledgment of it changes.",
+      "introduction": "A team agrees to reduce a release so that a date remains achievable. The removed work stays in conversations, dependencies, or stakeholder expectations, and people continue treating it as part of the commitment. The plan records a scope reduction while the team is still judged against the original promise.",
       "whoNoticesFirst": [
         "delivery lead",
         "engineering manager",
@@ -3973,6 +4004,7 @@
       ],
       "category": "planning",
       "summary": "A release is declared almost ready for weeks or months, with the final 5-10% consuming as much time as the previous 90-95%.",
+      "introduction": "A release has been described as almost ready for several weeks. Integration problems, operational preparation, and small fixes keep revealing additional work that was absent from the completion estimate. The remaining percentage stops being a useful measure, while stakeholders continue planning around a finish line that keeps moving.",
       "whoNoticesFirst": [
         "delivery lead",
         "product manager",
@@ -4100,6 +4132,7 @@
       ],
       "category": "ai",
       "summary": "Evaluation exists, but it is too shallow, stale, or disconnected from real tasks to guide decisions safely.",
+      "introduction": "A few representative examples give the team enough confidence to launch or choose a solution. Those examples then become the standing evidence, even as the feature, its users, and its dependencies change. Decisions continue relying on an evaluation whose coverage and freshness no longer match the claims being made from it.",
       "whoNoticesFirst": [
         "machine learning engineer",
         "product engineer",
@@ -4238,6 +4271,7 @@
       ],
       "category": "leadership",
       "summary": "Governance exists as meetings, forums, or approval paths, but authority, accountability, and escalation are too weak to change outcomes.",
+      "introduction": "An architecture council or steering group meets regularly and discusses the important issues. Its members cannot clearly say who has authority to decide, who owns a risk, or what happens when teams disagree. Problems receive repeated attention without a binding resolution, and delivery teams eventually find their own routes around the forum.",
       "whoNoticesFirst": [
         "engineering manager",
         "staff engineer",
@@ -4376,6 +4410,7 @@
       ],
       "category": "process",
       "summary": "Operational behavior depends on memory, informal habits, and local improvisation instead of repeatable controls.",
+      "introduction": "Early releases succeed with a few manual steps and help from people who remember how everything works. Those habits persist as the system grows, leaving deployment, diagnosis, and recovery dependent on local knowledge. A new owner or an unusual incident exposes how much operating the service still relies on improvisation.",
       "whoNoticesFirst": [
         "on-call engineer",
         "SRE",
@@ -4514,6 +4549,7 @@
       ],
       "category": "leadership",
       "summary": "Priority labels keep escalating until they no longer communicate trade-offs, sequencing, or what will stop.",
+      "introduction": "A real business pressure leads someone to mark work as urgent, and other requests soon receive equally strong labels. The labels stop telling the team what should happen first or which commitment should give way. Actual prioritization moves into interruptions and private negotiations, making delivery harder to predict and defend.",
       "whoNoticesFirst": [
         "delivery lead",
         "engineering manager",
@@ -4651,6 +4687,7 @@
       ],
       "category": "process",
       "summary": "Work enters the system faster than it can be understood, sequenced, completed, or stopped.",
+      "introduction": "Requests keep entering a team's backlog because recording them feels helpful and inexpensive. Understanding, coordinating, and revisiting that demand gradually consumes the capacity needed to finish it. The backlog grows into a set of implied promises, while both the team and its stakeholders lose confidence that acceptance means anything dependable.",
       "whoNoticesFirst": [
         "delivery lead",
         "team lead",
@@ -4789,6 +4826,7 @@
       ],
       "category": "people",
       "summary": "Decisions appear to be made collectively, but no one can name who owned the call or who will absorb the consequences.",
+      "introduction": "Several teams need to agree on a direction, so a decision is described as collectively owned. Comments and meetings produce an apparent conclusion without anyone accepting responsibility for the whole call. When its consequences appear, participants can explain their contributions but cannot identify who should resolve the problems or reconsider the choice.",
       "whoNoticesFirst": [
         "staff engineer",
         "engineering manager",

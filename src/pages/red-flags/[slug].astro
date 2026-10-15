@@ -1,6 +1,8 @@
 ---
 import EntryDetailLayout from "@/layouts/EntryDetailLayout.astro";
 import Tag from "@/components/Tag.astro";
+import EntryAiNotes from "@/components/EntryAiNotes.astro";
+import InlineList from "@/components/InlineList.astro";
 import { listEntries } from "@/lib/load";
 import { formatRefCode, partitionRefs } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
@@ -31,10 +33,8 @@ const capItems = (items: readonly string[] | undefined | null): string[] =>
 const pretty = (value: string): string =>
   value.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 
-const hasIndicates = Boolean(entry.whatItUsuallyIndicates?.length || entry.notNecessarilyAProblemWhen?.length);
-const hasCheckNext = Boolean(entry.whatToCheckNext?.length || entry.diagnosticQuestions?.length);
-const hasUnder = Boolean(entry.leadingIndicators?.length || entry.commonRootCauses?.length || entry.likelyConsequences?.length);
-const hasLookAlikes = Boolean(entry.falseFriends?.length || entry.antiPatterns?.length);
+const hasIndicates = Boolean(entry.whatItUsuallyIndicates?.length || entry.notNecessarilyAProblemWhen?.length || entry.commonRootCauses?.length || entry.falseFriends?.length);
+const hasCheckNext = Boolean(entry.whatToCheckNext?.length || entry.diagnosticQuestions?.length || entry.antiPatterns?.length);
 const hasAi = Boolean(entry.aiAmplifies?.length || entry.aiMasks?.length || entry.aiSpecificNotes);
 const relationshipGroups = [
   { label: "Related failure modes", refs: entry.relatedFailureModes },
@@ -49,10 +49,8 @@ const hasRelated = relationshipGroups.length > 0;
 const sectionSpecs = [
   { id: "signal", label: "The signal", shown: true },
   { id: "indicates", label: "What it indicates", shown: hasIndicates },
-  { id: "why", label: "Why it matters", shown: true },
   { id: "check-next", label: "What to check next", shown: hasCheckNext },
-  { id: "under", label: "Under the signal", shown: hasUnder },
-  { id: "look-alikes", label: "Not what it looks like", shown: hasLookAlikes },
+  { id: "why", label: "If ignored", shown: true },
   { id: "ai", label: "AI effects", shown: hasAi },
   { id: "connected", label: "Connected", shown: hasRelated },
 ];
@@ -62,7 +60,7 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
 <EntryDetailLayout
   code="RF"
   title={entry.title}
-  summary={entry.summary}
+  summary={entry.summary} introduction={entry.introduction}
   subcategory={`${pretty(entry.layer)} · ${pretty(entry.signalType)}`}
   refCode={refCode}
   slug={entry.slug}
@@ -85,61 +83,49 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
       {entry.ownerMostLikelyToNotice?.length && <div><span>First noticed by</span><p>{entry.ownerMostLikelyToNotice.join(" · ")}</p></div>}
       {entry.ownerBestPlacedToAct?.length && <div><span>Best placed to act</span><p>{entry.ownerBestPlacedToAct.join(" · ")}</p></div>}
       {entry.timeHorizon && <div><span>Time horizon</span><p>{entry.timeHorizon}</p></div>}
-      {entry.notNecessarilyAProblemWhen?.[0] && <div><span>Not necessarily a problem when</span><p>{capFirst(entry.notNecessarilyAProblemWhen[0])}</p></div>}
-      {entry.falseFriends?.[0] && <div><span>Common false friend</span><p>{capFirst(entry.falseFriends[0])}</p></div>}
     </div>
   </section>
 
-  <section class="sg-section sg-section--white" id="signal">
-    <header class="sg-section__head"><span>{numberFor("signal")} · Field observation</span><h2>The signal</h2><p>{capFirst(entry.whyItMatters)}</p></header>
-    <blockquote class="rf-signal"><p>{capFirst(entry.whatYouNotice)}</p></blockquote>
-    {entry.exampleSignals?.length && <div class="rf-observed"><h3>Also observed</h3><ul>{capItems(entry.exampleSignals).map((item) => <li>{item}</li>)}</ul></div>}
+  <section class="sg-section" id="signal">
+    <header class="sg-section__head"><span>{numberFor("signal")} · Observation</span><h2>What you notice</h2></header>
+    <div class="sg-stack">
+      <p class="sg-lede">{capFirst(entry.whatYouNotice)}</p>
+      {entry.exampleSignals?.length && <section class="sg-card"><h3>Also observed</h3><ul>{capItems(entry.exampleSignals).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.leadingIndicators?.length && <section class="sg-card"><h3>Earlier signs</h3><ul>{capItems(entry.leadingIndicators).map((item) => <li>{item}</li>)}</ul></section>}
+    </div>
   </section>
 
   {hasIndicates && <section class="sg-section" id="indicates">
-    <header class="sg-section__head"><span>{numberFor("indicates")} · Diagnosis</span><h2>What it usually indicates</h2></header>
-    <div class="sg-two-grid">
-      {entry.whatItUsuallyIndicates?.length && <section class="sg-card"><h3>Likely reading</h3><ul>{capItems(entry.whatItUsuallyIndicates).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.notNecessarilyAProblemWhen?.length && <section class="sg-card sg-card--warn"><h3>Not necessarily a problem when</h3><ul>{capItems(entry.notNecessarilyAProblemWhen).map((item) => <li>{item}</li>)}</ul></section>}
+    <header class="sg-section__head"><span>{numberFor("indicates")} · Interpretation</span><h2>What it may mean</h2><p>Treat these interpretations as hypotheses to investigate. The exceptions and common misreadings help you decide whether the concern fits your situation.</p></header>
+    <div class="sg-stack">
+      {entry.whatItUsuallyIndicates?.length && <ul class="sg-list">{capItems(entry.whatItUsuallyIndicates).map((item) => <li>{item}</li>)}</ul>}
+      {entry.commonRootCauses?.length && <p id="under"><strong>Common causes:</strong> <InlineList items={entry.commonRootCauses} /></p>}
+      {entry.notNecessarilyAProblemWhen?.length && <section class="sg-card"><h3>When this can be reasonable</h3><ul>{capItems(entry.notNecessarilyAProblemWhen).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.falseFriends?.length && <section class="sg-card" id="look-alikes"><h3>Common misreadings</h3><ul>{capItems(entry.falseFriends).map((item) => <li><q>{item}</q></li>)}</ul></section>}
+    </div>
+  </section>}
+
+  {hasCheckNext && <section class="sg-section" id="check-next">
+    <header class="sg-section__head"><span>{numberFor("check-next")} · Investigation</span><h2>What to check next</h2><p>Use these checks to find evidence that supports or weakens the interpretation. Ask the people who do or own the work to explain what the evidence shows.</p></header>
+    <div class="sg-stack">
+      {entry.whatToCheckNext?.length && <ul class="sg-list">{capItems(entry.whatToCheckNext).map((item) => <li>{item}</li>)}</ul>}
+      {entry.diagnosticQuestions?.length && <section class="sg-card"><h3>Questions to ask</h3><ul>{capItems(entry.diagnosticQuestions).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.antiPatterns?.length && <section class="sg-card"><h3>What to avoid when responding</h3><ul>{capItems(entry.antiPatterns).map((item) => <li>{item}</li>)}</ul></section>}
     </div>
   </section>}
 
   <section class="sg-section" id="why">
-    <header class="sg-section__head"><span>{numberFor("why")} · Consequence</span><h2>Why it matters</h2></header>
-    <p class="sg-lede">{capFirst(entry.whyItMatters)}</p>
-    {entry.decisionHeuristic && <dl class="sg-takeaway"><div><dt>Rule of thumb</dt><dd>{capFirst(entry.decisionHeuristic)}</dd></div></dl>}
+    <header class="sg-section__head"><span>{numberFor("why")} · Consequences</span><h2>If ignored</h2></header>
+    <div class="sg-prose">
+      <p>{capFirst(entry.whyItMatters)}</p>
+      {entry.likelyConsequences?.length && <p><strong>Watch for:</strong> <InlineList items={entry.likelyConsequences} /></p>}
+    </div>
+    {entry.decisionHeuristic && <aside class="sg-callout"><strong>Rule of thumb</strong><p>{capFirst(entry.decisionHeuristic)}</p></aside>}
   </section>
-
-  {hasCheckNext && <section class="sg-section sg-section--white" id="check-next">
-    <header class="sg-section__head"><span>{numberFor("check-next")} · Field procedure</span><h2>What to check next</h2></header>
-    {entry.whatToCheckNext?.length && <ul class="rf-procedure">{capItems(entry.whatToCheckNext).map((item) => <li><span>·</span><p>{item}</p></li>)}</ul>}
-    {entry.diagnosticQuestions?.length && <section class="rf-questions"><h3>Questions to ask</h3><ul>{capItems(entry.diagnosticQuestions).map((item) => <li>{item}</li>)}</ul></section>}
-  </section>}
-
-  {hasUnder && <section class="sg-section" id="under">
-    <header class="sg-section__head"><span>{numberFor("under")} · Direction of travel</span><h2>Under the signal</h2></header>
-    <div class="sg-three-grid rf-direction">
-      {entry.leadingIndicators?.length && <section class="sg-card"><h3>← Before</h3><ul>{capItems(entry.leadingIndicators).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.commonRootCauses?.length && <section class="sg-card"><h3>↓ Under</h3><ul>{capItems(entry.commonRootCauses).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.likelyConsequences?.length && <section class="sg-card rf-direction__after"><h3>→ After</h3><ul>{capItems(entry.likelyConsequences).map((item) => <li>{item}</li>)}</ul></section>}
-    </div>
-  </section>}
-
-  {hasLookAlikes && <section class="sg-section" id="look-alikes">
-    <header class="sg-section__head"><span>{numberFor("look-alikes")} · Calibration</span><h2>Not what it looks like</h2></header>
-    <div class="sg-two-grid">
-      {entry.falseFriends?.length && <section class="sg-card"><h3>False friends</h3><ul>{capItems(entry.falseFriends).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.antiPatterns?.length && <section class="sg-card sg-card--warn"><h3>Anti-patterns when responding</h3><ul>{capItems(entry.antiPatterns).map((item) => <li>{item}</li>)}</ul></section>}
-    </div>
-  </section>}
 
   {hasAi && <section class="sg-section" id="ai">
     <header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI changes the signal</h2></header>
-    <div class="sg-two-grid">
-      {entry.aiAmplifies?.length && <section class="sg-card"><h3>AI amplifies</h3><ul>{capItems(entry.aiAmplifies).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.aiMasks?.length && <section class="sg-card"><h3>AI masks</h3><ul>{capItems(entry.aiMasks).map((item) => <li>{item}</li>)}</ul></section>}
-    </div>
-    {entry.aiSpecificNotes && <dl class="sg-takeaway sg-takeaway--ai"><div><dt>AI synthesis</dt><dd>{capFirst(entry.aiSpecificNotes)}</dd></div></dl>}
+    <EntryAiNotes helps={entry.aiAmplifies} risks={entry.aiMasks} synthesis={capFirst(entry.aiSpecificNotes)} helpLabel="What AI amplifies" riskLabel="What AI masks" />
   </section>}
 
   {hasRelated && <section class="sg-section" id="connected">
@@ -149,28 +135,3 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
 
   <footer class="sg-end"><span>{refCode} · End of signal</span><a href="/red-flags">All red flags →</a></footer>
 </EntryDetailLayout>
-
-<style>
-  .rf-signal { margin: 0; padding: var(--space-6) 0; }
-  .rf-signal p { margin: 0; font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.15; font-style: italic; }
-  .rf-observed { margin-top: var(--space-6); }
-  .rf-observed h3, .rf-questions h3 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
-  .rf-observed ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3) var(--space-6); margin: 0; list-style: none; }
-  .rf-observed li { position: relative; padding-left: var(--space-5); }
-  .rf-observed li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
-  .rf-procedure { margin: 0; list-style: none; }
-  .rf-procedure li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--color-rule); }
-  .rf-procedure span { font-family: var(--font-mono); font-size: var(--text-base); font-weight: 900; color: var(--accent-current); }
-  .rf-procedure p { margin: 0; }
-  .rf-questions { margin-top: var(--space-6); }
-  .rf-questions h3 { color: #c48c18; }
-  .rf-questions h3::before { content: "◆ "; color: #c48c18; }
-  .rf-questions ul { margin-bottom: 0; list-style: none; margin-left: 0; }
-  .rf-questions li { position: relative; padding-left: var(--space-5); }
-  .rf-questions li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
-  /* "→ After" is a direction/progression header, not a caution header —
-     the ▲ glyph is reserved for caution/anti-pattern subsection headers
-     (Fix 5). The arrow already in the h3 text ("→ After") carries the
-     direction signal; no extra glyph is added. */
-  @media (max-width: 640px) { .rf-observed ul { grid-template-columns: 1fr; } }
-</style>

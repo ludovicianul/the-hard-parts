@@ -34,7 +34,7 @@ references:
     slug: upgrade-code-review-for-ai-assisted-work
 ---
 
-# Introduction
+## Introduction
 
 There is a sentence I keep hearing in different forms: “AI is making engineers dramatically faster.”
 

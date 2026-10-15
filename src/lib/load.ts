@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { resolve as pathResolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
 import { CATEGORIES, type CategoryDescriptor } from "./categories";
@@ -37,10 +36,10 @@ import {
  * Free deployment.
  */
 
-// Resolve paths relative to the repository root.
-const REPO_ROOT = pathResolve(
-  fileURLToPath(new URL("../../", import.meta.url)),
-);
+// Astro bundles this module into a temporary prerender directory during a
+// production build, so import.meta.url no longer points inside src/lib there.
+// Astro runs its build from the configured project root.
+const REPO_ROOT = process.cwd();
 
 function readJson<T>(relPath: string): T {
   const absPath = pathResolve(REPO_ROOT, relPath);

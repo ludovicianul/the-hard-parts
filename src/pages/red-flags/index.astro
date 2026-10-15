@@ -78,23 +78,21 @@ const prettify = (s: string): string =>
 >
   <header class="nsb-landing-prelude" aria-label="About this reference">
     <LandingIntroPanel>
-      Every entry is a named <strong>signal</strong>, not a diagnosis. The
-      page opens with <em>what you would actually notice</em>, and walks
-      you through <em>what it usually indicates</em> and
-      <em>what to check next</em>. Scanning for a pattern you've
-      half-seen in your own work should land you on the right entry in
-      under a minute.
+      Start with something you have noticed, consider what it may mean, and decide what to inspect next. A signal needs investigation before it becomes a diagnosis.
     </LandingIntroPanel>
 
     {/* Two-axis index — the RF-specific reference chart. Rows link
         down to the layer sections; cells surface distribution without
         inviting click-to-filter interactivity we don't have. */}
+    <details class="nsb-catalog-aid">
+      <summary>Browse by layer and signal type</summary>
     <AxisMatrix
       rowAxis={layers}
       colAxis={signalTypes}
       entries={entries.map((e) => ({ layer: e.layer, signalType: e.signalType }))}
       rowAnchorPrefix="#layer-"
     />
+    </details>
 
     <ReadingGuide>
       <AttributeLegend
@@ -158,3 +156,8 @@ const prettify = (s: string): string =>
     </LandingGroup>
   ))}
 </CategoryLayout>
+
+<style>
+  .nsb-catalog-aid { border-block: 1px solid var(--color-rule); }
+  .nsb-catalog-aid > summary { padding-block: var(--space-3); cursor: pointer; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 700; }
+</style>

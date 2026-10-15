@@ -9,13 +9,9 @@
  *
  * Uses BaseLayout (not CategoryLayout / DetailLayout) because this
  * page has no category accent and no catalog-entry structure.
- * Shared primitives reused: CalloutBand (blue serif synthesis at
- * the close), LabeledList (boxed AI lists) - so the About page
- * reads as part of the same product, not as a separate template.
+ * The body uses the same quiet prose and section rhythm as entries.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import CalloutBand from "@/components/CalloutBand.astro";
-import LabeledList from "@/components/LabeledList.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import CloserMotto from "@/components/CloserMotto.astro";
 import { CATEGORIES, CATEGORY_ORDER } from "@/lib/categories";
@@ -160,109 +156,54 @@ const sections = [
     <section class="nsb-about__section">
       <SectionHeader id="sec-use" step="03" title="How to use it" />
       <p>
-        Two reading modes the design supports equally:
+        <strong>To explore:</strong> open a catalog, scan the titles and
+        summaries, and follow the connected references into adjacent
+        patterns. Darker cards indicate greater severity or difficulty.
       </p>
-      <div class="nsb-two-col nsb-two-col--equal">
-        <LabeledList
-          variant="boxed"
-          label="Browse mode"
-          caption="You are exploring patterns."
-          items={[
-            "Open a category landing page.",
-            "Scan the grid for card weight (darker = more severe / more difficult).",
-            "Open any entry whose title matches something you have seen.",
-            "Follow the Connected-X cross-references into adjacent entries.",
-          ]}
-        />
-        <LabeledList
-          variant="boxed"
-          label="Lookup mode"
-          caption="You arrived with a specific problem."
-          items={[
-            "Use /search or the homepage's \"Pick your way in\" panel to reach the right catalog.",
-            "Use the orientation band to confirm context, impact, ownership, or decision shape.",
-            "Jump directly to the relevant section from the entry map in the masthead.",
-            "Follow connected references when the problem crosses catalog boundaries.",
-          ]}
-        />
-      </div>
+      <p>
+        <strong>To investigate a specific problem:</strong> use
+        <a href="/search">search</a> or pick a catalog from the homepage.
+        Check the entry's context, impact, and ownership, then use the
+        section index to jump to the explanation or action you need.
+      </p>
     </section>
 
-    {/* 04. How entries are structured */}
     <section class="nsb-about__section">
       <SectionHeader id="sec-entries" step="04" title="How entries are structured" />
       <p>
-        Every detail page shares the same outer chassis so a reader
-        can move across categories without relearning the layout:
+        Every entry opens with its name, summary, and reference code
+        (such as FM-05). A compact orientation band establishes the
+        context, impact, ownership, and confidence. The section index
+        stays beside the content on wider screens.
       </p>
-      <ul class="nsb-about__chassis">
-        <li>
-          <strong>Orientation masthead.</strong> Category code, catalog
-          reference number (e.g. <span class="nsb-about__mono">FM-05</span>),
-          title, summary, and a compact map of the sections in that entry.
-        </li>
-        <li>
-          <strong>Metadata facts.</strong> A compact band for the dimensions
-          that change how the entry should be read: severity, frequency,
-          detectability, reversibility, difficulty, ownership, and confidence.
-        </li>
-        <li>
-          <strong>Identity and calibration.</strong> Short fields that establish
-          context, name common misreads, show when the pattern does not apply,
-          and identify who is best placed to notice or act.
-        </li>
-        <li>
-          <strong>Narrative sections.</strong> Category-specific and
-          category-shaped. FM walks the failure arc and closes with
-          notes from practice and recognition boundaries. TD weighs
-          two options in a side-by-side ledger with reversibility
-          and hazard framing. RF moves signal &rarr; diagnostic
-          reading &rarr; inspection, with false friends rendered as
-          quoted misreads. EP walks a numbered procedure where every
-          step carries its purpose, actions, and outputs.
-        </li>
-        <li>
-          <strong>Connected patterns.</strong> A grid of
-          cross-references into the other three catalogs, resolved
-          through the shared catalog reference codes.
-        </li>
-      </ul>
       <p>
-        Category identity appears as the accent rule and section markers.
-        Severity remains a separate grayscale signal. Those two channels
-        stay distinct: color identifies the catalog; weight communicates
-        gravity or difficulty.
+        The body follows the task. Failure Modes explain how a pattern
+        develops and how to respond. Tech Decisions compare options and
+        the evidence needed to choose. Red Flags move from observation
+        to investigation. Playbooks provide numbered steps with a
+        purpose, actions, and expected outputs.
+      </p>
+      <p>
+        Connected references lead into related entries across the four
+        catalogs. Category color identifies the catalog; the grayscale
+        card weight communicates severity or difficulty.
       </p>
     </section>
 
-    {/* 05. How AI is treated */}
     <section class="nsb-about__section">
       <SectionHeader id="sec-ai" step="05" title="How AI is treated" />
       <p>
-        AI shows up as a first-class dimension on almost every detail
-        page. Not because AI is inherently special, but because AI is
-        changing how software work actually goes wrong, and a
-        reference that ignores that would be dishonest.
+        Where AI changes a pattern, the entry explains what it helps
+        with, what it can amplify or hide, and where it creates false
+        confidence. These observations sit alongside the engineering
+        judgment needed to act on them.
       </p>
       <p>
-        Every entry that has an AI dimension renders the same section:
-        two boxed lists (&ldquo;AI can help with&rdquo; /
-        &ldquo;AI can make worse by&rdquo;) followed by a blue-serif
-        synthesis callout. Same anatomy on FM, TD, RF, and EP detail
-        pages. On failure modes and tech decisions, entries where AI
-        creates false confidence carry an additional red band above
-        the synthesis. Named explicitly, so the distortion can be
-        read, not smoothed over.
+        There is no promise that AI solves the patterns named here.
+        Sometimes it helps teams respond; sometimes it makes an existing
+        failure harder to see. Each entry makes that distinction in its
+        own context.
       </p>
-      <CalloutBand label="AI synthesis" variant="blue" serif>
-        <p>
-          The site is AI-aware, not AI-hyped. There is no promise that
-          AI solves the patterns named here, and there are entries
-          specifically about AI making existing failure modes harder
-          to see. Both postures live in the catalog; neither wins by
-          default.
-        </p>
-      </CalloutBand>
     </section>
 
     {/* 06. Cross-references and pending entries */}
@@ -297,13 +238,12 @@ const sections = [
         as a stance statement, not as a feature list. */}
     <section class="nsb-about__section">
       <SectionHeader id="sec-stance" step="07" title="What this site is not" />
-      <ul class="nsb-about__not">
-        <li>Not a blog.</li>
-        <li>Not a discussion forum.</li>
-        <li>Not a learning management system.</li>
-        <li>Not a &ldquo;frameworks for engineering&rdquo; product.</li>
-        <li>Not a tool-marketing site dressed up as editorial.</li>
-      </ul>
+      <p>
+        This is an engineering reference, rather than a discussion
+        forum, a learning management system, a branded framework, or a
+        tool-marketing site. The catalog entries are designed for
+        repeated use; longer arguments live in the essays.
+      </p>
       <p>
         The goal is the opposite of &ldquo;one more thing to read&rdquo;.
         The goal is a catalog you keep open while thinking.
@@ -483,22 +423,16 @@ const sections = [
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
+      width: 100%;
+      max-width: 46rem;
+      margin-inline: auto;
     }
-    /* Prose paragraphs that are DIRECT children of the section only.
-       Using `> p` (not `p`) stops this rule from cascading into
-       embedded components that bring their own typography — the
-       CalloutBand's blue-serif body, for instance, needs its own
-       white-on-blue color to stay readable. With plain `p`, the
-       scoped-style specificity ladder (.nsb-about__section[scope] p
-       = 0,2,1) was outscoring CalloutBand's :global(p) rule (0,1,1)
-       and forcing the AI-synthesis body to near-black ink on the
-       blue fill. Direct-child scoping keeps the rule local to this
-       page's prose without invading embedded components. */
+    /* Keep the section rhythm local to prose, outside embedded components. */
     .nsb-about__section > p {
       margin: 0;
       font-family: var(--font-serif);
       font-size: var(--text-md);
-      line-height: var(--leading-snug);
+      line-height: 1.7;
       color: var(--color-ink);
     }
 
@@ -573,32 +507,6 @@ const sections = [
     }
     .nsb-about__cat-link:hover .nsb-about__cat-count { color: var(--color-yellow-ink); }
 
-    /* ---- Chassis list (how entries are structured) -------------- */
-    .nsb-about__chassis {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-    .nsb-about__chassis li {
-      font-family: var(--font-serif);
-      font-size: var(--text-md);
-      line-height: var(--leading-snug);
-      color: var(--color-ink);
-      padding-left: 1.3em;
-      position: relative;
-    }
-    .nsb-about__chassis li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.55em;
-      width: 6px;
-      height: 6px;
-      background: var(--color-frame);
-    }
     .nsb-about__mono {
       font-family: var(--font-mono);
       font-weight: 700;
@@ -630,24 +538,7 @@ const sections = [
       vertical-align: baseline;
     }
 
-    /* ---- Not list ----------------------------------------------- */
-    .nsb-about__not {
-      list-style: none;
-      padding: var(--space-4) var(--space-5);
-      margin: 0;
-      background: var(--color-paper-alt);
-      border: 2px solid var(--color-frame);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-    .nsb-about__not li {
-      font-family: var(--font-sans);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      font-size: var(--text-md);
-      color: var(--color-ink);
-    }
+
 
     /* ---- Closer ------------------------------------------------- */
   </style>

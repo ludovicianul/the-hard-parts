@@ -119,6 +119,7 @@ Each Engineering Playbook entry should use this structure:
   "situation": "",
   "category": "",
   "summary": "",
+  "introduction": "",
   "goal": "",
   "useWhen": [],
   "doNotUseWhen": [],
@@ -171,6 +172,7 @@ These fields should be required for every Engineering Playbook entry:
 * `situation`
 * `category`
 * `summary`
+* `introduction`
 * `goal`
 * `useWhen`
 * `whyThisMatters`
@@ -299,6 +301,18 @@ Example:
 ```json
 "summary": "Move from old to new in controlled slices, where each slice has explicit ownership, cutover criteria, rollback, and retirement of the old path."
 ```
+
+---
+
+### `introduction`
+
+Required plain-text paragraph, normally 45–80 words, rendered before the
+orientation facts. Establish a recognizable situation, explain the mechanism
+or choice, and make the stakes clear to a reader who is new to the subject.
+Add context beyond the concise `summary`.
+
+Follow the shared authoring contract in
+[`content-schema.md`](content-schema.md#introduction-required-every-catalog-entry).
 
 ---
 
@@ -837,6 +851,7 @@ Recommended additional validation:
   "situation": "You need to replace or move a live system without stopping delivery.",
   "category": "delivery",
   "summary": "Move from old to new in controlled slices, where each slice has explicit ownership, cutover criteria, rollback, and retirement of the old path.",
+  "introduction": "A live system needs to move to a new implementation or environment while people continue relying on its current behavior. A single cutover concentrates uncertainty into one event and makes recovery harder to reason about. Define smaller migration units so behavior, adoption, and retirement can progress through explicit stages with usable evidence at each step.",
   "goal": "Reduce migration risk by replacing behavior incrementally instead of betting everything on one cutover.",
   "useWhen": [
     "a legacy system must be replaced or decomposed"

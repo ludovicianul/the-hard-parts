@@ -1,0 +1,9 @@
+---
+/** Compact enumeration for artifact names, outputs, and other short values. */
+interface Props {
+  items: readonly string[];
+}
+
+const { items } = Astro.props;
+---
+<span>{items.map((item, index) => <Fragment>{index > 0 && "; "}{item}</Fragment>)}</span>

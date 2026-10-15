@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   EditionSchema,
+  EntryIntroductionSchema,
   FrequencyEnum,
   IssueStatusSchema,
   PatternConfidenceSchema,
@@ -59,13 +60,13 @@ export const EasilyConfusedWithSchema = z
   })
   .strict();
 
-export const FailureModeEntrySchema = z
-  .object({
+export const FailureModeEntrySchema = z.looseObject({
     slug: SlugSchema,
     title: z.string().min(1),
     alternativeNames: z.array(z.string()).optional(),
     category: z.string().min(1), // validated against the top-level category.categories list
     summary: z.string().min(1),
+    introduction: EntryIntroductionSchema,
 
     whoNoticesFirst: z.array(z.string()).optional(),
     mistakenFor: z.string().optional(),
@@ -121,7 +122,7 @@ export const FailureModeEntrySchema = z
      * give up, and which plausible "fix" actually makes it worse.
      *
      * Kept as three separate fields (not a nested `recovery` object)
-     * so the Zod schema stays flat and `.passthrough()` compatible,
+     * so the Zod schema stays flat and loose-object compatible,
      * and so content authors can add any subset.
      */
     firstMove: z.string().optional(),
@@ -166,8 +167,7 @@ export const FailureModeEntrySchema = z
     /* Edition / issue tracking — see shared.ts for full semantics. */
     edition: EditionSchema,
     issueStatus: IssueStatusSchema.optional(),
-  })
-  .passthrough();
+  });
 
 export type FailureModeEntry = z.infer<typeof FailureModeEntrySchema>;
 

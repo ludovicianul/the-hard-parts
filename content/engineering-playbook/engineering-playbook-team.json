@@ -18,6 +18,7 @@
       "situation",
       "category",
       "summary",
+      "introduction",
       "goal",
       "useWhen",
       "doNotUseWhen",
@@ -56,6 +57,7 @@
       "situation": "A new engineer joins and needs to become productive without relying on luck or heroics.",
       "category": "team",
       "summary": "Turn onboarding into a deliberate path from orientation to safe contribution, with clear context, early wins, visible ownership, and durable learning artifacts.",
+      "introduction": "A new engineer needs to understand the team's purpose, navigate the system, and make an initial useful contribution. Leaving that learning to informal questions can overload experienced colleagues and make progress depend on chance. Provide a deliberate path through the terrain so the newcomer gains context, practical capability, and working relationships together.",
       "goal": "Help a new engineer become useful, confident, and connected without creating extra hidden load on one or two experienced teammates.",
       "useWhen": [
         "a new engineer joins the team",
@@ -255,6 +257,7 @@
       "situation": "Critical knowledge is concentrated in one person or a very small group.",
       "category": "team",
       "summary": "Reduce hero dependence by moving operational, technical, and decision knowledge into the team through structured transfer, shared execution, and durable artifacts.",
+      "introduction": "One colleague understands an important area so well that questions and difficult changes continually return to them. Asking for more documentation alone may leave everyone else unable to use the knowledge independently. Identify the actual dependency and create opportunities for other people to perform the work with support until capability is genuinely shared.",
       "goal": "Make the team safer, less fragile, and more capable without turning the expert into a permanent bottleneck.",
       "useWhen": [
         "one person is the default answer for too many critical questions",
@@ -452,6 +455,7 @@
       "situation": "A system area has unclear, overlapping, or invisible ownership.",
       "category": "team",
       "summary": "Restore ownership by clarifying decision rights, stewardship expectations, operating responsibility, and visible accountability in a system area that currently lives in ambiguity.",
+      "introduction": "A part of the system sits between teams, and ordinary changes or incidents keep exposing uncertainty about who should act. Several groups may contribute without accepting responsibility for the whole. Start from the places where work stalls and agree operational ownership that includes decision authority, maintenance, and a dependable route for collaboration.",
       "goal": "Make ownership operationally real so changes, incidents, and decisions stop drifting between teams or people.",
       "useWhen": [
         "multiple teams believe they partly own the same area",
@@ -647,6 +651,7 @@
       "situation": "A team needs to reflect on delivery, collaboration, and system friction in a useful way.",
       "category": "team",
       "summary": "Use retrospectives to identify patterns, distinguish local from systemic issues, and produce a small number of meaningful actions or escalations instead of repeating ritual complaints.",
+      "introduction": "A team needs to understand what helped or hindered its recent work and decide what to change next. Without concrete evidence and a way to act, the discussion can return to the same broad complaints each time. Use the period's actual events to develop shared understanding and select a small set of changes the team can realistically carry through.",
       "goal": "Turn reflection into better team judgment and selective change, not just a recurring emotional release.",
       "useWhen": [
         "a team completes a sprint, milestone, or meaningful period of work",
@@ -835,6 +840,7 @@
       "situation": "A serious incident damaged trust inside the team, with leadership, or with users.",
       "category": "team",
       "summary": "Repair trust by making the event intelligible, changing the conditions that produced it, and demonstrating through behavior that the team is safer, more honest, and more accountable than before.",
+      "introduction": "A serious incident has affected customers or colleagues, and people are uncertain whether the team can prevent or handle another one responsibly. Technical fixes alone may leave important concerns about communication, decisions, and accountability unanswered. Work from the actual impact and response so renewed trust can rest on visible changes and credible follow-through.",
       "goal": "Restore credible working trust after an incident without reducing the response to blame theater or PR language.",
       "useWhen": [
         "a major outage, release failure, or avoidable incident occurred",
@@ -1026,6 +1032,7 @@
       "situation": "A technical disagreement is blocking progress or damaging team alignment.",
       "category": "team",
       "summary": "Turn argument into decision quality by clarifying the actual choice, separating evidence from identity, and designing a process where trade-offs are compared explicitly rather than won socially.",
+      "introduction": "A technical discussion has become stuck, and continuing debate is delaying work or damaging collaboration. Participants may be solving different problems, relying on different evidence, or disputing who can decide. Establish a shared statement of the decision and its consequences so the group can assess alternatives without letting status or fatigue settle the outcome.",
       "goal": "Reach a credible decision without suppressing disagreement or letting status dynamics decide the outcome.",
       "useWhen": [
         "a technical choice is stuck between strong competing views",
@@ -1217,6 +1224,7 @@
       "situation": "Code or design review is slowing delivery, but quality still matters.",
       "category": "team",
       "summary": "Reduce bottlenecks by changing review shape, diff quality, ownership, and review expectations-not by silently lowering the bar or converting review into a rubber stamp.",
+      "introduction": "Changes spend too long waiting for review, and pressure grows to approve them more quickly. The delay may come from oversized work, concentrated expertise, unclear expectations, or limited review capacity. Diagnose that pattern before changing the process so faster flow still gives reviewers enough understanding to detect meaningful problems.",
       "goal": "Increase review throughput while preserving understanding, risk control, and team learning.",
       "useWhen": [
         "review turnaround time is hurting delivery",
@@ -1408,6 +1416,7 @@
       "situation": "A team spends most of its time handling interruption, urgency, and spillover work.",
       "category": "team",
       "summary": "Recover by making interruption load visible, reducing hidden priority channels, protecting planning capacity, and converting repeated reactive patterns into owned, managed work.",
+      "introduction": "The team spends most days responding to incidents, interruptions, and overdue work, leaving little capacity for the improvements that could reduce the pressure. Planned commitments keep competing with demand nobody has made visible. Expose the interrupt system and its causes so the team can rebuild a deliberate operating rhythm around work it can actually sustain.",
       "goal": "Move the team from endless reaction toward a more deliberate, sustainable operating rhythm.",
       "useWhen": [
         "planned work is regularly displaced by interrupts",
@@ -1604,6 +1613,7 @@
       "situation": "A person or team is being held responsible for outcomes they do not have enough authority, access, or influence to change.",
       "category": "team",
       "summary": "Compare responsibility against real decision rights and rebalance ownership, escalation, authority, or accountability so the system stops punishing powerless owners.",
+      "introduction": "A person or team is expected to deliver an outcome but cannot make the decisions or access the systems needed to influence it. Repeated escalation can make that mismatch look like an individual's performance problem. Define the accountable outcome and examine its required controls so responsibility can be supported by usable authority and clear agreements.",
       "goal": "Make accountable owners capable of changing the outcomes they are judged on.",
       "useWhen": [
         "ownership and authority do not match",
@@ -1792,6 +1802,7 @@
       "situation": "Code, design, operational, or AI-output review has become a fast approval step, and reviewers cannot reliably explain the behavior or risks they are accepting.",
       "category": "team",
       "summary": "Redesign review around a risk-based understanding check: clear author intent, small reviewable units, targeted evidence, explicit uncertainty, and accountable approval.",
+      "introduction": "A review completes quickly, but the reviewer cannot explain the behavior, assumptions, or risks they have accepted. The process is moving changes forward without reliably building the understanding needed to challenge them. Define what a review must establish and organize the evidence so approval follows an informed judgment about the work.",
       "goal": "Restore review as a mechanism for finding problems, spreading understanding, and making risk ownership visible.",
       "useWhen": [
         "approvals are faster than meaningful comprehension",

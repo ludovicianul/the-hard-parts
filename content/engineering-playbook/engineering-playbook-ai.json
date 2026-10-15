@@ -18,6 +18,7 @@
       "situation",
       "category",
       "summary",
+      "introduction",
       "goal",
       "useWhen",
       "doNotUseWhen",
@@ -56,6 +57,7 @@
       "situation": "AI-assisted code generation is common, but review practices have not adapted.",
       "category": "ai",
       "summary": "Redesign review so that AI-assisted changes are judged by risk, understanding, and behavioral correctness, not by surface polish or author confidence.",
+      "introduction": "Your team is generating changes faster, and its review habits still assume that authors produced and understood every line themselves. A plausible diff and a passing pipeline leave important design and behavior questions unanswered. This procedure helps the team define what review must establish and direct human attention toward the risks that generation can obscure.",
       "goal": "Preserve real engineering judgment and code quality when generated output volume rises faster than human review habits evolve.",
       "useWhen": [
         "developers are using copilots or LLMs regularly",
@@ -249,6 +251,7 @@
       "situation": "A team wants to use AI productively without applying the same risk model to every task.",
       "category": "ai",
       "summary": "Create explicit zones of safe, cautious, and restricted AI use so the team can move fast where the cost of error is low and stay deliberate where the risk is structural, legal, operational, or hard to detect.",
+      "introduction": "A team wants to use AI productively, but a disposable prototype and a critical production change do not carry the same consequences. Informal permission leaves each developer to make that distinction alone. Map the work by risk and by how reliably mistakes can be detected, then give people clear boundaries for using and reviewing generated output.",
       "goal": "Match AI usage freedom to task risk instead of letting usage patterns evolve through informal habit.",
       "useWhen": [
         "AI use is spreading unevenly across the team",
@@ -440,6 +443,7 @@
       "situation": "A team is adopting AI tools and wants real leverage, not just more apparent output.",
       "category": "ai",
       "summary": "Adopt AI by measuring whether it improves durable outcomes like clarity, cycle time, quality, and system understanding - not just output volume, ticket count, or code throughput.",
+      "introduction": "An AI tool promises faster development, but the team has not established which part of its workflow actually needs improvement. Producing more code may simply move the queue into review, integration, or maintenance. Begin with an observed problem and follow the effects of adoption so the team can judge whether delivery becomes more dependable.",
       "goal": "Prevent AI adoption from inflating visible activity while leaving the team less certain, less coherent, or more brittle.",
       "useWhen": [
         "leadership or the team wants to scale AI use quickly",
@@ -635,6 +639,7 @@
       "situation": "A team wants retrieval-augmented generation that is genuinely grounded in trustworthy sources.",
       "category": "ai",
       "summary": "Design RAG around source trust, retrieval quality, task fit, and answer behavior so that citation and grounding mean something more than 'the model found text nearby'.",
+      "introduction": "A team wants an AI feature to answer questions using its own documents. Connecting search to a model can produce plausible responses before anyone has established which sources are authoritative or how an answer should be checked. This procedure makes the source and retrieval model explicit so users can inspect evidence and challenge unsupported conclusions.",
       "goal": "Build a RAG system that produces answers users can inspect, trust, and challenge because the retrieval and source model are explicit and meaningful.",
       "useWhen": [
         "the team is building a knowledge assistant, support assistant, or internal search-answer system",
@@ -832,6 +837,7 @@
       "situation": "An AI feature needs evaluation beyond synthetic benchmarks or generic demos.",
       "category": "ai",
       "summary": "Evaluate the feature against real user jobs, realistic failure patterns, and operational constraints so the team learns whether the system actually helps, not just whether it performs well on curated examples.",
+      "introduction": "An AI feature looks promising in examples, and the team needs to decide whether it is useful enough for actual work. General model scores cannot establish how it handles the team's particular tasks or costly failures. Define those tasks and their acceptance conditions before comparing behavior, so the evaluation can support a concrete release or improvement decision.",
       "goal": "Replace proxy confidence with task-grounded evidence about usefulness, correctness, risk, and failure behavior.",
       "useWhen": [
         "a team is deciding whether an AI feature is ready to ship or scale",
@@ -1027,6 +1033,7 @@
       "situation": "An AI workflow includes human review, but the review step risks becoming symbolic.",
       "category": "ai",
       "summary": "Design the human-in-the-loop step so the human still adds real judgment: enough context, enough authority, enough time, and clear criteria for when to intervene, reject, or escalate.",
+      "introduction": "An AI workflow includes an approval step, yet nobody has established which errors the reviewer is expected to detect. Without adequate evidence, time, and authority, that step can become routine confirmation. Design the review around the judgments a person must actually make and the conditions under which they can reject or redirect the result.",
       "goal": "Ensure human review actually changes outcomes where needed, rather than serving as procedural theater around automated output.",
       "useWhen": [
         "an AI system routes output through human approval",
@@ -1217,6 +1224,7 @@
       "situation": "An AI system can change over time through model, prompt, retrieval, or workflow drift.",
       "category": "ai",
       "summary": "Build a drift-detection system based on task slices, baseline behavior, and operational signals so changes in model quality are noticed intentionally rather than through user frustration or vague team instinct.",
+      "introduction": "An AI system can change behavior after launch even when the visible feature looks unchanged. Model updates, prompts, retrieval content, and workflow changes may affect different tasks unevenly. Establish a baseline around the behaviors worth protecting so meaningful deterioration can be investigated before scattered user complaints become the team's main detection mechanism.",
       "goal": "Identify and localize meaningful behavior change before it becomes user-facing trust erosion or silent quality decay.",
       "useWhen": [
         "the system depends on external models or evolving prompts",
@@ -1411,6 +1419,7 @@
       "situation": "AI is already being used by the team, but expectations and norms are inconsistent.",
       "category": "ai",
       "summary": "Create team-level norms that define how AI is used, disclosed, reviewed, challenged, and learned from so that the team behaves intentionally rather than drifting into private habit systems.",
+      "introduction": "People in the team already use AI, but their practices differ in ways that reviewers and collaborators cannot easily see. Expectations about source checking, code ownership, and acceptable tasks remain personal assumptions. Make current usage visible and agree a small set of shared practices so colleagues can understand and trust the work they receive.",
       "goal": "Replace implicit, person-specific AI behavior with shared norms that protect quality, trust, and collaboration.",
       "useWhen": [
         "different engineers use AI in very different ways",
@@ -1604,6 +1613,7 @@
       "situation": "You need AI evaluation evidence that reflects real user work, not only demos, benchmarks, or generic quality checks.",
       "category": "ai",
       "summary": "Turn real tasks, expected behaviors, known failures, and production feedback into a maintained evaluation harness that can guide model, prompt, and launch decisions.",
+      "introduction": "The team needs a repeatable way to compare an AI system's behavior against work that users actually need completed. A collection of impressive examples provides little basis for detecting regressions or assessing difficult cases. Build a harness that connects representative tasks, expected behavior, and recorded results so changes can be judged against meaningful evidence.",
       "goal": "Create evaluation evidence that helps the team decide whether the AI system works for the tasks users actually need.",
       "useWhen": [
         "an AI feature is moving beyond prototype",
@@ -1807,6 +1817,7 @@
       "situation": "A RAG or knowledge-backed AI system uses sources whose authority, freshness, and conflict rules are not explicit.",
       "category": "ai",
       "summary": "Classify sources by authority, freshness, allowed use, and conflict handling so retrieval behavior is grounded in material humans actually trust.",
+      "introduction": "A knowledge-backed AI system searches material from several places, and those sources differ in authority, freshness, and purpose. Conflicting answers cannot be resolved reliably if those distinctions exist only in someone's head. Define who owns each source and how trust decisions work so retrieval and evaluation can use a maintained, explainable foundation.",
       "goal": "Make source trust explicit enough that retrieval quality can be governed, evaluated, and maintained.",
       "useWhen": [
         "RAG uses sources nobody fully trusts",
@@ -1993,6 +2004,7 @@
       "situation": "An AI feature is live or near launch, and the team needs to notice behavior change before users or support discover it informally.",
       "category": "ai",
       "summary": "Monitor model and system behavior through task-level production signals, drift checks, review outcomes, and rollback triggers.",
+      "introduction": "An AI feature is ready for users, but a healthy process and successful requests do not establish that its answers remain useful. The team needs signals tied to task quality as well as technical operation. This procedure connects production behavior to explicit ownership and investigation so changes can be detected and handled while recovery is still manageable.",
       "goal": "Detect harmful behavior changes early enough to intervene safely.",
       "useWhen": [
         "model or prompt behavior can change after launch",
@@ -2183,6 +2195,7 @@
       "situation": "Prompts, model settings, retrieval configuration, tools, or evaluation cases change frequently, and the team cannot reliably reproduce or compare AI behavior across releases.",
       "category": "ai",
       "summary": "Treat prompts, AI workflow configuration, and evaluation evidence as linked release artifacts with immutable versions, provenance, and rollback paths.",
+      "introduction": "A prompt changes, an evaluation score moves, and nobody can reliably reconstruct the configuration behind the previous result. Model settings, retrieval sources, tools, and grading cases may all have changed independently. Treat those artifacts as linked versions so the team can compare behavior fairly, explain a release, and recover a known configuration when something regresses.",
       "goal": "Make every meaningful AI behavior change reproducible, comparable, attributable, and reversible.",
       "useWhen": [
         "AI behavior changes without a code deployment",

@@ -18,6 +18,7 @@
       "situation",
       "category",
       "summary",
+      "introduction",
       "goal",
       "useWhen",
       "doNotUseWhen",
@@ -56,6 +57,7 @@
       "situation": "You need to replace or move a live system without stopping delivery.",
       "category": "delivery",
       "summary": "Move from old to new in controlled slices, where each slice has explicit ownership, cutover criteria, rollback, and retirement of the old path.",
+      "introduction": "A live system needs to move to a new implementation or environment while people continue relying on its current behavior. A single cutover concentrates uncertainty into one event and makes recovery harder to reason about. Define smaller migration units so behavior, adoption, and retirement can progress through explicit stages with usable evidence at each step.",
       "goal": "Reduce migration risk by replacing behavior incrementally instead of betting everything on one cutover.",
       "useWhen": [
         "a legacy system must be replaced or decomposed",
@@ -265,6 +267,7 @@
       "situation": "The current system is painful enough that a rewrite is being seriously considered.",
       "category": "delivery",
       "summary": "Before approving a rewrite, force clarity on the actual problem, what must be preserved, what will be displaced first, and how success will be measured beyond cleaner code.",
+      "introduction": "The team has legitimate reasons to dislike its current system, and a replacement is becoming a serious proposal. Frustration explains why change is desirable, but it does not establish how real behavior will move or when the old system can disappear. Clarify those obligations before a clean-slate project creates a second system that must also be maintained.",
       "goal": "Prevent a justified frustration from becoming an uncontrolled second system.",
       "useWhen": [
         "the team keeps proposing a fresh start",
@@ -468,6 +471,7 @@
       "situation": "A release has meaningful technical, operational, customer, or business risk.",
       "category": "delivery",
       "summary": "Reduce risk by clarifying what could fail, shrinking rollout scope, tightening observability, and defining credible rollback before the release becomes a test of nerve.",
+      "introduction": "An upcoming release has consequences that ordinary deployment checks do not fully address. The risks may involve customers, dependencies, data changes, or the team's ability to recover under pressure. Make those risks specific and connect them to exposure controls and decision criteria so the release can be assessed as an operating commitment.",
       "goal": "Turn a risky release from a hope-based event into a controlled operational decision.",
       "useWhen": [
         "the release changes critical flows or infrastructure",
@@ -670,6 +674,7 @@
       "situation": "A project is falling behind and confidence is degrading.",
       "category": "delivery",
       "summary": "Recover by replacing optimism and activity reporting with a sharp picture of reality: what is blocked, what still matters, what can move, and what must be cut or re-sequenced.",
+      "introduction": "Dates keep moving and status updates no longer restore confidence because the remaining work is poorly understood. More optimistic estimates can deepen the gap between expectations and reality. Start by making the situation visible, then rebuild a credible plan around actual constraints, explicit choices, and evidence that stakeholders can use to judge progress.",
       "goal": "Restore credibility and control before the project turns into managed disappointment.",
       "useWhen": [
         "milestones are slipping repeatedly",
@@ -870,6 +875,7 @@
       "situation": "You need to reduce or reshape scope while preserving trust.",
       "category": "delivery",
       "summary": "Cut or reshape scope by making the trade-off explicit, preserving the core value, and naming what is no longer promised rather than hiding the loss inside ambiguity.",
+      "introduction": "A delivery commitment no longer fits the time or capacity available, and the team needs to reduce what it promises. Removing tickets from a plan will not help if stakeholders still expect the original outcome. Re-establish the purpose of the work and agree which behavior, obligations, and expectations genuinely change with the smaller scope.",
       "goal": "Protect trust while adjusting commitments to reality.",
       "useWhen": [
         "timeline or capacity changed materially",
@@ -1062,6 +1068,7 @@
       "situation": "A delivery depends on many teams, systems, or approval paths.",
       "category": "delivery",
       "summary": "Treat coordination as real work: make dependencies visible, assign owners, define handoff quality, and avoid pretending the schedule is local when the delivery is not.",
+      "introduction": "Your team can complete its own tasks, but delivery also depends on other teams, systems, and approval paths. A local schedule cannot represent all the work required for the outcome to become usable. Build a shared view of those dependencies so owners, timing assumptions, and unresolved risks can be managed before they become serial blockers.",
       "goal": "Increase delivery predictability when success depends on multiple actors beyond one team.",
       "useWhen": [
         "multiple teams must change in sequence or parallel",
@@ -1256,6 +1263,7 @@
       "situation": "The same urgent issues keep recurring and disrupting planned work.",
       "category": "delivery",
       "summary": "Convert chronic urgency into a known workstream by categorizing recurrence, pricing the interruption cost, and building preventive work into normal planning rather than treating every recurrence as exceptional.",
+      "introduction": "The same incidents, requests, or operational repairs keep interrupting planned delivery. Each episode is handled as an exception, so its repeated demand never appears in capacity or improvement decisions. Identify the recurring classes of work and make their cost visible so the team can choose what to prevent, schedule, or support deliberately.",
       "goal": "Reduce reactive load and stop recurring urgent work from consuming hidden capacity forever.",
       "useWhen": [
         "the same production or support issues recur",
@@ -1448,6 +1456,7 @@
       "situation": "A service is unreliable, scary to change, or operationally noisy.",
       "category": "delivery",
       "summary": "Stabilize by making the service observable, reducing risky change surfaces, clarifying ownership, and fixing the few failure drivers that create most of the pain before chasing architectural perfection.",
+      "introduction": "A service generates repeated incidents or makes people nervous whenever they deploy or investigate it. The team has accumulated workarounds without a shared account of which weaknesses matter most. Establish a concrete picture of its fragility, then focus stabilization on the operating conditions that would make routine changes and recovery more dependable.",
       "goal": "Move a fragile service from fear-based operation to manageable reliability.",
       "useWhen": [
         "the service causes frequent incidents or support pain",
@@ -1645,6 +1654,7 @@
       "situation": "A team is making or revising a delivery commitment and the real trade-offs are not explicit.",
       "category": "delivery",
       "summary": "Make the fixed and flexible parts of a delivery commitment visible so stakeholders understand what can move, what cannot, and who can approve changes.",
+      "introduction": "A team is about to make or revise a delivery promise while people hold different assumptions about what can change. The date, required behavior, quality expectations, and tolerated risks cannot all remain implicit. Put those constraints into a shared decision so new information leads to an agreed adjustment instead of an invisible compromise during implementation.",
       "goal": "Prevent hidden trade-offs by turning delivery commitments into explicit scope, time, quality, and risk choices.",
       "useWhen": [
         "a date is socially or politically important",
@@ -1831,6 +1841,7 @@
       "situation": "A team is producing many tickets, documents, features, prompts, tests, or AI-generated artifacts, but confidence in real progress is low.",
       "category": "delivery",
       "summary": "Shift measurement from activity and artifact volume toward evidence that user, system, team, or operational outcomes are actually improving.",
+      "introduction": "The team produces many features, documents, tests, or generated changes, yet struggles to explain what those artifacts have improved. Activity is easier to count than lasting effects, so reports can reward work whose value remains unknown. Examine current success claims and connect measurement to observable outcomes that can inform the next delivery decision.",
       "goal": "Make progress measurement reflect durable effects rather than visible production volume.",
       "useWhen": [
         "output is high but confidence is low",
@@ -2018,6 +2029,7 @@
       "situation": "A delivery, service, or platform change depends on several teams and the dependencies are not explicit enough to manage.",
       "category": "delivery",
       "summary": "Map dependencies by outcome, owner, handoff, readiness, and risk so cross-team work can be sequenced and governed before integration surprises appear.",
+      "introduction": "A delivery crosses several team boundaries, and its dependencies are spread across tickets, conversations, and assumptions. People cannot easily see which contribution another group must complete or which delay changes the overall plan. Map the end-to-end outcome with the participating teams so obligations, sequence, and risks become explicit enough to manage together.",
       "goal": "Turn hidden cross-team dependencies into visible ownership, timing, and risk decisions.",
       "useWhen": [
         "dependencies are discovered late",

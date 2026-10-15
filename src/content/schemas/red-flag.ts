@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   EditionSchema,
+  EntryIntroductionSchema,
   FrequencyEnum,
   IssueStatusSchema,
   PatternConfidenceSchema,
@@ -37,8 +38,7 @@ import {
  *  - `frequency` uses the site-wide canonical FrequencyEnum.
  */
 
-export const RedFlagEntrySchema = z
-  .object({
+export const RedFlagEntrySchema = z.looseObject({
     // Identity + classification (two axes)
     slug: SlugSchema,
     title: z.string().min(1),
@@ -47,6 +47,7 @@ export const RedFlagEntrySchema = z
 
     // Summary + framing
     summary: z.string().min(1),
+    introduction: EntryIntroductionSchema,
     decisionHeuristic: z.string().optional(),
 
     // Signal surface
@@ -101,8 +102,7 @@ export const RedFlagEntrySchema = z
     /* Edition / issue tracking — see shared.ts for full semantics. */
     edition: EditionSchema,
     issueStatus: IssueStatusSchema.optional(),
-  })
-  .passthrough();
+  });
 
 export type RedFlagEntry = z.infer<typeof RedFlagEntrySchema>;
 

@@ -1,6 +1,8 @@
 ---
 import EntryDetailLayout from "@/layouts/EntryDetailLayout.astro";
 import Tag from "@/components/Tag.astro";
+import EntryAiNotes from "@/components/EntryAiNotes.astro";
+import InlineList from "@/components/InlineList.astro";
 import { listEntries } from "@/lib/load";
 import { formatRefCode, partitionRefs, resolveSlug } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
@@ -31,7 +33,7 @@ const capItems = (items: readonly string[] | undefined | null): string[] =>
 const pretty = (value: string): string =>
   value.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 
-const hasCostTime = Boolean(entry.costBearer || entry.timeHorizonNotes || entry.reversibility || entry.whenToRevisit?.length);
+const hasCostTime = Boolean(entry.costBearer || entry.timeHorizonNotes || entry.whenToRevisit?.length);
 const hasSignals = Boolean(entry.commonBadReasons?.length || entry.antiPatterns?.length || entry.goodSignalsForA?.length || entry.goodSignalsForB?.length);
 const hasAi = Boolean(entry.aiCanHelpWith?.length || entry.aiCanMakeWorseBy?.length || entry.aiFalseConfidence || entry.aiSpecificNotes);
 const confused = (entry.easilyConfusedWith ?? []).map((item) => ({ ...item, ref: resolveSlug(item.decision) }));
@@ -55,15 +57,13 @@ const sections = [
 ].filter((section) => section.shown).map((section, index) => ({ ...section, step: String(index + 1).padStart(2, "0") }));
 const numberFor = (id: string) => sections.find((section) => section.id === id)?.step ?? "";
 const optionFacets = [
-  { key: "bestWhen", label: "Best when" },
-  { key: "realWorldFits", label: "Real-world fits" },
-  { key: "strengths", label: "Strengths" },
-  { key: "costs", label: "Costs" },
-  { key: "hiddenCosts", label: "Hidden costs" },
-  { key: "failureModesWhenMisused", label: "Failure modes when misused" },
+  { key: "bestWhen", label: "When it fits" },
+  { key: "strengths", label: "What you gain" },
+  { key: "costs", label: "What you take on" },
+  { key: "failureModesWhenMisused", label: "How it fails" },
 ] as const;
 ---
-<EntryDetailLayout code="TD" title={entry.title} summary={entry.summary} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug} tocItems={sections}>
+<EntryDetailLayout code="TD" title={entry.title} summary={entry.summary} introduction={entry.introduction} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug} tocItems={sections}>
   <Fragment slot="header-stamp">
     {entry.severityIfWrong && <Tag label={`Severity if wrong ${entry.severityIfWrong}`} variant={severityVariant} size="sm" />}
     {entry.frequency && <Tag label={`Frequency ${entry.frequency}`} variant="yellow" size="sm" />}
@@ -81,52 +81,68 @@ const optionFacets = [
       {entry.whatThisIsReallyAbout && <div><span>Really about</span><p>{entry.whatThisIsReallyAbout}</p></div>}
       {entry.notActuallyAbout && <div><span>Not actually about</span><p>{entry.notActuallyAbout}</p></div>}
       {entry.whyItFeelsHard && <div><span>Why it feels hard</span><p>{entry.whyItFeelsHard}</p></div>}
-      {entry.defaultBias && <div><span>Default bias</span><p>{entry.defaultBias}</p></div>}
     </div>
   </section>
 
-  <section class="sg-section sg-section--white" id="decision">
+  <section class="sg-section" id="decision">
     <header class="sg-section__head"><span>{numberFor("decision")} · Decision framing</span><h2>{entry.decisionQuestion}</h2></header>
-    <p class="sg-lede">{entry.summary}</p>
-    {entry.decisionHeuristic && <aside class="sg-callout sg-callout--yellow"><strong>Decision heuristic</strong><p>{capFirst(entry.decisionHeuristic)}</p></aside>}
+    {entry.decisionHeuristic && <div class="sg-prose"><p class="sg-lede">{capFirst(entry.decisionHeuristic)}</p></div>}
     {entry.defaultBias && <aside class="sg-callout"><strong>Default stance</strong><p>{capFirst(entry.defaultBias)}</p></aside>}
   </section>
 
   <section class="sg-section" id="options">
-    <header class="sg-section__head"><span>{numberFor("options")} · Comparison</span><h2>Options on the table</h2></header>
+    <header class="sg-section__head"><span>{numberFor("options")} · Comparison</span><h2>Options on the table</h2><p>Compare both options against the same workload, team responsibilities, and operating constraints. The examples help establish where each approach has a useful fit.</p></header>
     <div class="td-options">
       {[entry.optionA, entry.optionB].map((option, optionIndex) => <article class="td-option">
         <header><span>Option {optionIndex === 0 ? "A" : "B"}</span><h3>{option.name}</h3></header>
         {optionFacets.map((facet) => {
-          const values = option[facet.key];
-          return <section><h4>{facet.label}</h4>{values?.length ? <ul>{capItems(values).map((item) => <li>{item}</li>)}</ul> : <p>—</p>}</section>;
+          const values = capItems(option[facet.key]);
+          return <section>
+            <h4>{facet.label}</h4>
+            {facet.key === "failureModesWhenMisused"
+              ? values.map((item) => <p>{item}</p>)
+              : values.length > 0 && <ul>{values.map((item) => <li>{item}</li>)}</ul>}
+            {facet.key === "bestWhen" && option.realWorldFits?.length && <p class="td-option__note"><strong>Examples:</strong> <InlineList items={option.realWorldFits} /></p>}
+            {facet.key === "costs" && option.hiddenCosts?.length && <p class="td-option__note"><strong>Less obvious:</strong> <InlineList items={option.hiddenCosts} /></p>}
+            {!values.length && !(facet.key === "bestWhen" && option.realWorldFits?.length) && !(facet.key === "costs" && option.hiddenCosts?.length) && <p>—</p>}
+          </section>;
         })}
       </article>)}
     </div>
   </section>
 
   {hasCostTime && <section class="sg-section" id="cost-time">
-    <header class="sg-section__head"><span>{numberFor("cost-time")} · Consequences</span><h2>Cost and time</h2></header>
+    <header class="sg-section__head"><span>{numberFor("cost-time")} · Consequences</span><h2>Cost and time</h2><p>Consider who will carry the ongoing work, how the balance changes over time, and which new conditions would justify revisiting the choice.</p></header>
     {entry.costBearer && <section class="td-comparison"><h3>Who bears the cost</h3><div><article><h4>{entry.optionA.name}</h4><ul>{capItems(entry.costBearer.optionA).map((item) => <li>{item}</li>)}</ul></article><article><h4>{entry.optionB.name}</h4><ul>{capItems(entry.costBearer.optionB).map((item) => <li>{item}</li>)}</ul></article></div></section>}
     {entry.timeHorizonNotes && <section class="td-comparison"><h3>How the time horizon changes the call</h3><div><article><h4>{entry.optionA.name}</h4><p>{capFirst(entry.timeHorizonNotes.optionA)}</p></article><article><h4>{entry.optionB.name}</h4><p>{capFirst(entry.timeHorizonNotes.optionB)}</p></article></div></section>}
-    {(entry.reversibility || entry.whenToRevisit?.length) && <dl class="sg-pairs td-revisit">{entry.reversibility && <div><dt>What undoing costs</dt><dd>{capFirst(entry.reversibility)}</dd></div>}{entry.whenToRevisit?.length && <div><dt>What should force a re-look</dt><dd><ul>{capItems(entry.whenToRevisit).map((item) => <li>{item}</li>)}</ul></dd></div>}</dl>}
+    {entry.whenToRevisit?.length && <section class="sg-card td-revisit"><h3>When to revisit</h3><ul>{capItems(entry.whenToRevisit).map((item) => <li>{item}</li>)}</ul></section>}
   </section>}
 
-  <section class="sg-section sg-section--white" id="how-to-decide">
-    <header class="sg-section__head"><span>{numberFor("how-to-decide")} · Decision procedure</span><h2>How to decide</h2></header>
-    <section class="td-questions"><h3>Questions to ask</h3><ul>{capItems(entry.questionsToAsk).map((item) => <li><span>·</span><p>{item}</p></li>)}</ul></section>
-    <div class="sg-two-grid td-support">{entry.keyFactors?.length && <section class="sg-card"><h3>Key factors</h3><ul>{capItems(entry.keyFactors).map((item) => <li>{item}</li>)}</ul></section>}{entry.evidenceNeeded?.length && <section class="sg-card"><h3>Evidence needed</h3><ul>{capItems(entry.evidenceNeeded).map((item) => <li>{item}</li>)}</ul></section>}</div>
+  <section class="sg-section" id="how-to-decide">
+    <header class="sg-section__head"><span>{numberFor("how-to-decide")} · Decision procedure</span><h2>How to decide</h2><p>Use these questions to expose the assumptions behind the choice, then gather evidence for the answers that would change your decision.</p></header>
+    <div class="sg-stack">
+      <ul class="sg-list">{capItems(entry.questionsToAsk).map((item) => <li>{item}</li>)}</ul>
+      {entry.keyFactors?.length && <p><strong>Factors to weigh:</strong> <InlineList items={entry.keyFactors} /></p>}
+      {entry.evidenceNeeded?.length && <section class="sg-card"><h3>Evidence to gather</h3><ul>{capItems(entry.evidenceNeeded).map((item) => <li>{item}</li>)}</ul></section>}
+    </div>
   </section>
 
   {hasSignals && <section class="sg-section" id="signals">
-    <header class="sg-section__head"><span>{numberFor("signals")} · Diagnostic pressure</span><h2>Signals from the ground</h2></header>
-    <div class="td-signals">
-      <section class="td-signals__bad"><h3>What is usually pushing the call</h3>{entry.commonBadReasons?.length && <div><h4>Common bad reasons</h4><ul>{capItems(entry.commonBadReasons).map((item) => <li>{item}</li>)}</ul></div>}{entry.antiPatterns?.length && <div><h4>Anti-patterns</h4><ul>{capItems(entry.antiPatterns).map((item) => <li>{item}</li>)}</ul></div>}</section>
-      <section><h3>What should push the call</h3>{entry.goodSignalsForA?.length && <div><h4>Signals for {entry.optionA.name}</h4><ul>{capItems(entry.goodSignalsForA).map((item) => <li>{item}</li>)}</ul></div>}{entry.goodSignalsForB?.length && <div><h4>Signals for {entry.optionB.name}</h4><ul>{capItems(entry.goodSignalsForB).map((item) => <li>{item}</li>)}</ul></div>}</section>
+    <header class="sg-section__head"><span>{numberFor("signals")} · Judgment</span><h2>Signals from the ground</h2><p>Look for observable conditions that support an option. Challenge reasons that sound persuasive but leave its practical costs or prerequisites unexplained.</p></header>
+    <div class="sg-stack">
+      <div class="sg-two-grid">
+        {entry.goodSignalsForA?.length && <section class="sg-card"><h3>Signals for {entry.optionA.name}</h3><ul>{capItems(entry.goodSignalsForA).map((item) => <li>{item}</li>)}</ul></section>}
+        {entry.goodSignalsForB?.length && <section class="sg-card"><h3>Signals for {entry.optionB.name}</h3><ul>{capItems(entry.goodSignalsForB).map((item) => <li>{item}</li>)}</ul></section>}
+      </div>
+      {entry.commonBadReasons?.length && <section class="sg-card"><h3>Reasons to challenge</h3><ul>{capItems(entry.commonBadReasons).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.antiPatterns?.length && <section class="sg-card"><h3>Decision traps</h3><ul>{capItems(entry.antiPatterns).map((item) => <li>{item}</li>)}</ul></section>}
     </div>
   </section>}
 
-  {hasAi && <section class="sg-section" id="ai"><header class="sg-section__head"><span>{numberFor("ai")} · AI impact</span><h2>How AI affects the decision</h2></header><div class="sg-two-grid">{entry.aiCanHelpWith?.length && <section class="sg-card"><h3>AI can help with</h3><ul>{capItems(entry.aiCanHelpWith).map((item) => <li>{item}</li>)}</ul></section>}{entry.aiCanMakeWorseBy?.length && <section class="sg-card"><h3>AI can make worse by</h3><ul>{capItems(entry.aiCanMakeWorseBy).map((item) => <li>{item}</li>)}</ul></section>}</div>{entry.aiFalseConfidence && <aside class="sg-callout sg-callout--red"><strong>AI false confidence</strong><p>{capFirst(entry.aiFalseConfidence)}</p></aside>}{entry.aiSpecificNotes && <dl class="sg-takeaway sg-takeaway--ai"><div><dt>AI synthesis</dt><dd>{capFirst(entry.aiSpecificNotes)}</dd></div></dl>}</section>}
+  {hasAi && <section class="sg-section" id="ai">
+    <header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects the decision</h2></header>
+    <EntryAiNotes helps={entry.aiCanHelpWith} risks={entry.aiCanMakeWorseBy} synthesis={capFirst(entry.aiSpecificNotes)} falseConfidence={capFirst(entry.aiFalseConfidence)} />
+  </section>}
 
   {hasRelationships && <section class="sg-section" id="relationships">
     <header class="sg-section__head"><span>{numberFor("relationships")} · References</span><h2>Connected decisions</h2></header>
@@ -138,54 +154,36 @@ const optionFacets = [
 </EntryDetailLayout>
 
 <style>
-  .td-options { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--color-frame); }
-  .td-option + .td-option { border-left: 2px solid var(--color-frame); }
+  .td-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--color-rule); }
+  .td-option { min-width: 0; }
+  .td-option + .td-option { border-left: 1px solid var(--color-rule); }
   .td-option > header { padding: var(--space-5); background: var(--color-frame); color: var(--color-surface); }
-  .td-option > header span { font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-yellow); text-transform: uppercase; }
-  .td-option > header h3 { margin: var(--space-2) 0 0; font-size: var(--text-xl); font-weight: 900; }
-  .td-option > section { min-height: 9rem; padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-rule); }
-  /* Subgrid alignment — at widths where the two option columns sit
-     side by side, each column becomes a subgrid of the outer grid so
-     the six facet rows (Best when, Real-world fits, …) share the same
-     row tracks. Without this, each column flows independently and the
-     border-top rules between facets land at different y-offsets when
-     the two options have different content lengths — the horizontal
-     lines don't match. With subgrid, equivalent facets share an outer
-     row → same height → border-top rules align across both columns.
-     7 tracks: 1 option-head row + 6 facet rows. */
-  @media (min-width: 641px) {
-    .td-options { grid-template-rows: auto repeat(6, auto); row-gap: 0; }
-    .td-option { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 7; }
+  .td-option > header span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-yellow); }
+  .td-option > header h3 { margin: var(--space-2) 0 0; font-size: 1.35rem; font-weight: 800; }
+  .td-option > section { padding: var(--space-5); border-top: 1px solid var(--color-rule); line-height: 1.65; }
+  /* Four shared facets keep comparisons aligned without fixed row heights. */
+  @media (min-width: 761px) {
+    .td-options { grid-template-rows: auto repeat(4, auto); }
+    .td-option { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 5; }
   }
-  .td-option h4, .td-comparison h3, .td-comparison h4, .td-questions h3, .td-signals h3, .td-signals h4, .td-confused h3, .td-confused h4 { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 900; }
-  .td-option ul { margin-bottom: 0; list-style: none; margin-left: 0; }
-  .td-option li { position: relative; padding-left: var(--space-5); }
-  .td-option li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
-  .td-comparison { margin-bottom: var(--space-7); }
-  .td-comparison > div { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--color-frame); }
-  .td-comparison article { padding: var(--space-4); }
-  .td-comparison article + article { border-left: 1px solid var(--color-rule); }
-  .td-comparison p, .td-comparison ul { margin-bottom: 0; }
-  .td-comparison ul { list-style: none; margin-left: 0; }
-  .td-comparison li { position: relative; padding-left: var(--space-5); }
-  .td-comparison li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
-  .td-revisit { margin-top: var(--space-5); }
-  .td-revisit ul { margin-bottom: 0; list-style: none; margin-left: 0; }
-  .td-revisit li { position: relative; padding-left: var(--space-5); }
-  .td-revisit li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
-  .td-questions ul { margin: 0; list-style: none; }
-  .td-questions li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--color-rule); }
-  .td-questions li span { font-family: var(--font-mono); font-size: var(--text-base); font-weight: 900; color: var(--accent-current); }
-  .td-questions li p { margin: 0; }
-  .td-support { margin-top: var(--space-7); }
-  .td-signals { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--color-frame); }
-  .td-signals > section { padding: var(--space-5); }
-  .td-signals > section + section { border-left: 2px solid var(--color-frame); }
-  .td-signals__bad h3 { color: var(--color-red-deep); }
-  .td-signals__bad h3::before { content: "▲ "; color: var(--color-red); }
-  .td-signals ul { margin-bottom: 0; list-style: none; margin-left: 0; }
-  .td-signals li { position: relative; padding-left: var(--space-5); }
-  .td-signals li::before { content: "·"; position: absolute; left: 0; color: var(--accent-current); font-weight: 900; }
-  .td-signals > section > div + div { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-rule); }
-  @media (max-width: 640px) { .td-options, .td-comparison > div, .td-signals, .sg-confused > div { grid-template-columns: 1fr; } .td-option + .td-option, .td-comparison article + article, .td-signals > section + section { border-left: 0; border-top: 2px solid var(--color-frame); } .td-option > section { min-height: 0; } }
+  .td-option h4, .td-comparison h3, .td-comparison h4 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-base);
+    font-weight: 750;
+  }
+  .td-option ul, .td-comparison ul { margin: 0; padding-left: 1.1em; }
+  .td-option li + li, .td-comparison li + li { margin-top: var(--space-2); }
+  .td-option p { margin: 0; }
+  .td-option .td-option__note { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-ink-soft); }
+  .td-option__note strong { font-family: var(--font-sans); font-weight: 700; }
+  .td-comparison + .td-comparison { margin-top: var(--space-6); }
+  .td-comparison > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .td-comparison article { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); min-width: 0; line-height: 1.65; }
+  .td-comparison h4 { color: var(--color-ink-soft); font-size: var(--text-sm); }
+  .td-comparison p { margin: 0; }
+  .td-revisit { margin-top: var(--space-6); }
+  @media (max-width: 760px) {
+    .td-options, .td-comparison > div { grid-template-columns: 1fr; }
+    .td-option + .td-option { border-left: 0; border-top: 1px solid var(--color-rule); }
+  }
 </style>

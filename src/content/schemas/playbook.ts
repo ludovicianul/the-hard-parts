@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   EditionSchema,
+  EntryIntroductionSchema,
   IssueStatusSchema,
   PatternConfidenceSchema,
   RelatedRefs,
@@ -19,23 +20,21 @@ import {
  *    The loader merges them into one logical collection for routing.
  */
 
-export const PlaybookStepSchema = z
-  .object({
+export const PlaybookStepSchema = z.looseObject({
     step: z.number().int().positive(),
     title: z.string().min(1),
     purpose: z.string().min(1),
     actions: z.array(z.string()).min(1),
     outputs: z.array(z.string()).min(1),
-  })
-  .passthrough();
+  });
 
-export const PlaybookEntrySchema = z
-  .object({
+export const PlaybookEntrySchema = z.looseObject({
     slug: SlugSchema,
     title: z.string().min(1),
     situation: z.string().min(1),
     category: z.string().min(1), // subcategory
     summary: z.string().min(1),
+    introduction: EntryIntroductionSchema,
     goal: z.string().min(1),
     useWhen: z.array(z.string()).min(1),
     doNotUseWhen: z.array(z.string()).optional(),
@@ -63,8 +62,7 @@ export const PlaybookEntrySchema = z
     /* Edition / issue tracking — see shared.ts for full semantics. */
     edition: EditionSchema,
     issueStatus: IssueStatusSchema.optional(),
-  })
-  .passthrough();
+  });
 
 export type PlaybookEntry = z.infer<typeof PlaybookEntrySchema>;
 

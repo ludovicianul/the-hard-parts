@@ -120,6 +120,7 @@ Each Failure Mode entry should use this structure:
   "alternativeNames": [],
   "category": "",
   "summary": "",
+  "introduction": "",
   "whoNoticesFirst": [],
   "mistakenFor": "",
   "severity": "",
@@ -180,6 +181,7 @@ These fields should be required for every Failure Mode entry:
 * `title`
 * `category`
 * `summary`
+* `introduction`
 * `severity`
 * `frequency`
 * `lifecycleStages`
@@ -340,6 +342,18 @@ Example:
 ```json
 "summary": "A rewrite framed as cleanup becomes a long-running replacement with no stable landing zone."
 ```
+
+---
+
+### `introduction`
+
+Required plain-text paragraph, normally 45–80 words, rendered before the
+orientation facts. Establish a recognizable situation, explain the mechanism
+or choice, and make the stakes clear to a reader who is new to the subject.
+Add context beyond the concise `summary`.
+
+Follow the shared authoring contract in
+[`content-schema.md`](content-schema.md#introduction-required-every-catalog-entry).
 
 ---
 
@@ -960,6 +974,7 @@ Recommended additional validation:
   "title": "The Friendly Rewrite",
   "category": "planning",
   "summary": "A rewrite framed as cleanup becomes a long-running replacement with no stable landing zone.",
+  "introduction": "Your team spends more time working around the existing system than improving it. Starting again promises cleaner code and fewer compromises, but moving real users and behavior into the replacement receives less attention than building it. Scope grows, both systems need maintenance, and the promised clean start becomes another delivery burden.",
   "severity": "high",
   "frequency": "very common",
   "lifecycleStages": ["planning", "build"],

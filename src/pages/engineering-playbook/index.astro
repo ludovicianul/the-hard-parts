@@ -4,7 +4,7 @@
  *
  * Migrated onto the shared landing primitives:
  *   · <LandingIntroPanel>  — the serif framed intro paragraph
- *   · <ReadingGuide>       — the 2-col grid wrapper
+ *   · <ReadingGuide weightScale={DIFFICULTY_SCALE} weightHint="Darker cards mean greater difficulty.">       — the 2-col grid wrapper
  *   · <AttributeLegend>    — the Difficulty legend tile
  *   · <AttributeCard>      — the Confidence attribute tile
  *   · <LandingGroup>       — black masthead bar + auto-fit card grid
@@ -65,14 +65,10 @@ const prettify = (s: string): string =>
 >
   <header class="nsb-landing-prelude" aria-label="About this reference">
     <LandingIntroPanel>
-      Every entry is a <strong>structured procedure</strong> for a
-      named situation: when to use it, when not to, what good looks
-      like, the actual steps (with their purpose and outputs), common
-      mistakes, artifacts, and success signals. Card weight reflects
-      <strong>difficulty</strong>. Harder playbooks darken the card.
+      Find the procedure for your situation: when to use it, what to prepare, the steps to follow, and how to know it worked.
     </LandingIntroPanel>
 
-    <ReadingGuide>
+    <ReadingGuide weightScale={DIFFICULTY_SCALE} weightHint="Darker cards mean greater difficulty.">
       <AttributeLegend
         title="Difficulty key"
         scale={DIFFICULTY_SCALE}

@@ -194,6 +194,7 @@ These names should remain consistent when used:
 * `slug`
 * `title`
 * `summary`
+* `introduction`
 * `category`
 * `goal`
 * `useWhen`
@@ -208,6 +209,23 @@ These names should remain consistent when used:
 * `patternConfidence`
 * `edition`
 * `issueStatus`
+
+#### `introduction` (required, every catalog entry)
+
+A short authored paragraph that supplies context before the structured fields.
+Write around 45–80 words in plain language: a recognizable situation, the
+mechanism or choice involved, and why its consequences deserve attention.
+Assume the reader is encountering the pattern for the first time.
+
+The summary remains the compact descriptor used by cards, mastheads, and
+metadata. The introduction supplies the explanation needed to read the detail
+page and must add context beyond repeating that descriptor. Author it from the
+entry's actual content; do not assemble it mechanically from existing fields.
+
+Store it as a non-empty plain-text string. `EntryIntroductionSchema` enforces
+its presence in all four catalog schemas. The shared detail layout renders it
+as ordinary prose before the orientation facts, without another heading,
+callout, or section-index item.
 
 #### `edition` (required, every entry)
 

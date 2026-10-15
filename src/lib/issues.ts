@@ -1,6 +1,5 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve as pathResolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
 import { CATEGORIES, CATEGORY_ORDER } from "./categories";
@@ -49,9 +48,7 @@ import type { PlaybookEntry } from "@/content/schemas/playbook";
 // ──────────────────────────────────────────────────────────────────
 // Repo paths
 
-const REPO_ROOT = pathResolve(
-  fileURLToPath(new URL("../../", import.meta.url)),
-);
+const REPO_ROOT = process.cwd();
 const ISSUES_META_PATH = pathResolve(REPO_ROOT, "content/issues.json");
 
 // ──────────────────────────────────────────────────────────────────
