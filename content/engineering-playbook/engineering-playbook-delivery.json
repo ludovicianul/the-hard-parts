@@ -2211,6 +2211,889 @@
         "Which integration risk should be tested first?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "cap-intake",
+      "title": "Cap intake against real completion capacity",
+      "situation": "Accepted demand persistently exceeds the team’s ability to finish work.",
+      "category": "delivery",
+      "summary": "Control new commitments with explicit capacity, work-in-progress, exception, and stopping policies.",
+      "introduction": "Requests enter the backlog faster than the team can clarify and finish them. Recording everything can look responsive while silently creating expectations the team cannot meet. Make the commitment boundary and existing work visible, then agree how new demand is accepted, deferred, or exchanged so finishing work becomes possible without continual reprioritization.",
+      "goal": "Reduce hidden commitments and protect capacity for completing valuable work.",
+      "useWhen": [
+        "unfinished work and queue age keep growing",
+        "urgent requests repeatedly displace existing commitments"
+      ],
+      "doNotUseWhen": [
+        "active incident response requires immediate containment through the incident process"
+      ],
+      "whyThisMatters": "Unbounded intake creates delay, switching, and uncertain promises even when each request seems reasonable.",
+      "whatGoodLooksLike": [
+        "request capture is distinct from acceptance",
+        "new commitments have capacity and explicit displacement choices"
+      ],
+      "inputs": [
+        "current work and queues",
+        "recent arrival and completion evidence"
+      ],
+      "rolesInvolved": [
+        "product owner",
+        "delivery team",
+        "requesting stakeholders"
+      ],
+      "primaryOwner": "product owner",
+      "estimatedTimeHorizon": "one planning cycle to establish a policy",
+      "difficulty": "medium",
+      "prerequisites": [
+        "stakeholders can identify who accepts and changes commitments"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Expose accepted work",
+          "purpose": "Locate the real commitment boundary.",
+          "actions": [
+            "List active and waiting obligations, including interruptions",
+            "Separate requests from promises already made"
+          ],
+          "outputs": [
+            "commitment and queue inventory"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Set capacity policies",
+          "purpose": "Bound the work entering execution.",
+          "actions": [
+            "Use actual completion patterns and operating load",
+            "Agree limits and a clear exception owner"
+          ],
+          "outputs": [
+            "intake and work-in-progress policy"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Make trade-offs explicit",
+          "purpose": "Prevent priority from adding invisible capacity.",
+          "actions": [
+            "Require an accepted request to fit capacity or displace work",
+            "Communicate deferral, stopping, and changed expectations"
+          ],
+          "outputs": [
+            "reviewed intake decisions"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Inspect flow and exceptions",
+          "purpose": "Adjust from actual demand and outcomes.",
+          "actions": [
+            "Review aging work and repeated expedite use",
+            "Revise limits when evidence or responsibilities change"
+          ],
+          "outputs": [
+            "intake review and corrective actions"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which existing commitment gives way to an urgent request?",
+        "Does acceptance include enough information to begin?"
+      ],
+      "commonMistakes": [
+        "treating every captured ticket as a promise",
+        "using limits without an exception or stopping policy"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "expedites bypass every limit",
+        "old work remains nominally committed after displacement"
+      ],
+      "artifactsToProduce": [
+        "commitment and queue inventory",
+        "intake and work-in-progress policy",
+        "reviewed intake decisions",
+        "intake review and corrective actions"
+      ],
+      "successSignals": [
+        "stakeholders know whether a request is accepted",
+        "the team finishes work with fewer avoidable switches"
+      ],
+      "followUpActions": [
+        "review recurring demand classes and capacity assumptions"
+      ],
+      "metricsOrSignals": [
+        "work in progress and age",
+        "arrivals versus completed work by consistent boundary"
+      ],
+      "aiCanHelpWith": [
+        "clustering incoming demand",
+        "identifying duplicate requests"
+      ],
+      "aiCanMakeWorseBy": [
+        "making ticket creation look like delivery capacity"
+      ],
+      "aiSpecificNotes": "Use generation to clarify requests while retaining human authority over commitments and trade-offs.",
+      "relatedFailureModes": [
+        "intake-overload",
+        "priority-inflation"
+      ],
+      "relatedRedFlags": [
+        "work-enters-faster-than-it-leaves",
+        "everything-is-urgent"
+      ],
+      "relatedTechDecisions": [
+        "kanban-vs-scrum",
+        "scope-flexibility-vs-date-certainty"
+      ],
+      "relatedPlaybooks": [
+        "make-work-exit-rate-visible",
+        "restore-priority-meaning",
+        "turn-recurring-urgent-work-into-managed-work"
+      ],
+      "examplePromptsOrQuestions": [
+        "What stops if we accept this now?",
+        "Which obligations consume the capacity we think is available?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "connect-research-to-open-decisions",
+      "title": "Connect research to open decisions",
+      "situation": "Research findings rarely influence product or design choices.",
+      "category": "delivery",
+      "summary": "Tie evidence gathering to choices that can still change, with accountable owners and explicit implications.",
+      "introduction": "Research produces useful observations, but findings arrive after the team has already committed to a solution. More reports will not fix a decision process that has no place to use them. Start with an unresolved choice, establish what evidence could influence it, and connect the findings to a named owner before design and delivery harden around assumptions.",
+      "goal": "Make research reduce uncertainty in decisions that are still genuinely open.",
+      "useWhen": [
+        "research and roadmap cycles are disconnected",
+        "findings disappear between discovery and implementation"
+      ],
+      "doNotUseWhen": [
+        "the requested study is merely intended to endorse a fixed decision"
+      ],
+      "whyThisMatters": "Evidence has limited practical value when the relevant commitment cannot change or nobody owns applying it.",
+      "whatGoodLooksLike": [
+        "each inquiry has a decision and evidence consumer",
+        "design choices record how findings changed or qualified them"
+      ],
+      "inputs": [
+        "open decisions",
+        "current assumptions and existing evidence"
+      ],
+      "rolesInvolved": [
+        "product owner",
+        "researcher",
+        "designer",
+        "engineering representative"
+      ],
+      "primaryOwner": "product owner",
+      "estimatedTimeHorizon": "one decision or discovery cycle",
+      "difficulty": "medium",
+      "prerequisites": [
+        "decision owners can explain what remains flexible"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Name the open choice",
+          "purpose": "Prevent research without a usable destination.",
+          "actions": [
+            "Identify the decision, owner, and commitment date",
+            "State the uncertain assumption and cost of being wrong"
+          ],
+          "outputs": [
+            "decision-linked research question"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Choose proportionate evidence",
+          "purpose": "Match the inquiry to the uncertainty.",
+          "actions": [
+            "Review evidence already available",
+            "Agree suitable methods, limitations, and a useful timing boundary"
+          ],
+          "outputs": [
+            "bounded evidence plan"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Interpret with decision owners",
+          "purpose": "Carry source meaning into the choice.",
+          "actions": [
+            "Review findings and conflicting observations together",
+            "Distinguish supported conclusions from remaining uncertainty"
+          ],
+          "outputs": [
+            "findings and decision implications"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Close the learning loop",
+          "purpose": "Connect the decision to subsequent use.",
+          "actions": [
+            "Record how evidence changed or qualified the choice",
+            "Check relevant outcomes and unresolved questions after delivery"
+          ],
+          "outputs": [
+            "decision and follow-up evidence record"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Can this evidence still change the commitment?",
+        "Does the question require specialist research support?"
+      ],
+      "commonMistakes": [
+        "requesting validation of a predetermined solution",
+        "treating one finding as a universal population claim"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the inquiry has no decision owner",
+        "research timing follows the irreversible commitment"
+      ],
+      "artifactsToProduce": [
+        "decision-linked research question",
+        "bounded evidence plan",
+        "findings and decision implications",
+        "decision and follow-up evidence record"
+      ],
+      "successSignals": [
+        "design reviews can trace important choices to evidence",
+        "contradictory findings remain visible"
+      ],
+      "followUpActions": [
+        "compare the implemented outcome with the assumptions the inquiry addressed"
+      ],
+      "metricsOrSignals": [
+        "open decisions with an evidence plan",
+        "research findings considered before commitment"
+      ],
+      "aiCanHelpWith": [
+        "organizing source observations",
+        "locating related prior findings"
+      ],
+      "aiCanMakeWorseBy": [
+        "compressing conflicting evidence into confident generalizations"
+      ],
+      "aiSpecificNotes": "Preserve source observations and limitations when reviewing generated synthesis.",
+      "relatedFailureModes": [
+        "discovery-theater",
+        "feature-factory-trap"
+      ],
+      "relatedRedFlags": [
+        "research-findings-never-appear-in-design-reviews",
+        "team-cannot-name-which-features-moved-key-metrics"
+      ],
+      "relatedTechDecisions": [
+        "continuous-discovery-vs-project-based-research",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "relatedPlaybooks": [
+        "run-decision-records-with-trade-offs",
+        "measure-durable-outcomes-not-artifact-volume"
+      ],
+      "examplePromptsOrQuestions": [
+        "What would we do differently if this assumption were false?",
+        "Which choice can this inquiry actually influence?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "make-work-exit-rate-visible",
+      "title": "Make the work exit rate visible",
+      "situation": "Intake and local activity are visible, but end-to-end completion and waiting work are not.",
+      "category": "delivery",
+      "summary": "Measure completion at a meaningful workflow boundary and explain waiting work alongside incoming demand.",
+      "introduction": "Tickets move through several local stages, but the team cannot clearly show how much work becomes usable over time. Different definitions of completion make arrival and departure counts difficult to compare. Establish one meaningful exit boundary and follow work through it so planning can account for actual completion, waiting, and variation without reducing progress to activity alone.",
+      "goal": "Support capacity and commitment decisions with a consistent view of completed work and unfinished obligations.",
+      "useWhen": [
+        "queues grow despite healthy local status",
+        "planning uses started or closed tickets without a shared completion boundary"
+      ],
+      "doNotUseWhen": [
+        "the proposed metric would compare individuals or fundamentally different work without context"
+      ],
+      "whyThisMatters": "Starting or moving work does not establish the capacity available to finish additional commitments.",
+      "whatGoodLooksLike": [
+        "arrival and exit boundaries are consistent",
+        "counts are interpreted with work type, age, and outcome context"
+      ],
+      "inputs": [
+        "workflow states",
+        "completion and arrival histories"
+      ],
+      "rolesInvolved": [
+        "delivery lead",
+        "team representatives",
+        "product owner"
+      ],
+      "primaryOwner": "delivery lead",
+      "estimatedTimeHorizon": "several days to define and inspect a baseline",
+      "difficulty": "medium",
+      "prerequisites": [
+        "access to representative workflow records and owners"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Define meaningful exit",
+          "purpose": "Make the count represent a usable commitment.",
+          "actions": [
+            "Agree what completion guarantees for this workflow",
+            "Record excluded stages and separate work types that differ materially"
+          ],
+          "outputs": [
+            "completion boundary and definitions"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Reconstruct the flow",
+          "purpose": "Use comparable evidence over time.",
+          "actions": [
+            "Count arrivals and exits at agreed boundaries",
+            "Show unfinished age and blocked work alongside the counts"
+          ],
+          "outputs": [
+            "contextual flow baseline"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Explain the difference",
+          "purpose": "Find constraints hidden by totals.",
+          "actions": [
+            "Inspect representative waiting and rework paths",
+            "Separate demand changes from altered definitions or counting practices"
+          ],
+          "outputs": [
+            "reviewed flow constraints"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Use and maintain the view",
+          "purpose": "Connect measurement to decisions.",
+          "actions": [
+            "Adjust intake or remove a constraint with a named owner",
+            "Keep definitions and uncertainty visible during future reviews"
+          ],
+          "outputs": [
+            "flow decision and measurement ownership"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Does an exit mean the same thing across the selected period?",
+        "Which work should be reported separately?"
+      ],
+      "commonMistakes": [
+        "ranking people by completed tickets",
+        "splitting items to manufacture throughput"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "definitions change without annotation",
+        "a favorable count hides growing aged work"
+      ],
+      "artifactsToProduce": [
+        "completion boundary and definitions",
+        "contextual flow baseline",
+        "reviewed flow constraints",
+        "flow decision and measurement ownership"
+      ],
+      "successSignals": [
+        "capacity discussions use actual completions and operating context",
+        "the view leads to an explicit flow or intake decision"
+      ],
+      "followUpActions": [
+        "review definitions after workflow or product changes"
+      ],
+      "metricsOrSignals": [
+        "arrivals and exits by comparable work type",
+        "unfinished work age and blocked time"
+      ],
+      "aiCanHelpWith": [
+        "finding inconsistent state transitions",
+        "summarizing blocked-work themes"
+      ],
+      "aiCanMakeWorseBy": [
+        "inferring completion from positive ticket language"
+      ],
+      "aiSpecificNotes": "Verify completion against the agreed state and evidence rather than generated interpretation.",
+      "relatedFailureModes": [
+        "intake-overload",
+        "local-optimization",
+        "ticket-theater"
+      ],
+      "relatedRedFlags": [
+        "work-enters-faster-than-it-leaves",
+        "board-looks-healthy-while-release-reality-does-not"
+      ],
+      "relatedTechDecisions": [
+        "kanban-vs-scrum",
+        "centralized-vs-team-owned-reporting"
+      ],
+      "relatedPlaybooks": [
+        "cap-intake",
+        "restore-truthful-status-reporting"
+      ],
+      "examplePromptsOrQuestions": [
+        "What can a stakeholder rely on when this work exits?",
+        "Where is accepted work waiting longest?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "repair-metric-trust-by-usage",
+      "title": "Repair metric trust through actual usage",
+      "situation": "A metric is visible but does not provide enough trusted evidence for a recurring decision.",
+      "category": "delivery",
+      "summary": "Reconcile a disputed measure with source records and a concrete operating decision before expanding reporting.",
+      "introduction": "A dashboard exists, but people still ask colleagues for the real situation before acting. Adding more charts will not resolve unclear definitions, stale inputs, or a measure that misses important work. Choose one decision the metric should support and trace its evidence with the people who use and maintain it until its meaning and limits are shared.",
+      "goal": "Make one measure understandable and dependable enough for a specified use.",
+      "useWhen": [
+        "teams dispute dashboard meaning",
+        "headline gains conflict with concrete operational or user evidence"
+      ],
+      "doNotUseWhen": [
+        "the intended use itself is unclear or unauthorized"
+      ],
+      "whyThisMatters": "Reporting effort has little value when users cannot explain what a number represents or when it should change action.",
+      "whatGoodLooksLike": [
+        "users can explain definition, scope, and limitations",
+        "a sample result reconciles with its source evidence"
+      ],
+      "inputs": [
+        "disputed metric",
+        "source records and a recurring decision"
+      ],
+      "rolesInvolved": [
+        "metric owner",
+        "operating users",
+        "data producer"
+      ],
+      "primaryOwner": "metric owner",
+      "estimatedTimeHorizon": "several days for one measure",
+      "difficulty": "medium",
+      "prerequisites": [
+        "access to source evidence and affected users"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Name the decision",
+          "purpose": "Give the metric an explicit job.",
+          "actions": [
+            "Identify who uses it and what action could change",
+            "Record the meaning users currently assume"
+          ],
+          "outputs": [
+            "metric decision contract"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Trace the evidence",
+          "purpose": "Inspect where disagreement enters.",
+          "actions": [
+            "Check source freshness, population, denominator, and exclusions",
+            "Reconcile representative cases with the displayed value"
+          ],
+          "outputs": [
+            "source reconciliation and quality gaps"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Repair and qualify",
+          "purpose": "Make limitations visible with the number.",
+          "actions": [
+            "Fix consequential definition or data problems",
+            "Document coverage limits and situations requiring other evidence"
+          ],
+          "outputs": [
+            "reviewed metric definition and caveats"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Use it with its owners",
+          "purpose": "Test trust through an actual decision.",
+          "actions": [
+            "Review a concrete case using the corrected measure",
+            "Assign maintenance and a route for reporting discrepancies"
+          ],
+          "outputs": [
+            "observed usage and stewardship plan"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Does the disagreement concern data quality or the metric’s relevance?",
+        "Which decision remains unsafe with the available evidence?"
+      ],
+      "commonMistakes": [
+        "treating distrust as resistance",
+        "changing definitions to create a more favorable trend"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "no real user can explain the metric",
+        "caveats disappear in executive summaries"
+      ],
+      "artifactsToProduce": [
+        "metric decision contract",
+        "source reconciliation and quality gaps",
+        "reviewed metric definition and caveats",
+        "observed usage and stewardship plan"
+      ],
+      "successSignals": [
+        "users reconcile important exceptions with the owner",
+        "the measure informs a decision within its supported scope"
+      ],
+      "followUpActions": [
+        "revisit discrepancies and definition changes during operating reviews"
+      ],
+      "metricsOrSignals": [
+        "unreconciled consequential discrepancies",
+        "freshness and coverage against agreed needs"
+      ],
+      "aiCanHelpWith": [
+        "grouping discrepancy reports",
+        "drafting definition comparisons"
+      ],
+      "aiCanMakeWorseBy": [
+        "smoothing missing data into a confident narrative"
+      ],
+      "aiSpecificNotes": "Retain unknowns and source limitations in any generated account of metric movement.",
+      "relatedFailureModes": [
+        "metric-myopia",
+        "ticket-theater"
+      ],
+      "relatedRedFlags": [
+        "metrics-are-visible-but-not-trusted",
+        "metric-improves-while-user-complaints-grow"
+      ],
+      "relatedTechDecisions": [
+        "centralized-vs-team-owned-reporting",
+        "team-health-vs-output-metrics"
+      ],
+      "relatedPlaybooks": [
+        "make-work-exit-rate-visible",
+        "measure-durable-outcomes-not-artifact-volume"
+      ],
+      "examplePromptsOrQuestions": [
+        "What would you do differently if this value changed?",
+        "Which actual case contradicts the dashboard?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "restore-priority-meaning",
+      "title": "Restore meaning to priority",
+      "situation": "Urgency labels and escalations have stopped communicating a workable order of commitments.",
+      "category": "delivery",
+      "summary": "Turn competing urgency labels into explicit sequencing, stopping, ownership, and exception decisions.",
+      "introduction": "Most incoming work is marked urgent, so the team can no longer infer what should happen first. New requests gain attention through escalation while existing commitments quietly slip. Restore a shared decision about what matters now, what must wait, and who can change that sequence so priority becomes a usable instruction for allocating limited capacity.",
+      "goal": "Make priorities reflect actual sequencing and accepted displacement of work.",
+      "useWhen": [
+        "the team switches repeatedly among urgent items",
+        "stakeholders cannot identify what a new priority displaces"
+      ],
+      "doNotUseWhen": [
+        "an active incident must first use its established response process"
+      ],
+      "whyThisMatters": "Capacity does not expand with the number of requests receiving exceptional labels.",
+      "whatGoodLooksLike": [
+        "the current sequence and stopping decisions are visible",
+        "exceptions have an owner and explicit consequences"
+      ],
+      "inputs": [
+        "active commitments",
+        "urgent requests and stakeholder constraints"
+      ],
+      "rolesInvolved": [
+        "product owner",
+        "delivery team",
+        "requesting stakeholders"
+      ],
+      "primaryOwner": "product owner",
+      "estimatedTimeHorizon": "one planning and operating review cycle",
+      "difficulty": "medium",
+      "prerequisites": [
+        "someone has authority to accept and communicate displacement"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Expose competing promises",
+          "purpose": "Show what labels currently conceal.",
+          "actions": [
+            "List active and waiting commitments with their consequences",
+            "Identify requests already displacing planned work"
+          ],
+          "outputs": [
+            "commitment conflict map"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Choose an actual sequence",
+          "purpose": "Compare value, constraints, and consequences together.",
+          "actions": [
+            "Agree which obligations take precedence and why",
+            "Name work that stops, waits, or changes scope"
+          ],
+          "outputs": [
+            "ordered commitments and stopping decisions"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Control exceptional change",
+          "purpose": "Make interruptions accountable.",
+          "actions": [
+            "Define who can expedite and under which conditions",
+            "Require changed expectations for any displaced work"
+          ],
+          "outputs": [
+            "expedite and communication policy"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Review the effect",
+          "purpose": "Keep prioritization connected to execution.",
+          "actions": [
+            "Inspect repeated overrides and aged work",
+            "Revise the sequence when evidence changes its assumptions"
+          ],
+          "outputs": [
+            "priority review and adjustment record"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which consequence makes this request exceptional?",
+        "Who accepts the cost of displacing an existing promise?"
+      ],
+      "commonMistakes": [
+        "renaming priority levels without choosing an order",
+        "leaving stopped work as an unchanged commitment"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the expedite path becomes normal intake",
+        "stakeholders receive incompatible promises"
+      ],
+      "artifactsToProduce": [
+        "commitment conflict map",
+        "ordered commitments and stopping decisions",
+        "expedite and communication policy",
+        "priority review and adjustment record"
+      ],
+      "successSignals": [
+        "teams can state what to finish next and what waits",
+        "new urgent work triggers an explicit trade-off"
+      ],
+      "followUpActions": [
+        "address recurring sources of exceptional demand"
+      ],
+      "metricsOrSignals": [
+        "expedites and displaced commitments",
+        "unfinished age by agreed priority"
+      ],
+      "aiCanHelpWith": [
+        "identifying overlapping requests",
+        "summarizing consequences for review"
+      ],
+      "aiCanMakeWorseBy": [
+        "assigning urgency from persuasive wording instead of agreed authority"
+      ],
+      "aiSpecificNotes": "Keep sequencing and risk acceptance with accountable people, using AI to organize the evidence.",
+      "relatedFailureModes": [
+        "priority-inflation",
+        "intake-overload",
+        "stakeholder-capture"
+      ],
+      "relatedRedFlags": [
+        "everything-is-urgent",
+        "nobody-can-say-what-the-company-will-stop-doing"
+      ],
+      "relatedTechDecisions": [
+        "kanban-vs-scrum",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "relatedPlaybooks": [
+        "cap-intake",
+        "frame-scope-time-quality-explicitly"
+      ],
+      "examplePromptsOrQuestions": [
+        "What will we stop to make this first?",
+        "Which promise changes if this request arrives today?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "restore-truthful-status-reporting",
+      "title": "Restore truthful status reporting",
+      "situation": "Reported progress and actual readiness repeatedly diverge.",
+      "category": "delivery",
+      "summary": "Describe readiness, remaining obligations, uncertainty, and decisions from inspectable delivery evidence.",
+      "introduction": "Status reports remain positive while the team describes unresolved work and weak confidence in the release. Participants may be using different completion boundaries or softening uncertainty as information moves upward. Rebuild the report around concrete readiness conditions and required decisions so stakeholders can act on the same reality the delivery team is managing.",
+      "goal": "Give stakeholders a usable account of delivery evidence, uncertainty, and choices.",
+      "useWhen": [
+        "local green status hides end-to-end delay",
+        "near-completion claims persist without stable exit criteria"
+      ],
+      "doNotUseWhen": [
+        "the immediate need is incident communication through an active incident process"
+      ],
+      "whyThisMatters": "Decisions based on unsupported confidence make trade-offs and recovery arrive later and at higher cost.",
+      "whatGoodLooksLike": [
+        "claims link to readiness evidence and residual work",
+        "uncertainty produces a specific decision or follow-up"
+      ],
+      "inputs": [
+        "delivery commitments",
+        "readiness conditions and current evidence"
+      ],
+      "rolesInvolved": [
+        "delivery lead",
+        "engineering and product owners",
+        "dependent stakeholders"
+      ],
+      "primaryOwner": "delivery lead",
+      "estimatedTimeHorizon": "the next reporting cycle",
+      "difficulty": "medium",
+      "prerequisites": [
+        "leaders permit uncertainty and problems to be reported without punishment"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Agree what is being reported",
+          "purpose": "Replace incompatible interpretations of progress.",
+          "actions": [
+            "Name the outcome and completion boundary",
+            "List technical, operational, and external readiness conditions"
+          ],
+          "outputs": [
+            "shared readiness model"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Inspect current evidence",
+          "purpose": "Separate verified progress from assumptions.",
+          "actions": [
+            "Review each condition with its owner and source",
+            "Identify residual work, dependencies, and unknowns"
+          ],
+          "outputs": [
+            "evidence-backed readiness inventory"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "State the required choices",
+          "purpose": "Make uncertainty actionable.",
+          "actions": [
+            "Explain changed assumptions and likely consequences",
+            "Request a named decision about scope, timing, risk, or support"
+          ],
+          "outputs": [
+            "status account with decisions and owners"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Close the feedback loop",
+          "purpose": "Prevent polished summaries from replacing reality.",
+          "actions": [
+            "Have operating owners verify the account",
+            "Track decisions and compare the next report with observed outcomes"
+          ],
+          "outputs": [
+            "verified report and follow-up history"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which claim is verified and which is still an estimate?",
+        "What must change in the commitment when readiness is missing?"
+      ],
+      "commonMistakes": [
+        "replacing green language with pessimism unsupported by evidence",
+        "counting locally complete work as release-ready"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "positive wording survives contradictory owner evidence",
+        "unknowns have no investigation or decision owner"
+      ],
+      "artifactsToProduce": [
+        "shared readiness model",
+        "evidence-backed readiness inventory",
+        "status account with decisions and owners",
+        "verified report and follow-up history"
+      ],
+      "successSignals": [
+        "stakeholders can identify remaining conditions and choices",
+        "reports change when the evidence changes"
+      ],
+      "followUpActions": [
+        "review repeated surprises and adjust the readiness model"
+      ],
+      "metricsOrSignals": [
+        "unsupported readiness claims",
+        "overdue decisions and unresolved conditions"
+      ],
+      "aiCanHelpWith": [
+        "organizing readiness evidence",
+        "checking reports for missing owners and decisions"
+      ],
+      "aiCanMakeWorseBy": [
+        "compressing qualifications into an unjustified favorable summary"
+      ],
+      "aiSpecificNotes": "Verify generated reporting against the original evidence and preserve uncertainty explicitly.",
+      "relatedFailureModes": [
+        "ticket-theater",
+        "long-tail-release",
+        "local-optimization"
+      ],
+      "relatedRedFlags": [
+        "board-looks-healthy-while-release-reality-does-not",
+        "reporting-looks-healthier-than-delivery-feels",
+        "the-release-has-been-almost-ready-for-more-than-two-weeks"
+      ],
+      "relatedTechDecisions": [
+        "centralized-vs-team-owned-reporting",
+        "continuous-delivery-vs-milestone-releases"
+      ],
+      "relatedPlaybooks": [
+        "make-work-exit-rate-visible",
+        "recover-a-slipping-project",
+        "frame-scope-time-quality-explicitly"
+      ],
+      "examplePromptsOrQuestions": [
+        "What can someone inspect to verify this claim?",
+        "Which decision would reduce the uncertainty we are reporting?"
+      ],
+      "patternConfidence": "medium-high"
     }
   ]
 }

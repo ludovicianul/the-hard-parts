@@ -252,7 +252,7 @@ Not:
 
 * headlines should feel strong and deliberate
 * metadata labels can be mono or mono-like if used sparingly
-* body copy must remain highly readable for long pages
+* Source Serif 4 sets long-form body copy, with self-hosted roman and italic fonts
 * avoid relying on giant type as the only design move
 
 ---
@@ -368,11 +368,11 @@ A good detail page should feel like:
 Keep the assertive mastheads, outer frames, section index, and closing bands.
 The body uses a quieter hierarchy so that explanations and actions remain easy to follow.
 
-Every catalog entry begins its body with a short authored introduction before
-the orientation facts. It establishes the situation, mechanism, and stakes in
-plain prose; it does not need another heading or visual treatment. Section
-lead-ins explain the purpose of comparisons, checklists, and procedures where
-that context is needed.
+Each catalog entry opens with its title, summary, and authored introduction.
+On wide screens the profile sits beside the masthead and introduction. On
+phones the profile follows the introduction, with the key facts visible and
+the additional reference fields expandable. Barlow Semi Condensed gives the
+entry title a distinct voice inside the black masthead.
 
 - Use connected prose for definitions, causal explanations, and the failure arc.
 - Use bullets for independent signs, conditions, and checks. Keep one neutral marker style without rules between every item.

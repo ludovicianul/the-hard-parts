@@ -1,14 +1,11 @@
 ---
 import EntryDetailLayout from "@/layouts/EntryDetailLayout.astro";
-import Tag from "@/components/Tag.astro";
 import EntryAiNotes from "@/components/EntryAiNotes.astro";
 import InlineList from "@/components/InlineList.astro";
 import { listEntries } from "@/lib/load";
 import { formatRefCode, partitionRefs } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
-import { severityTagVariant } from "@/lib/attribute-scales";
 import type { PlaybookEntry } from "@/content/schemas/playbook";
-import "@/styles/stage-detail.css";
 
 export async function getStaticPaths() {
   ensureValidated();
@@ -21,7 +18,6 @@ const entry = entries.find((item) => item.slug === slug);
 if (!entry) throw new Error(`Playbook not found for slug "${slug}"`);
 const entryIndex = entries.findIndex((item) => item.slug === entry.slug);
 const { refCode } = formatRefCode("EP", entryIndex, entries.length);
-const difficultyVariant = entry.difficulty ? severityTagVariant(entry.difficulty) : "outline";
 
 const capFirst = (value: string | undefined | null): string => {
   if (typeof value !== "string") return "";
@@ -63,46 +59,45 @@ const relationshipGroups = [
   .map((group) => ({ ...group, ...partitionRefs(group.refs) }))
   .filter((group) => group.resolved.length > 0 || group.unresolved.length > 0);
 const sections = [
-  { id: "situation", label: "The situation", shown: hasSituation },
-  { id: "why", label: "Why this matters", shown: true },
+  { id: "situation", label: "When to use it", shown: hasSituation },
   { id: "before", label: "Before you start", shown: hasBefore },
-  { id: "procedure", label: "The procedure", shown: Boolean(entry.steps?.length) },
-  { id: "judgment", label: "Decisions and pitfalls", shown: hasJudgment },
+  { id: "procedure", label: "The procedure", shown: Boolean(entry.steps.length) },
   { id: "outcomes", label: "Completion and follow-up", shown: hasOutcomes },
-  { id: "ai", label: "AI effects", shown: hasAi },
+  { id: "judgment", label: "Decisions and pitfalls", shown: hasJudgment },
+  { id: "why", label: "Why this matters", shown: true },
+  { id: "ai", label: "How AI affects this playbook", shown: hasAi },
   { id: "connected", label: "Connected playbooks", shown: relationshipGroups.length > 0 },
-].filter((section) => section.shown).map((section, index) => ({ ...section, step: String(index + 1).padStart(2, "0") }));
-const numberFor = (id: string) => sections.find((section) => section.id === id)?.step ?? "";
+].filter(({ shown }) => shown);
 ---
-<EntryDetailLayout code="EP" title={entry.title} summary={entry.summary} introduction={entry.introduction} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug} tocItems={sections}>
-  <Fragment slot="header-stamp">
-    {entry.difficulty && <Tag label={`Difficulty ${entry.difficulty}`} variant={difficultyVariant} size="sm" />}
-    <Tag label={`Owner ${entry.primaryOwner}`} variant="yellow" size="sm" />
-  </Fragment>
-
-  <section class="sg-orientation" aria-label="Playbook orientation">
-    <dl class="sg-facts">
-      {entry.difficulty && <div class="sg-facts__alert"><dt>Difficulty</dt><dd>{entry.difficulty}</dd></div>}
-      {entry.estimatedTimeHorizon && <div><dt>Time horizon</dt><dd>{entry.estimatedTimeHorizon}</dd></div>}
-      <div><dt>Primary owner</dt><dd>{entry.primaryOwner}</dd></div>
-      <div><dt>Confidence</dt><dd>{entry.patternConfidence}</dd></div>
-    </dl>
-    <div class="sg-identity">
-      <div><span>Situation</span><p>{entry.situation}</p></div>
-      <div><span>Goal</span><p>{entry.goal}</p></div>
-      <div><span>Roles involved</span><p>{entry.rolesInvolved.join(" · ")}</p></div>
-    </div>
-  </section>
-
+<EntryDetailLayout
+  code="EP"
+  title={entry.title}
+  summary={entry.summary}
+  introduction={entry.introduction}
+  subcategory={pretty(entry.category)}
+  refCode={refCode}
+  slug={entry.slug}
+  tocItems={sections}
+  facts={[
+    { label: "Lead", value: entry.primaryOwner },
+    { label: "Difficulty", value: entry.difficulty },
+    { label: "Time horizon", value: entry.estimatedTimeHorizon },
+    { label: "Pattern confidence", value: entry.patternConfidence },
+  ]}
+  context={{ label: "Goal", value: entry.goal }}
+  otherDetails={[
+    { label: "Situation", value: entry.situation },
+    { label: "Roles involved", value: entry.rolesInvolved },
+  ]}
+  shortcutIds={[hasBefore ? "before" : "situation", "procedure"]}
+>
   {hasSituation && <section class="sg-section" id="situation">
-    <header class="sg-section__head"><span>{numberFor("situation")} · Fit</span><h2>The situation</h2><p>Confirm that the procedure fits the problem and constraints you actually have before investing in its steps.</p></header>
+    <header class="sg-section__head"><h2>When to use it</h2></header>
     <div class="sg-two-grid">{entry.useWhen?.length && <section class="sg-card"><h3>Use when</h3><ul>{capItems(entry.useWhen).map((item) => <li>{item}</li>)}</ul></section>}{entry.doNotUseWhen?.length && <section class="sg-card"><h3>Do not use when</h3><ul>{capItems(entry.doNotUseWhen).map((item) => <li>{item}</li>)}</ul></section>}</div>
   </section>}
 
-  <section class="sg-section" id="why"><header class="sg-section__head"><span>{numberFor("why")} · Purpose</span><h2>Why this matters</h2></header><div class="sg-prose"><p class="sg-lede">{capFirst(entry.whyThisMatters)}</p></div></section>
-
   {hasBefore && <section class="sg-section" id="before">
-    <header class="sg-section__head"><span>{numberFor("before")} · Preparation</span><h2>Before you start</h2><p>Gather the information the work depends on and resolve the prerequisites that would otherwise block progress partway through.</p></header>
+    <header class="sg-section__head"><h2>Before you start</h2></header>
     <div class="sg-stack">
       {entry.inputs?.length && <p class="ep-inventory"><strong>Have ready:</strong> <InlineList items={entry.inputs} /></p>}
       {entry.prerequisites?.length && <section class="sg-card"><h3>Prerequisites</h3><ul>{capItems(entry.prerequisites).map((item) => <li>{item}</li>)}</ul></section>}
@@ -110,7 +105,7 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
   </section>}
 
   {entry.steps?.length && <section class="sg-section" id="procedure">
-    <header class="sg-section__head"><span>{numberFor("procedure")} · Procedure</span><h2>The procedure</h2><p>Follow the steps in order, retaining the outputs as evidence of the work. Each purpose statement explains what the step is intended to establish.</p></header>
+    <header class="sg-section__head"><h2>The procedure</h2></header>
     <ol class="ep-procedure" role="list">{entry.steps.map((step) => <li value={step.step}>
       <span class="ep-procedure__number" aria-hidden="true">{String(step.step).padStart(2, "0")}</span>
       <div class="ep-procedure__body">
@@ -122,17 +117,8 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
     </li>)}</ol>
   </section>}
 
-  {hasJudgment && <section class="sg-section" id="judgment">
-    <header class="sg-section__head"><span>{numberFor("judgment")} · Judgment</span><h2>Decisions and pitfalls</h2><p>Resolve these choices with the people who own the work. If the warning signs appear, revisit the approach before continuing.</p></header>
-    <div class="sg-stack">
-      {decisionQuestions.length > 0 && <section class="sg-card"><h3>Questions to resolve</h3><ul>{decisionQuestions.map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.commonMistakes?.length && <section class="sg-card"><h3>Common mistakes</h3><ul>{capItems(entry.commonMistakes).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.warningSignsYouAreDoingItWrong?.length && <section class="sg-card"><h3>Signs to adjust course</h3><ul>{capItems(entry.warningSignsYouAreDoingItWrong).map((item) => <li>{item}</li>)}</ul></section>}
-    </div>
-  </section>}
-
   {hasOutcomes && <section class="sg-section" id="outcomes">
-    <header class="sg-section__head"><span>{numberFor("outcomes")} · Completion</span><h2>Completion and follow-up</h2><p>Use these checks to establish whether the work achieved its purpose and what needs continued attention after the procedure ends.</p></header>
+    <header class="sg-section__head"><h2>Completion and follow-up</h2></header>
     <div class="sg-stack">
       <section class="sg-card" id="what-good"><h3>What good looks like</h3><ul>{completionChecks.map((item) => <li>{item}</li>)}</ul></section>
       {additionalArtifacts.length > 0 && <p class="ep-inventory"><strong>Additional artifacts:</strong> <InlineList items={additionalArtifacts} /></p>}
@@ -141,12 +127,23 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
     </div>
   </section>}
 
+  {hasJudgment && <section class="sg-section" id="judgment">
+    <header class="sg-section__head"><h2>Decisions and pitfalls</h2></header>
+    <div class="sg-stack">
+      {decisionQuestions.length > 0 && <section class="sg-card"><h3>Questions to resolve</h3><ul>{decisionQuestions.map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.commonMistakes?.length && <section class="sg-card"><h3>Common mistakes</h3><ul>{capItems(entry.commonMistakes).map((item) => <li>{item}</li>)}</ul></section>}
+      {entry.warningSignsYouAreDoingItWrong?.length && <section class="sg-card"><h3>Signs to adjust course</h3><ul>{capItems(entry.warningSignsYouAreDoingItWrong).map((item) => <li>{item}</li>)}</ul></section>}
+    </div>
+  </section>}
+
+  <section class="sg-section" id="why"><header class="sg-section__head"><h2>Why this matters</h2></header><div class="sg-prose"><p class="sg-lede">{capFirst(entry.whyThisMatters)}</p></div></section>
+
   {hasAi && <section class="sg-section" id="ai">
-    <header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects this playbook</h2></header>
+    <header class="sg-section__head"><h2>How AI affects this playbook</h2></header>
     <EntryAiNotes helps={entry.aiCanHelpWith} risks={entry.aiCanMakeWorseBy} synthesis={capFirst(entry.aiSpecificNotes)} />
   </section>}
 
-  {relationshipGroups.length > 0 && <section class="sg-section" id="connected"><header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected playbooks</h2></header><div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>PEND</small></li>)}</ul></section>)}</div></section>}
+  {relationshipGroups.length > 0 && <section class="sg-section" id="connected"><header class="sg-section__head"><h2>Connected playbooks</h2></header><div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>Entry unavailable</small></li>)}</ul></section>)}</div></section>}
 
   <footer class="sg-end"><span>{refCode} · End of playbook</span><a href="/engineering-playbook">All playbooks →</a></footer>
 </EntryDetailLayout>

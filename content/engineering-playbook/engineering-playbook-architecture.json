@@ -2265,6 +2265,738 @@
         "Is temporary duplication cheaper than permanent coordination?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "audit-shared-layer-usage",
+      "title": "Audit shared-layer usage",
+      "situation": "A shared library, service, or platform exists, but its real usage and support obligations are poorly understood.",
+      "category": "architecture",
+      "summary": "Trace actual consumers and operating obligations before expanding, simplifying, or retiring shared capabilities.",
+      "introduction": "A shared component has accumulated features, but its maintainers cannot clearly describe who depends on each one or what burden it removes. Source-level elegance does not establish consumer value. This audit follows actual use and support obligations so the team can distinguish a useful shared capability from speculative investment or a dependency that needs a safer retirement path.",
+      "goal": "Make decisions about existing shared capabilities from consumer evidence.",
+      "useWhen": [
+        "expansion is proposed without a consumer inventory",
+        "adoption reports count registrations or downloads alone"
+      ],
+      "doNotUseWhen": [
+        "there is no existing capability to inspect; validate demand before building it"
+      ],
+      "whyThisMatters": "Unused or awkward shared behavior still creates compatibility and maintenance work for its owners.",
+      "whatGoodLooksLike": [
+        "active consumers and supported uses are named",
+        "retention and retirement decisions have evidence and owners"
+      ],
+      "inputs": [
+        "capability inventory",
+        "consumer and support evidence"
+      ],
+      "rolesInvolved": [
+        "shared-capability owner",
+        "consumer representatives",
+        "platform engineer"
+      ],
+      "primaryOwner": "shared-capability owner",
+      "estimatedTimeHorizon": "several days for a bounded capability",
+      "difficulty": "medium",
+      "prerequisites": [
+        "access to consumer owners and meaningful usage evidence"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Bound the capability",
+          "purpose": "Make the audit small enough to finish.",
+          "actions": [
+            "List supported behaviors and versions",
+            "Name the maintenance owner and intended consumers"
+          ],
+          "outputs": [
+            "bounded capability inventory"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Verify real consumption",
+          "purpose": "Distinguish nominal access from successful independent use.",
+          "actions": [
+            "Trace representative consumer workflows",
+            "Confirm production dependence and recurring support needs with owners"
+          ],
+          "outputs": [
+            "consumer and usage map"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Price the obligation",
+          "purpose": "Expose the cost of keeping the shared promise.",
+          "actions": [
+            "Record compatibility, change, and support work",
+            "Identify duplicated local workarounds and abandoned paths"
+          ],
+          "outputs": [
+            "support and compatibility ledger"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Decide and follow through",
+          "purpose": "Make changes without surprising dependents.",
+          "actions": [
+            "Choose retain, improve, localize, or retire for each capability",
+            "Agree consumer migration and verification before removal"
+          ],
+          "outputs": [
+            "capability decisions and migration owners"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which differences still justify shared ownership?",
+        "What evidence is missing before retirement?"
+      ],
+      "commonMistakes": [
+        "equating package downloads with useful adoption",
+        "removing low-use behavior before checking critical dependence"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the inventory has no confirmed consumer owners",
+        "proposed expansion precedes workflow evidence"
+      ],
+      "artifactsToProduce": [
+        "bounded capability inventory",
+        "consumer and usage map",
+        "support and compatibility ledger",
+        "capability decisions and migration owners"
+      ],
+      "successSignals": [
+        "consumer owners can verify the retained value",
+        "support obligations influence the roadmap"
+      ],
+      "followUpActions": [
+        "revisit the inventory after the next adoption or retirement decision"
+      ],
+      "metricsOrSignals": [
+        "independently active consumers",
+        "support work by capability"
+      ],
+      "aiCanHelpWith": [
+        "locating candidate call sites",
+        "clustering support requests"
+      ],
+      "aiCanMakeWorseBy": [
+        "mistaking generated or dormant references for active adoption"
+      ],
+      "aiSpecificNotes": "Verify inferred consumers with owners and actual execution evidence.",
+      "relatedFailureModes": [
+        "platform-before-product",
+        "abstraction-addiction"
+      ],
+      "relatedRedFlags": [
+        "platform-has-more-features-than-active-users",
+        "reusability-is-discussed-more-than-actual-usage"
+      ],
+      "relatedTechDecisions": [
+        "shared-platform-vs-team-owned-components",
+        "platform-vs-stream-aligned-teams"
+      ],
+      "relatedPlaybooks": [
+        "validate-internal-platform-demand",
+        "audit-a-shared-layer-for-accidental-complexity"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which workflow would break if this disappeared?",
+        "What work does the supported path save?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "rebalance-test-strategy",
+      "title": "Rebalance the test strategy",
+      "situation": "Existing tests are slow, untrusted, or poorly matched to the failures the product experiences.",
+      "category": "architecture",
+      "summary": "Allocate test evidence to actual failure risks while keeping feedback useful during development.",
+      "introduction": "The suite is growing, but failures still escape and reliable feedback takes too long. More tests at one layer may repeat existing evidence while leaving another boundary exposed. Review representative failures and daily development needs together, then make bounded changes to where confidence is created and how the remaining risks are checked.",
+      "goal": "Create credible, timely evidence for important behavior and boundaries.",
+      "useWhen": [
+        "escapes recur despite a large suite",
+        "broad tests dominate routine feedback"
+      ],
+      "doNotUseWhen": [
+        "the immediate need is incident containment before strategy review"
+      ],
+      "whyThisMatters": "An effective test portfolio must detect consequential failures at a cost the team can sustain.",
+      "whatGoodLooksLike": [
+        "important risks have identifiable checks",
+        "feedback becomes actionable without hiding unresolved gaps"
+      ],
+      "inputs": [
+        "recent escapes",
+        "test timing and failure histories"
+      ],
+      "rolesInvolved": [
+        "quality lead",
+        "developers",
+        "service owners"
+      ],
+      "primaryOwner": "quality lead",
+      "estimatedTimeHorizon": "one or two iterations for a targeted change",
+      "difficulty": "medium",
+      "prerequisites": [
+        "agreement on important behaviors and failure consequences"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Map risks to evidence",
+          "purpose": "Start with what must be protected.",
+          "actions": [
+            "Trace recent defects and critical workflows to existing checks",
+            "Identify missing assertions, cases, and boundary coverage"
+          ],
+          "outputs": [
+            "risk-to-check map"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Inspect feedback cost",
+          "purpose": "Locate delay and unreliable signals.",
+          "actions": [
+            "Separate queueing, execution, and diagnosis time",
+            "Identify duplicated evidence and flaky dependencies"
+          ],
+          "outputs": [
+            "feedback-cost baseline"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Change one slice",
+          "purpose": "Improve confidence without a wholesale suite rewrite.",
+          "actions": [
+            "Add or strengthen the smallest effective check",
+            "Retire overlap only after equivalent protection is demonstrated"
+          ],
+          "outputs": [
+            "bounded test portfolio change"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Validate the strategy",
+          "purpose": "Check whether the new evidence is useful.",
+          "actions": [
+            "Demonstrate detection of representative broken behavior",
+            "Review feedback quality and residual risks with owners"
+          ],
+          "outputs": [
+            "reviewed confidence and feedback results"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which risk needs a real integration boundary?",
+        "Which expensive test provides unique evidence?"
+      ],
+      "commonMistakes": [
+        "chasing a universal test ratio",
+        "deleting slow checks before understanding their protection"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "test count is the main success measure",
+        "quarantine has no owner or expiry"
+      ],
+      "artifactsToProduce": [
+        "risk-to-check map",
+        "feedback-cost baseline",
+        "bounded test portfolio change",
+        "reviewed confidence and feedback results"
+      ],
+      "successSignals": [
+        "engineers can locate protection for important changes",
+        "representative failures produce clear actionable signals"
+      ],
+      "followUpActions": [
+        "adjust the map after escaped failures or material boundary changes"
+      ],
+      "metricsOrSignals": [
+        "time to actionable feedback",
+        "escaped failures by missing protection"
+      ],
+      "aiCanHelpWith": [
+        "clustering test overlap",
+        "suggesting candidate edge cases"
+      ],
+      "aiCanMakeWorseBy": [
+        "copying implementation assumptions into generated expectations"
+      ],
+      "aiSpecificNotes": "Establish expected outcomes independently before accepting generated assertions.",
+      "relatedFailureModes": [
+        "test-theater",
+        "weak-evaluation-discipline"
+      ],
+      "relatedRedFlags": [
+        "bugs-appear-in-high-coverage-areas",
+        "test-count-is-high-but-confidence-is-low",
+        "pipeline-is-slow-and-flaky"
+      ],
+      "relatedTechDecisions": [
+        "unit-vs-integration-test-balance",
+        "test-pyramid-vs-heavy-end-to-end"
+      ],
+      "relatedPlaybooks": [
+        "add-consumer-driven-contract-tests",
+        "improve-testability-without-stopping-delivery"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which check would catch this broken behavior?",
+        "What important risk remains untested?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "add-consumer-driven-contract-tests",
+      "title": "Add consumer-driven contract tests",
+      "situation": "Consumer and provider changes can break an interface despite locally passing tests.",
+      "category": "architecture",
+      "summary": "Verify actual consumer expectations against a provider before interface changes reach dependent systems.",
+      "introduction": "A service consumer depends on details that a provider can change without noticing the consequences. A schema alone may not capture the particular interactions that consumer code expects. Consumer-driven contract checks turn those expectations into examples exercised by the consumer and verified against the provider, adding compatibility evidence alongside the tests each system already owns.",
+      "goal": "Detect incompatibility in supported interactions before exposing affected consumers.",
+      "useWhen": [
+        "teams release independently across a stable interaction boundary",
+        "consumer assumptions repeatedly surface through incidents"
+      ],
+      "doNotUseWhen": [
+        "the missing evidence concerns full business workflow correctness beyond the interface"
+      ],
+      "whyThisMatters": "Separate teams need a repeatable way to check the interface assumptions their changes must preserve.",
+      "whatGoodLooksLike": [
+        "expectations come from actual consumer behavior",
+        "provider verification uses identifiable versions and states"
+      ],
+      "inputs": [
+        "consumer interactions",
+        "provider behavior and version information"
+      ],
+      "rolesInvolved": [
+        "consumer developer",
+        "provider developer",
+        "quality engineer"
+      ],
+      "primaryOwner": "integration owner",
+      "estimatedTimeHorizon": "several days for one interaction boundary",
+      "difficulty": "medium",
+      "prerequisites": [
+        "consumer and provider owners agree what compatibility means"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Select a real interaction",
+          "purpose": "Keep expectations grounded in actual use.",
+          "actions": [
+            "Identify a consequential consumer request or message",
+            "Record the response or content that consumer code relies on"
+          ],
+          "outputs": [
+            "owned interaction example"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Exercise the consumer",
+          "purpose": "Keep examples connected to implementation.",
+          "actions": [
+            "Drive the actual consumer client against a controlled test double",
+            "Capture only expectations required by the supported interaction"
+          ],
+          "outputs": [
+            "versioned consumer contract"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Verify the provider",
+          "purpose": "Test expectations against provider behavior.",
+          "actions": [
+            "Establish deterministic provider states",
+            "Run the contract examples against the provider implementation"
+          ],
+          "outputs": [
+            "provider verification result"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Connect to change decisions",
+          "purpose": "Use compatibility evidence for the versions being released.",
+          "actions": [
+            "Identify the relevant consumer and provider versions",
+            "Agree failure ownership and verify compatibility before affected deployment"
+          ],
+          "outputs": [
+            "compatibility decision and ownership path"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which expectations are required versus incidental?",
+        "Which deployed or supported versions must remain compatible?"
+      ],
+      "commonMistakes": [
+        "handwriting contracts detached from consumer tests",
+        "treating contract success as complete workflow validation"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "verification results lack version identities",
+        "fixtures contradict actual provider behavior"
+      ],
+      "artifactsToProduce": [
+        "owned interaction example",
+        "versioned consumer contract",
+        "provider verification result",
+        "compatibility decision and ownership path"
+      ],
+      "successSignals": [
+        "an incompatible change fails a relevant verification",
+        "both sides can locate the failed expectation and owner"
+      ],
+      "followUpActions": [
+        "evolve and retire expectations with their supported consumers"
+      ],
+      "metricsOrSignals": [
+        "interface escapes missed by verification",
+        "time from incompatibility detection to diagnosis"
+      ],
+      "aiCanHelpWith": [
+        "finding candidate expectations in client code",
+        "drafting setup for provider states"
+      ],
+      "aiCanMakeWorseBy": [
+        "asserting every observed field as a permanent obligation"
+      ],
+      "aiSpecificNotes": "Have consumer and provider owners review generated expectations for necessity and real behavior.",
+      "relatedFailureModes": [
+        "interface-contract-neglect",
+        "test-theater"
+      ],
+      "relatedRedFlags": [
+        "integration-contracts-are-implicit",
+        "bugs-appear-in-high-coverage-areas"
+      ],
+      "relatedTechDecisions": [
+        "unit-vs-integration-test-balance",
+        "backward-compatibility-vs-faster-evolution"
+      ],
+      "relatedPlaybooks": [
+        "make-an-integration-contract-explicit",
+        "rebalance-test-strategy"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which consumer behavior needs this field?",
+        "Which supported version would this change break?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "review-generated-code-for-structure-not-just-correctness",
+      "title": "Review generated code for structure, not just correctness",
+      "situation": "Generated changes introduce abstractions or dependency patterns that ordinary behavior checks do not assess.",
+      "category": "architecture",
+      "summary": "Inspect the design commitments in generated changes before they become copied architectural defaults.",
+      "introduction": "An AI-generated feature works in its demonstrated cases, but it also chooses dependencies, responsibility boundaries, and failure handling. Those structural choices can spread when the next request follows the same example. Trace the important decisions in one bounded change so the team can accept, revise, or reject them before the pattern becomes expensive to undo.",
+      "goal": "Make structural commitments explicit and owned before they spread.",
+      "useWhen": [
+        "generated scaffolds introduce new architectural patterns",
+        "similar structures spread without a recorded decision"
+      ],
+      "doNotUseWhen": [
+        "the work is disposable exploration with no retained production commitment"
+      ],
+      "whyThisMatters": "A locally working change can introduce coupling and maintenance obligations across later work.",
+      "whatGoodLooksLike": [
+        "new responsibilities and dependencies have reasons",
+        "maintainers can explain how the change should evolve"
+      ],
+      "inputs": [
+        "bounded diff",
+        "existing domain and dependency model"
+      ],
+      "rolesInvolved": [
+        "author",
+        "reviewer",
+        "component owner"
+      ],
+      "primaryOwner": "component owner",
+      "estimatedTimeHorizon": "within the review of one bounded change",
+      "difficulty": "medium",
+      "prerequisites": [
+        "the author can describe intended behavior and constraints"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Identify decisions",
+          "purpose": "Make the implicit design visible.",
+          "actions": [
+            "List new boundaries, abstractions, and external dependencies",
+            "Name the constraint each choice addresses"
+          ],
+          "outputs": [
+            "structural decision inventory"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Trace one behavior",
+          "purpose": "Check the model against execution.",
+          "actions": [
+            "Follow a representative request and failure path",
+            "Locate business decisions, state changes, and ownership"
+          ],
+          "outputs": [
+            "annotated behavior and failure trace"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Test the maintenance cost",
+          "purpose": "Evaluate change implications.",
+          "actions": [
+            "Walk through a likely future requirement",
+            "Challenge layers or generic options without demonstrated need"
+          ],
+          "outputs": [
+            "reviewed change-cost observations"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Record the accepted shape",
+          "purpose": "Prevent accidental precedent.",
+          "actions": [
+            "Revise unnecessary structure before copying it",
+            "Record consequential choices and assign maintenance ownership"
+          ],
+          "outputs": [
+            "accepted structure and decision record"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which added abstraction has repeated demand?",
+        "Which boundary creates an ongoing contract?"
+      ],
+      "commonMistakes": [
+        "accepting fluent explanations without inspecting code",
+        "turning every style preference into an architecture mandate"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the author cannot explain the failure path",
+        "future users are hypothetical"
+      ],
+      "artifactsToProduce": [
+        "structural decision inventory",
+        "annotated behavior and failure trace",
+        "reviewed change-cost observations",
+        "accepted structure and decision record"
+      ],
+      "successSignals": [
+        "review changes unjustified structural choices",
+        "later contributors can identify accepted conventions and limits"
+      ],
+      "followUpActions": [
+        "sample subsequent copies for drift from the accepted design"
+      ],
+      "metricsOrSignals": [
+        "unexplained dependencies introduced",
+        "review findings that changed structural commitments"
+      ],
+      "aiCanHelpWith": [
+        "enumerating candidate dependencies",
+        "drafting alternative structures"
+      ],
+      "aiCanMakeWorseBy": [
+        "inventing a rationale for a choice nobody evaluated"
+      ],
+      "aiSpecificNotes": "Treat model explanations as hypotheses and verify them against requirements and source.",
+      "relatedFailureModes": [
+        "autocomplete-architecture",
+        "abstraction-addiction"
+      ],
+      "relatedRedFlags": [
+        "generated-patterns-spread-without-review",
+        "nobody-can-explain-why-the-structure-is-shaped-this-way"
+      ],
+      "relatedTechDecisions": [
+        "framework-vs-library",
+        "generic-solution-vs-case-specific-solution"
+      ],
+      "relatedPlaybooks": [
+        "review-for-understanding-not-approval",
+        "run-decision-records-with-trade-offs"
+      ],
+      "examplePromptsOrQuestions": [
+        "Why does this responsibility live here?",
+        "What becomes harder if we keep this abstraction?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "run-decision-records-with-trade-offs",
+      "title": "Run decision records with explicit trade-offs",
+      "situation": "Consequential choices lack a durable account of their reasons and obligations.",
+      "category": "architecture",
+      "summary": "Preserve the context, rejected alternatives, accepted costs, and reconsideration conditions behind consequential choices.",
+      "introduction": "A team needs future maintainers to understand why a consequential choice was made. A record that names only the selected technology leaves the constraints and accepted costs inaccessible. Capture the reasoning while the decision is live, then connect it to ownership and review conditions so later changes can distinguish new evidence from forgotten context.",
+      "goal": "Make decisions understandable and revisitable without inventing their history.",
+      "useWhen": [
+        "a decision creates lasting dependencies or operating work",
+        "teams repeatedly debate the same choice without retained reasoning"
+      ],
+      "doNotUseWhen": [
+        "the work is an ordinary reversible detail with no enduring decision cost"
+      ],
+      "whyThisMatters": "Future work needs the original constraints and accepted consequences to assess whether a choice still fits.",
+      "whatGoodLooksLike": [
+        "context and alternatives explain the selected option",
+        "trade-offs and reconsideration triggers have owners"
+      ],
+      "inputs": [
+        "decision scope",
+        "options and relevant evidence"
+      ],
+      "rolesInvolved": [
+        "decision owner",
+        "affected maintainers",
+        "consulted specialists"
+      ],
+      "primaryOwner": "decision owner",
+      "estimatedTimeHorizon": "within the decision cycle",
+      "difficulty": "medium",
+      "prerequisites": [
+        "participants distinguish recorded evidence from reconstructed assumptions"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "State context and scope",
+          "purpose": "Explain the problem behind the choice.",
+          "actions": [
+            "Record constraints, uncertainty, and affected responsibilities",
+            "Identify the owner and decision status"
+          ],
+          "outputs": [
+            "decision context"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Compare credible options",
+          "purpose": "Preserve the alternatives that mattered.",
+          "actions": [
+            "Describe viable options against the same criteria",
+            "Record why rejected approaches did not fit the current context"
+          ],
+          "outputs": [
+            "option comparison"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Accept consequences explicitly",
+          "purpose": "Make the cost part of the decision.",
+          "actions": [
+            "Name the selected approach and its disadvantages",
+            "Assign migration, operation, and follow-through obligations"
+          ],
+          "outputs": [
+            "accepted decision and trade-offs"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Maintain the record",
+          "purpose": "Keep future reasoning attached to real changes.",
+          "actions": [
+            "Link implementation and review triggers",
+            "Supersede the record when a later decision replaces it"
+          ],
+          "outputs": [
+            "review and supersession trail"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which consequence needs explicit acceptance?",
+        "What change in constraints would warrant another decision?"
+      ],
+      "commonMistakes": [
+        "recording only the chosen tool",
+        "rewriting old reasoning as though new evidence existed at the time"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "all options except the winner are caricatures",
+        "the record has no owner or status"
+      ],
+      "artifactsToProduce": [
+        "decision context",
+        "option comparison",
+        "accepted decision and trade-offs",
+        "review and supersession trail"
+      ],
+      "successSignals": [
+        "maintainers can explain the choice without relying on its author",
+        "reconsideration uses changed evidence or assumptions"
+      ],
+      "followUpActions": [
+        "review triggers during material changes to the affected area"
+      ],
+      "metricsOrSignals": [
+        "material choices without rationale",
+        "repeated debates caused by missing decision history"
+      ],
+      "aiCanHelpWith": [
+        "organizing notes into a draft",
+        "checking for missing consequences"
+      ],
+      "aiCanMakeWorseBy": [
+        "inventing a persuasive rationale absent from the source discussion"
+      ],
+      "aiSpecificNotes": "Have the owner verify the actual alternatives and accepted costs before retaining generated text.",
+      "relatedFailureModes": [
+        "decision-diffusion",
+        "stakeholder-capture",
+        "autocomplete-architecture"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-explain-why-the-structure-is-shaped-this-way",
+        "scope-changes-without-decision-records"
+      ],
+      "relatedTechDecisions": [
+        "rfc-vs-dri-model",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "relatedPlaybooks": [
+        "make-decisions-with-a-dri",
+        "record-open-objections"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which cost did we knowingly accept?",
+        "What would make the rejected option attractive now?"
+      ],
+      "patternConfidence": "medium-high"
     }
   ]
 }

@@ -2020,6 +2020,592 @@
         "Which uncertainty remains, and who owns it?"
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "review-team-topology",
+      "title": "Review the team topology",
+      "situation": "Team boundaries or expert dependencies appear to obstruct end-to-end delivery.",
+      "category": "team",
+      "summary": "Trace real delivery and expert dependencies before changing team boundaries or shared responsibilities.",
+      "introduction": "Teams have clear names and backlogs, yet work repeatedly stalls on handoffs or the availability of a few specialists. A new organization chart may leave those dependencies untouched. Review the path of real work and the responsibilities teams can actually carry so any boundary change addresses an observed coordination or capability problem.",
+      "goal": "Align responsibilities and support relationships with observable flow and sustainable team capability.",
+      "useWhen": [
+        "a reorganization is proposed",
+        "separate teams repeatedly depend on the same expert queue"
+      ],
+      "doNotUseWhen": [
+        "the immediate problem is an isolated interpersonal dispute without a workflow dependency"
+      ],
+      "whyThisMatters": "Nominal independence is fragile when teams lack the knowledge or authority needed to complete their work.",
+      "whatGoodLooksLike": [
+        "important handoffs and support obligations are explicit",
+        "teams can explain which outcomes they own and where support is required"
+      ],
+      "inputs": [
+        "representative delivery histories",
+        "incident and escalation patterns"
+      ],
+      "rolesInvolved": [
+        "engineering leader",
+        "team representatives",
+        "platform or enabling specialists"
+      ],
+      "primaryOwner": "engineering leader",
+      "estimatedTimeHorizon": "one to three weeks for a bounded workflow",
+      "difficulty": "medium",
+      "prerequisites": [
+        "teams can discuss constraints without individual performance ranking"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Choose an outcome",
+          "purpose": "Anchor the review in actual work.",
+          "actions": [
+            "Select a recurring customer or operating workflow",
+            "Identify participating teams and the expected result"
+          ],
+          "outputs": [
+            "workflow scope and participants"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Map real dependencies",
+          "purpose": "Distinguish formal ownership from working capability.",
+          "actions": [
+            "Trace handoffs, waits, decisions, and specialist intervention",
+            "Ask teams what they can change and operate independently"
+          ],
+          "outputs": [
+            "flow and capability map"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Compare boundary options",
+          "purpose": "Evaluate how responsibilities could fit better.",
+          "actions": [
+            "Consider local ownership, shared services, and temporary capability support",
+            "Price transition work and new coordination obligations"
+          ],
+          "outputs": [
+            "bounded topology options"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Pilot an operating change",
+          "purpose": "Learn before a wider reorganization.",
+          "actions": [
+            "Assign explicit responsibilities and contribution paths",
+            "Review observed flow, operating burden, and remaining expert dependencies"
+          ],
+          "outputs": [
+            "pilot ownership agreement and review"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which dependency needs shared capability versus local learning?",
+        "Who owns the result across remaining handoffs?"
+      ],
+      "commonMistakes": [
+        "renaming teams without transferring capability",
+        "designing around temporary staffing convenience alone"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the review starts from the desired chart",
+        "new owners still require hidden approval for routine work"
+      ],
+      "artifactsToProduce": [
+        "workflow scope and participants",
+        "flow and capability map",
+        "bounded topology options",
+        "pilot ownership agreement and review"
+      ],
+      "successSignals": [
+        "recurring handoffs have clear owners and reduced avoidable waiting",
+        "teams can demonstrate their operating obligations"
+      ],
+      "followUpActions": [
+        "review the pilot after representative delivery and incident work"
+      ],
+      "metricsOrSignals": [
+        "waiting at team boundaries",
+        "required specialist escalations by workflow"
+      ],
+      "aiCanHelpWith": [
+        "summarizing handoff evidence",
+        "locating repeated escalation patterns"
+      ],
+      "aiCanMakeWorseBy": [
+        "inferring team capability from activity counts alone"
+      ],
+      "aiSpecificNotes": "Validate inferred dependencies with the teams involved and retain context behind the records.",
+      "relatedFailureModes": [
+        "dependency-fog",
+        "hero-trap",
+        "local-optimization"
+      ],
+      "relatedRedFlags": [
+        "teams-look-independent-but-escalate-to-the-same-few-experts",
+        "no-one-owns-the-end-to-end-flow"
+      ],
+      "relatedTechDecisions": [
+        "team-topologies",
+        "platform-vs-stream-aligned-teams",
+        "specialist-teams-vs-cross-functional-teams"
+      ],
+      "relatedPlaybooks": [
+        "run-cross-team-dependency-mapping",
+        "align-authority-with-accountability"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which decision makes this team wait?",
+        "What capability must move with the ownership?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "make-decisions-with-a-dri",
+      "title": "Make decisions with a directly responsible individual",
+      "situation": "A material decision has many participants but unclear authority or follow-through.",
+      "category": "team",
+      "summary": "Name decision authority, bound consultation, and record the responsibility for consequences and follow-through.",
+      "introduction": "A decision involves several teams, and repeated consultation has made it difficult to identify who can close it. Naming a directly responsible individual can clarify accountability, provided that person has the necessary authority and access to relevant input. This procedure establishes those conditions and a clear path from discussion to an owned, reviewable decision.",
+      "goal": "Reach a timely decision with explicit responsibility and preserved relevant dissent.",
+      "useWhen": [
+        "proposals circulate without closure",
+        "cross-team decisions repeatedly reopen without new evidence"
+      ],
+      "doNotUseWhen": [
+        "the assigned person has no authority over the consequences and escalation remains unresolved"
+      ],
+      "whyThisMatters": "Consultation cannot resolve a choice if nobody is authorized to accept its consequences.",
+      "whatGoodLooksLike": [
+        "participants know who decides and by when",
+        "the owner can explain accepted costs and follow-up obligations"
+      ],
+      "inputs": [
+        "decision statement",
+        "affected parties and constraints"
+      ],
+      "rolesInvolved": [
+        "decision owner",
+        "affected team representatives",
+        "escalation sponsor"
+      ],
+      "primaryOwner": "decision owner",
+      "estimatedTimeHorizon": "hours to days for one bounded decision",
+      "difficulty": "medium",
+      "prerequisites": [
+        "the sponsor confirms authority and escalation boundaries"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Bound the choice",
+          "purpose": "Make the responsibility specific.",
+          "actions": [
+            "State the decision and its deadline",
+            "Identify affected outcomes, constraints, and irreversible consequences"
+          ],
+          "outputs": [
+            "decision scope and criteria"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Assign usable authority",
+          "purpose": "Align responsibility with the ability to act.",
+          "actions": [
+            "Name the responsible individual and required consultation",
+            "Agree which consequences need escalation or another authority"
+          ],
+          "outputs": [
+            "decision-rights agreement"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Consult with a close",
+          "purpose": "Collect material evidence without endless circulation.",
+          "actions": [
+            "Invite alternatives and objections against the criteria",
+            "Record unresolved concerns and close consultation at the agreed point"
+          ],
+          "outputs": [
+            "reviewed options and objection record"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Decide and own the result",
+          "purpose": "Connect the call to implementation and review.",
+          "actions": [
+            "Record the selected option and accepted trade-offs",
+            "Assign follow-through and conditions that trigger reconsideration"
+          ],
+          "outputs": [
+            "owned decision and follow-up plan"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Does the owner have authority over all material consequences?",
+        "Which objection requires escalation before proceeding?"
+      ],
+      "commonMistakes": [
+        "using the role to bypass affected expertise",
+        "assigning responsibility without authority"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "nobody can state the final call",
+        "consultation has no endpoint"
+      ],
+      "artifactsToProduce": [
+        "decision scope and criteria",
+        "decision-rights agreement",
+        "reviewed options and objection record",
+        "owned decision and follow-up plan"
+      ],
+      "successSignals": [
+        "participants can identify the decision and owner",
+        "follow-through continues without reopening settled discussion"
+      ],
+      "followUpActions": [
+        "review outcomes at the recorded trigger or date"
+      ],
+      "metricsOrSignals": [
+        "age of open decisions",
+        "reopenings caused by unclear authority"
+      ],
+      "aiCanHelpWith": [
+        "organizing alternatives and concerns",
+        "checking the decision record for missing owners"
+      ],
+      "aiCanMakeWorseBy": [
+        "converting discussion into an apparent decision without authorization"
+      ],
+      "aiSpecificNotes": "Have the named owner verify generated summaries against the actual decision and unresolved concerns.",
+      "relatedFailureModes": [
+        "consensus-trap",
+        "decision-diffusion"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-name-who-owns-a-key-decision",
+        "proposals-get-softer-over-time"
+      ],
+      "relatedTechDecisions": [
+        "rfc-vs-dri-model",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "relatedPlaybooks": [
+        "record-open-objections",
+        "run-decision-records-with-trade-offs"
+      ],
+      "examplePromptsOrQuestions": [
+        "Who can accept this cost for the affected teams?",
+        "What evidence would justify changing the decision?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "record-open-objections",
+      "title": "Record open objections",
+      "situation": "A decision must proceed while material concerns remain unresolved or are being lost in summaries.",
+      "category": "team",
+      "summary": "Keep material dissent visible with its evidence, consequence, disposition, and accountable decision owner.",
+      "introduction": "A group reaches a decision, but an important concern remains unresolved or disappears from the meeting summary. Recording that concern helps people proceed without pretending all uncertainty has vanished. Capture what would go wrong, who accepts the risk, and what would trigger reconsideration so dissent remains useful evidence during implementation and later review.",
+      "goal": "Preserve actionable dissent without turning every objection into a permanent veto.",
+      "useWhen": [
+        "private objections contradict public alignment",
+        "proposal revisions remove contested consequences"
+      ],
+      "doNotUseWhen": [
+        "an immediate safety or operational concern requires the existing escalation path now"
+      ],
+      "whyThisMatters": "Unrecorded concerns reappear as surprise risk, weak commitment, or disputed accounts of what was accepted.",
+      "whatGoodLooksLike": [
+        "material objections describe a concrete consequence",
+        "the decision owner records how each concern is handled"
+      ],
+      "inputs": [
+        "proposal and alternatives",
+        "affected participants and evidence"
+      ],
+      "rolesInvolved": [
+        "decision owner",
+        "objectors",
+        "implementation owners"
+      ],
+      "primaryOwner": "decision owner",
+      "estimatedTimeHorizon": "within the current decision cycle",
+      "difficulty": "medium",
+      "prerequisites": [
+        "a clear route for raising concerns without retaliation"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Invite specific concerns",
+          "purpose": "Replace vague disagreement with inspectable evidence.",
+          "actions": [
+            "Ask what consequence the proposal could create",
+            "Record the affected context and supporting evidence"
+          ],
+          "outputs": [
+            "material objection statements"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Clarify disposition",
+          "purpose": "Make the response accountable.",
+          "actions": [
+            "Classify each concern as addressed, accepted, deferred, or escalated",
+            "Name who can accept the remaining consequence"
+          ],
+          "outputs": [
+            "owned objection dispositions"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Link to the decision",
+          "purpose": "Keep dissent with the commitment it qualifies.",
+          "actions": [
+            "Attach unresolved concerns to the final record",
+            "Confirm participants recognize the recorded meaning"
+          ],
+          "outputs": [
+            "decision-linked objection log"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Revisit on evidence",
+          "purpose": "Prevent forgotten risks and endless reopening.",
+          "actions": [
+            "Define a trigger, owner, or review date",
+            "Close or reopen the concern when the agreed evidence arrives"
+          ],
+          "outputs": [
+            "review triggers and closure history"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Is this a material consequence or an ordinary preference?",
+        "Does the owner have authority to accept the risk?"
+      ],
+      "commonMistakes": [
+        "requiring personal unanimity before any decision",
+        "rewriting dissent until its consequence disappears"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "the log records names but no concerns",
+        "accepted risk has no accountable owner"
+      ],
+      "artifactsToProduce": [
+        "material objection statements",
+        "owned objection dispositions",
+        "decision-linked objection log",
+        "review triggers and closure history"
+      ],
+      "successSignals": [
+        "participants can proceed with a shared understanding of uncertainty",
+        "new evidence reaches the correct reconsideration path"
+      ],
+      "followUpActions": [
+        "review remaining concerns with implementation outcomes"
+      ],
+      "metricsOrSignals": [
+        "unowned material objections",
+        "overdue review triggers"
+      ],
+      "aiCanHelpWith": [
+        "organizing objections by consequence",
+        "checking that dispositions have owners"
+      ],
+      "aiCanMakeWorseBy": [
+        "smoothing disagreement into generic alignment language"
+      ],
+      "aiSpecificNotes": "Have participants verify that a summary preserves the substance and status of each material concern.",
+      "relatedFailureModes": [
+        "consensus-trap",
+        "quiet-quitter-team"
+      ],
+      "relatedRedFlags": [
+        "we-are-aligned-is-said-more-than-alignment-is-demonstrated",
+        "no-pushback-in-planning-sessions"
+      ],
+      "relatedTechDecisions": [
+        "rfc-vs-dri-model",
+        "synchronous-collaboration-vs-async-first"
+      ],
+      "relatedPlaybooks": [
+        "make-decisions-with-a-dri",
+        "facilitate-a-difficult-technical-disagreement"
+      ],
+      "examplePromptsOrQuestions": [
+        "What evidence would show this concern is real?",
+        "Who accepts the consequence if we proceed?"
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "define-minimum-viable-governance",
+      "title": "Define minimum viable governance",
+      "situation": "Shared risks need coordination while current rules or forums create uncertain value.",
+      "category": "team",
+      "summary": "Connect a small set of shared risks to usable decision rights, evidence, controls, and exceptions.",
+      "introduction": "Teams need consistent handling of a few important risks, but existing governance feels like meetings and paperwork. Adding another forum may leave authority and consequences just as unclear. Start from the outcomes that require shared assurance, then define the smallest controls and decision paths that can materially change how those risks are handled.",
+      "goal": "Establish governance whose authority and evidence are proportional to the consequences.",
+      "useWhen": [
+        "critical behaviors vary without a reason",
+        "approval paths exist without explicit decision authority"
+      ],
+      "doNotUseWhen": [
+        "the scope requires mandatory controls that the team lacks authority to change"
+      ],
+      "whyThisMatters": "Controls consume time and deserve a clear connection to a risk, decision, or operating obligation.",
+      "whatGoodLooksLike": [
+        "each control has a purpose, owner, and evidence",
+        "teams have a clear route for timely decisions and exceptions"
+      ],
+      "inputs": [
+        "material shared risks",
+        "current controls and decisions"
+      ],
+      "rolesInvolved": [
+        "engineering leader",
+        "team representatives",
+        "risk or control owners"
+      ],
+      "primaryOwner": "engineering leader",
+      "estimatedTimeHorizon": "one or two weeks for one bounded area",
+      "difficulty": "medium",
+      "prerequisites": [
+        "authority to define the selected decision and exception boundaries"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Name the shared consequence",
+          "purpose": "Limit governance to a concrete problem.",
+          "actions": [
+            "Identify risks that cross team boundaries",
+            "Separate required outcomes from preferred implementations"
+          ],
+          "outputs": [
+            "bounded assurance outcomes"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Assign rights and controls",
+          "purpose": "Make responsibility actionable.",
+          "actions": [
+            "Name who decides, verifies, and accepts residual risk",
+            "Choose evidence that demonstrates the control worked"
+          ],
+          "outputs": [
+            "control and decision map"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Design the exception path",
+          "purpose": "Keep context and accountability visible.",
+          "actions": [
+            "Define when teams can request a different approach",
+            "Require an owner, rationale, evidence, and review trigger"
+          ],
+          "outputs": [
+            "exception and escalation policy"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Pilot and inspect value",
+          "purpose": "Test whether governance changes outcomes.",
+          "actions": [
+            "Apply the model to representative decisions",
+            "Remove redundant steps within authority and repair missing assurance"
+          ],
+          "outputs": [
+            "reviewed governance pilot"
+          ]
+        }
+      ],
+      "decisionPoints": [
+        "Which risk truly requires a shared decision?",
+        "Who can authorize an exception affecting others?"
+      ],
+      "commonMistakes": [
+        "equating identical tools with consistent controls",
+        "removing an obligation without confirming authority"
+      ],
+      "warningSignsYouAreDoingItWrong": [
+        "evidence is collected but never used",
+        "teams cannot find a timely decision path"
+      ],
+      "artifactsToProduce": [
+        "bounded assurance outcomes",
+        "control and decision map",
+        "exception and escalation policy",
+        "reviewed governance pilot"
+      ],
+      "successSignals": [
+        "teams can explain the minimum required evidence",
+        "exceptions and accepted risks have visible owners"
+      ],
+      "followUpActions": [
+        "review controls after material incidents or recurring exceptions"
+      ],
+      "metricsOrSignals": [
+        "decision waiting time",
+        "exceptions without reviewed evidence"
+      ],
+      "aiCanHelpWith": [
+        "finding overlapping control descriptions",
+        "drafting evidence checklists"
+      ],
+      "aiCanMakeWorseBy": [
+        "creating elaborate policy before understanding real decisions"
+      ],
+      "aiSpecificNotes": "Validate proposed controls with accountable owners and observed operating work.",
+      "relatedFailureModes": [
+        "weak-governance-structures",
+        "decision-diffusion"
+      ],
+      "relatedRedFlags": [
+        "teams-differ-in-critical-behaviors-without-clear-intent",
+        "governance-exists-mainly-as-ceremony"
+      ],
+      "relatedTechDecisions": [
+        "team-autonomy-boundaries",
+        "local-autonomy-vs-central-governance"
+      ],
+      "relatedPlaybooks": [
+        "make-decisions-with-a-dri",
+        "align-authority-with-accountability"
+      ],
+      "examplePromptsOrQuestions": [
+        "Which consequence does this approval prevent or accept?",
+        "What is the smallest evidence needed for this decision?"
+      ],
+      "patternConfidence": "medium-high"
     }
   ]
 }

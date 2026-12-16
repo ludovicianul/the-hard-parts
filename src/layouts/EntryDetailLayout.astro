@@ -5,235 +5,147 @@ import type { SectionItem } from "@/components/SectionIndex.astro";
 import type { CategoryCode } from "@/content/schemas/shared";
 import { categoryByCode } from "@/lib/categories";
 import { absoluteUrl, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import "@/styles/entry-detail.css";
+import "@/styles/stage-detail.css";
 
-export interface Props {
-  code: CategoryCode;
-  title: string;
-  summary?: string;
-  introduction: string;
-  subcategory?: string;
-  description?: string;
-  refCode?: string;
-  slug?: string;
-  noIndex?: boolean;
-  tocItems?: SectionItem[];
+interface ProfileField {
+  label: string;
+  value?: string | readonly string[];
 }
 
-const { code, title, summary, introduction, subcategory, description, refCode, slug, noIndex, tocItems } = Astro.props;
+interface Props {
+  code: CategoryCode;
+  title: string;
+  summary: string;
+  introduction: string;
+  subcategory: string;
+  refCode: string;
+  slug: string;
+  tocItems: readonly SectionItem[];
+  shortcutIds: readonly string[];
+  facts: readonly ProfileField[];
+  context: ProfileField;
+  otherDetails: readonly ProfileField[];
+}
+
+const {
+  code, title, summary, introduction, subcategory, refCode, slug,
+  tocItems, shortcutIds, facts, context, otherDetails,
+} = Astro.props;
 const category = categoryByCode(code);
 const accent = code.toLowerCase() as "fm" | "td" | "rf" | "ep";
-const pagePath = slug ? `/${category.route}/${slug}` : `/${category.route}`;
-const pageUrl = absoluteUrl(pagePath, Astro.site ?? Astro.url);
-const pageDescription = description ?? summary ?? "";
+const categoryPath = `/${category.route}`;
+const subcategoryLabel = subcategory.replace(/\bai\b/gi, "AI");
+const pagePath = `${categoryPath}/${slug}`;
+const site = Astro.site ?? Astro.url;
+const image = `/og/${category.route}/${slug}.png`;
+const tags = [category.name, subcategory, refCode];
 const structuredData = [
-  breadcrumbJsonLd(
-    [
-      { name: "Home", path: "/" },
-      { name: category.name, path: `/${category.route}` },
-      { name: title, path: pagePath },
-    ],
-    Astro.site ?? Astro.url,
-  ),
+  breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: category.name, path: categoryPath },
+    { name: title, path: pagePath },
+  ], site),
   articleJsonLd({
-    site: Astro.site ?? Astro.url,
-    url: pageUrl,
+    site,
+    url: absoluteUrl(pagePath, site),
     title,
-    description: pageDescription,
-    image: slug ? `/og/${category.route}/${slug}.png` : undefined,
+    description: summary,
+    image,
     articleSection: category.name,
-    keywords: [category.name, subcategory, refCode].filter((value): value is string => Boolean(value)),
+    keywords: tags,
     type: "TechArticle",
   }),
 ];
+
+const profileTitles: Record<CategoryCode, string> = {
+  FM: "Pattern profile",
+  TD: "Decision profile",
+  RF: "Signal profile",
+  EP: "Playbook profile",
+};
+
+function displayValue(value: ProfileField["value"]) {
+  return typeof value === "string" ? value : value?.join(", ");
+}
+
+const visibleFacts = facts.filter(({ value }) => displayValue(value));
+const visibleDetails = otherDetails.filter(({ value }) => displayValue(value));
+const shortcuts = tocItems.filter(({ id }) => shortcutIds.includes(id));
 ---
 <BaseLayout
   title={title}
-  description={pageDescription}
+  description={summary}
   accent={accent}
-  ogImage={slug ? `/og/${category.route}/${slug}.png` : undefined}
+  ogImage={image}
   ogType="article"
   section={category.name}
-  tags={[category.name, subcategory, refCode].filter((value): value is string => Boolean(value))}
+  tags={tags}
   structuredData={structuredData}
-  noIndex={noIndex}
 >
-  <article class="fm-stage-shell">
-    <nav class="fm-stage-crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><a href={`/${category.route}`}>{category.name}</a><span>/</span><span aria-current="page">{title}</span>
+  <article class="entry-detail">
+    <nav class="entry-detail__location" aria-label="Entry category">
+      <a href={categoryPath}>{category.name}</a>
+      <span aria-hidden="true">/</span>
+      <span>{subcategoryLabel}</span>
     </nav>
 
-    <header class="fm-stage-hero">
-      <div class="fm-stage-hero__identity">
-        {refCode && <span>{refCode}</span>}
-        <span>{category.name}</span>
-        {subcategory && <span>{subcategory}</span>}
-      </div>
-      <div class="fm-stage-hero__stamps"><slot name="header-stamp" /></div>
-      <h1>{title}</h1>
-      {summary && <p>{summary}</p>}
-    </header>
+    <div class="entry-detail__opening">
+      <header class="entry-detail__masthead">
+        <span class="entry-detail__code">{refCode}</span>
+        <h1>{title}</h1>
+        <p>{summary}</p>
+      </header>
 
-    <div class="fm-stage-content">
-      {tocItems && tocItems.length > 0 && (
-        <div class="fm-stage-rail">
-          <SectionIndex items={tocItems} />
-        </div>
-      )}
-      <div class="fm-stage-body">
-        <section class="sg-introduction" id="introduction" aria-label="Introduction">
-          <div class="sg-prose"><p>{introduction}</p></div>
-        </section>
+      <section class="entry-detail__intro" id="introduction" aria-label="Introduction">
+        <p>{introduction}</p>
+        {shortcuts.length > 0 && (
+          <nav class="entry-detail__shortcuts" aria-label="Key sections">
+            {shortcuts.map(({ id, label }) => <a href={`#${id}`}>{label} <span aria-hidden="true">↓</span></a>)}
+          </nav>
+        )}
+      </section>
+
+      <section class="entry-detail__profile" aria-labelledby="entry-profile">
+        <h2 id="entry-profile">{profileTitles[code]}</h2>
+        <dl class="entry-detail__facts">
+          {visibleFacts.map(({ label, value }) => (
+            <div><dt>{label}</dt><dd>{displayValue(value)}</dd></div>
+          ))}
+        </dl>
+        {displayValue(context.value) && (
+          <dl class="entry-detail__context">
+            <div><dt>{context.label}</dt><dd>{displayValue(context.value)}</dd></div>
+          </dl>
+        )}
+        {visibleDetails.length > 0 && (
+          <details class="entry-detail__profile-details">
+            <summary>More reference details</summary>
+            <dl>
+              {visibleDetails.map(({ label, value }) => (
+                <div><dt>{label}</dt><dd>{displayValue(value)}</dd></div>
+              ))}
+            </dl>
+          </details>
+        )}
+      </section>
+      <script is:inline>
+        // Set the initial disclosure before the rest of the entry renders.
+        (() => {
+          const details = document.querySelector(".entry-detail__profile-details");
+          if (!details) return;
+          const wide = window.matchMedia("(min-width: 960px)");
+          details.open = wide.matches;
+          wide.addEventListener("change", ({ matches }) => { details.open = matches; });
+        })();
+      </script>
+    </div>
+
+    <div class="entry-detail__layout">
+      <SectionIndex items={tocItems} />
+      <div class="entry-detail__body">
         <slot />
-
-        {/* PEND legend (Fix 11) — persistent sitewide key explaining the
-            "pend" status tag that appears on unresolved cross-references
-            in every template's Connected [X] section. Sits at the foot of
-            every detail page so a reader never has to guess what it means. */}
-        <aside class="sg-pend-legend" aria-label="Status key">
-          <span class="sg-pend-legend__chip">PEND</span>
-          <p>Cross-reference to an entry that has been drafted but not yet published. The link will go live when the entry ships.</p>
-        </aside>
       </div>
     </div>
   </article>
-
-  <style is:global>
-    .fm-stage-shell {
-      width: min(100%, 72rem);
-      margin-inline: auto;
-      padding: var(--space-4) var(--gutter) var(--space-10);
-    }
-    .fm-stage-crumbs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      /* Fixed vertical rhythm (Fix 15): the breadcrumb→eyebrow gap is
-         locked to --space-4 across all four templates so the hero
-         opening never varies by category. */
-      margin-bottom: var(--space-4);
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-label);
-      text-transform: uppercase;
-      color: var(--color-label);
-    }
-    .fm-stage-crumbs a { font-weight: 700; }
-    .fm-stage-hero {
-      padding: clamp(2rem, 5vw, 4rem);
-      background: var(--color-frame);
-      border-top: 8px solid var(--accent-current);
-      color: var(--color-surface);
-    }
-    .fm-stage-hero__identity {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      font-weight: 800;
-      letter-spacing: var(--tracking-label);
-      text-transform: uppercase;
-      color: var(--color-yellow);
-    }
-    .fm-stage-hero__identity span + span::before {
-      content: "·";
-      margin-right: var(--space-3);
-      color: var(--color-rule-strong);
-    }
-    .fm-stage-hero__stamps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      /* Fixed eyebrow→stamps rhythm (Fix 15): locked to --space-5. */
-      margin-top: var(--space-5);
-    }
-    .fm-stage-hero__stamps:empty { display: none; }
-    .fm-stage-hero h1 {
-      max-width: 12ch;
-      /* Fixed stamps→title rhythm (Fix 15): locked to --space-6 so the
-         title never sits closer to or further from the eyebrow row
-         depending on which template is rendering. */
-      margin: var(--space-6) 0 0;
-      color: var(--color-surface);
-      font-size: clamp(3rem, 8vw, 6.5rem);
-      font-weight: 950;
-      letter-spacing: -0.065em;
-      line-height: 0.85;
-      text-transform: uppercase;
-    }
-    .fm-stage-hero > p {
-      max-width: 45rem;
-      margin: var(--space-6) 0 0;
-      color: var(--color-rule-soft);
-      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-      line-height: 1.45;
-    }
-    .fm-stage-content {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-6);
-      align-items: start;
-      margin-top: var(--space-6);
-    }
-    .fm-stage-rail {
-      /* The rail stretches to the body height so the sticky index can
-         ride the full scroll of the page. */
-      min-width: 0;
-    }
-    .fm-stage-body {
-      background: var(--color-paper);
-      border-inline: 3px solid var(--color-frame);
-      border-bottom: 3px solid var(--color-frame);
-      min-width: 0;
-    }
-    @media (min-width: 1080px) {
-      .fm-stage-shell {
-        width: min(100%, 92rem);
-      }
-      .fm-stage-content {
-        grid-template-columns: 280px 1fr;
-      }
-      .fm-stage-rail {
-        align-self: stretch;
-      }
-    }
-    /* PEND legend — small key at the foot of every detail page. */
-    .sg-pend-legend {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-3);
-      padding: var(--space-3) var(--space-5);
-      background: var(--color-paper-alt);
-      border-top: 1px solid var(--color-rule);
-    }
-    .sg-pend-legend__chip {
-      flex: 0 0 auto;
-      font-family: var(--font-sans);
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: var(--tracking-label);
-      text-transform: uppercase;
-      color: var(--color-surface);
-      background: var(--color-label);
-      padding: 2px 6px;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .sg-pend-legend p {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: var(--text-xs);
-      color: var(--color-ink-soft);
-      line-height: 1.4;
-    }
-    @media (max-width: 640px) {
-      .fm-stage-shell { padding-inline: 0; padding-top: 0; }
-      .fm-stage-crumbs { padding-inline: var(--gutter); }
-      .fm-stage-hero { padding: var(--space-6) var(--gutter); }
-      .fm-stage-hero h1 {
-        font-size: clamp(2.5rem, 11vw, 4.5rem);
-        overflow-wrap: break-word;
-      }
-    }
-  </style>
 </BaseLayout>

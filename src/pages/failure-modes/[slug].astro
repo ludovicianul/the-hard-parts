@@ -1,13 +1,11 @@
 ---
 import EntryDetailLayout from "@/layouts/EntryDetailLayout.astro";
-import Tag from "@/components/Tag.astro";
 import EntryAiNotes from "@/components/EntryAiNotes.astro";
 import { listEntries } from "@/lib/load";
+import { isFrequencyTrend } from "@/lib/attribute-scales";
 import { formatRefCode, partitionRefs, resolveSlug } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
-import { severityTagVariant } from "@/lib/attribute-scales";
 import type { FailureModeEntry } from "@/content/schemas/failure-mode";
-import "@/styles/stage-detail.css";
 
 export async function getStaticPaths() {
   ensureValidated();
@@ -21,7 +19,6 @@ if (!entry) throw new Error(`Failure Mode not found for slug "${slug}"`);
 
 const entryIndex = entries.findIndex((item) => item.slug === entry.slug);
 const { refCode } = formatRefCode("FM", entryIndex, entries.length);
-const severityVariant = severityTagVariant(entry.severity);
 
 const capFirst = (value: string | undefined | null): string => {
   if (typeof value !== "string") return "";
@@ -61,95 +58,52 @@ const relationshipGroups = [
   .map((group) => ({ ...group, ...partitionRefs(group.refs) }))
   .filter((group) => group.resolved.length > 0 || group.unresolved.length > 0);
 
-const sectionSpecs = [
+const sections = [
   { id: "definition", label: "What it is", shown: true },
-  { id: "arc", label: "How it unfolds", shown: true },
-  { id: "recognition", label: "Warning signs", shown: true },
-  { id: "causes", label: "Why it happens", shown: true },
+  { id: "recognition", label: "Warning signs by stage", shown: true },
   { id: "response", label: "What to do", shown: true },
-  { id: "ai", label: "AI impact", shown: hasAi },
-  { id: "relationships", label: "Connected patterns", shown: hasConfused || relationshipGroups.length > 0 },
-  { id: "voice", label: "Heard in the wild", shown: hasVoice },
-  { id: "practice", label: "Notes from practice", shown: hasPractice },
-];
-const sections = sectionSpecs
-  .filter((section) => section.shown)
-  .map((section, index) => ({ ...section, step: String(index + 1).padStart(2, "0") }));
-const numberFor = (id: string) => sections.find((section) => section.id === id)?.step ?? "";
+  { id: "arc", label: "The arc of the pattern", shown: true },
+  { id: "causes", label: "Why it happens", shown: true },
+  { id: "ai", label: "How AI distorts this pattern", shown: hasAi },
+  { id: "relationships", label: "Connected patterns", shown: true },
+  { id: "voice", label: "What it sounds like", shown: hasVoice },
+  { id: "practice", label: "What experienced people notice", shown: hasPractice },
+].filter(({ shown }) => shown);
 ---
 <EntryDetailLayout
   code="FM"
   title={entry.title}
-  summary={entry.summary} introduction={entry.introduction}
+  summary={entry.summary}
+  introduction={entry.introduction}
   subcategory={entry.category}
   refCode={refCode}
   slug={entry.slug}
   tocItems={sections}
+  facts={[
+    { label: "Severity", value: entry.severity },
+    { label: isFrequencyTrend(entry.frequency) ? "Frequency trend" : "Frequency", value: entry.frequency },
+    { label: "Recovery difficulty", value: entry.recoveryDifficulty },
+    { label: "Pattern confidence", value: entry.patternConfidence },
+  ]}
+  context={{ label: "Mistaken for", value: entry.mistakenFor }}
+  otherDetails={[
+    { label: "Lifecycle", value: entry.lifecycleStages },
+    { label: "Also known as", value: entry.alternativeNames },
+    { label: "First noticed by", value: entry.whoNoticesFirst },
+    { label: "Often presented as", value: entry.oftenMistakenAs },
+  ]}
+  shortcutIds={["recognition", "response"]}
 >
-  <Fragment slot="header-stamp">
-    <Tag label={`Severity ${entry.severity}`} variant={severityVariant} size="sm" />
-    {entry.frequency && <Tag label={`Frequency ${entry.frequency}`} variant="yellow" size="sm" />}
-  </Fragment>
-
-  <section class="sg-orientation" aria-label="Entry orientation">
-    <dl class="sg-facts">
-      <div class="sg-facts__alert"><dt>Severity</dt><dd>{entry.severity}</dd></div>
-      <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>
-      <div><dt>Recovery</dt><dd>{entry.recoveryDifficulty}</dd></div>
-      <div><dt>Confidence</dt><dd>{entry.patternConfidence}</dd></div>
-    </dl>
-
-    <div class="sg-identity">
-      {entry.lifecycleStages && entry.lifecycleStages.length > 0 && (
-        <div><span>Lifecycle</span><p>{entry.lifecycleStages.join(" · ")}</p></div>
-      )}
-      {entry.alternativeNames && entry.alternativeNames.length > 0 && (
-        <div><span>Also known as</span><p>{entry.alternativeNames.join(" · ")}</p></div>
-      )}
-      {entry.whoNoticesFirst && entry.whoNoticesFirst.length > 0 && (
-        <div><span>First noticed by</span><p>{entry.whoNoticesFirst.join(" · ")}</p></div>
-      )}
-      {entry.mistakenFor && <div><span>Mistaken for</span><p>{entry.mistakenFor}</p></div>}
-      {entry.oftenMistakenAs && <div><span>Often presented as</span><p>{entry.oftenMistakenAs}</p></div>}
-    </div>
-
-    {hasLooksHealthy && (
-      <section class="fm-healthy">
-        <header><span>Recognition note</span><h2>Why it looks healthy</h2></header>
-        <ul>{capItems(entry.looksHealthyBecause).map((item) => <li>{item}</li>)}</ul>
-      </section>
-    )}
-  </section>
-
   <section class="sg-section" id="definition">
-    <header class="sg-section__head">
-      <span>{numberFor("definition")} · Definition</span>
-      <h2>What it is</h2>
-    </header>
+    <header class="sg-section__head"><h2>What it is</h2></header>
     {entry.blastRadius && entry.blastRadius.length > 0 && (
       <dl class="sg-inline-fact"><dt>Blast radius</dt><dd>{entry.blastRadius.join(" · ")}</dd></dl>
     )}
     <div class="sg-prose"><p class="sg-lede">{capFirst(entry.whatItIs)}</p></div>
   </section>
 
-  <section class="sg-section" id="arc">
-    <header class="sg-section__head">
-      <span>{numberFor("arc")} · How it unfolds</span>
-      <h2>The arc of the pattern</h2>
-    </header>
-    <div class="sg-prose">
-      <p>{capFirst(entry.starts)} {capFirst(entry.feelsReasonableBecause)}</p>
-      <p>{capFirst(entry.escalates)}</p>
-      <p>{capFirst(entry.ends)}</p>
-    </div>
-  </section>
-
   <section class="sg-section" id="recognition">
-    <header class="sg-section__head">
-      <span>{numberFor("recognition")} · Recognition</span>
-      <h2>Warning signs by stage</h2>
-      <p>Read these signs as a progression. Repeated early signals deserve investigation before the later consequences become routine.</p>
-    </header>
+    <header class="sg-section__head"><h2>Warning signs by stage</h2></header>
     <div class="fm-warning-stages">
       {[
         { label: "Early", items: entry.warningSigns.early },
@@ -162,22 +116,16 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
         </section>
       ))}
     </div>
-  </section>
-
-  <section class="sg-section" id="causes">
-    <header class="sg-section__head">
-      <span>{numberFor("causes")} · Root causes</span>
-      <h2>Why it happens</h2><p>Look for the conditions that keep reproducing the pattern. Addressing only its visible symptoms leaves those conditions in place.</p>
-    </header>
-    <ul class="sg-list">{capItems(entry.whyItHappens).map((item) => <li>{item}</li>)}</ul>
+    {hasLooksHealthy && (
+      <section class="sg-callout sg-card">
+        <h3>Why it looks healthy</h3>
+        <ul>{capItems(entry.looksHealthyBecause).map((item) => <li>{item}</li>)}</ul>
+      </section>
+    )}
   </section>
 
   <section class="sg-section" id="response">
-    <header class="sg-section__head">
-      <span>{numberFor("response")} · Response</span>
-      <h2>What to do</h2>
-      <p>Start by limiting the immediate damage, then change the conditions that allow the pattern to recur.</p>
-    </header>
+    <header class="sg-section__head"><h2>What to do</h2></header>
 
     <div class="sg-stack">
       {entry.firstMove && <aside class="sg-callout fm-first-move"><strong>First move</strong><p>{capFirst(entry.firstMove)}</p></aside>}
@@ -189,17 +137,27 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
     </div>
   </section>
 
+  <section class="sg-section" id="arc">
+    <header class="sg-section__head"><h2>The arc of the pattern</h2></header>
+    <div class="sg-prose">
+      <p>{capFirst(entry.starts)} {capFirst(entry.feelsReasonableBecause)}</p>
+      <p>{capFirst(entry.escalates)}</p>
+      <p>{capFirst(entry.ends)}</p>
+    </div>
+  </section>
+
+  <section class="sg-section" id="causes">
+    <header class="sg-section__head"><h2>Why it happens</h2></header>
+    <ul class="sg-list">{capItems(entry.whyItHappens).map((item) => <li>{item}</li>)}</ul>
+  </section>
+
   {hasAi && <section class="sg-section" id="ai">
-    <header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI distorts this pattern</h2></header>
+    <header class="sg-section__head"><h2>How AI distorts this pattern</h2></header>
     <EntryAiNotes helps={entry.aiCanHelpWith} risks={entry.aiCanMakeWorseBy} synthesis={capFirst(entry.aiSpecificNotes)} falseConfidence={capFirst(entry.aiFalseConfidence)} />
   </section>}
 
   <section class="sg-section" id="relationships">
-    <header class="sg-section__head">
-      <span>{numberFor("relationships")} · Relationships</span>
-      <h2>Connected patterns</h2>
-      <p>Causal flows inside Failure Modes, and related entries across the site.</p>
-    </header>
+    <header class="sg-section__head"><h2>Connected patterns</h2></header>
 
     {hasConfused && (
       <section class="sg-confused">
@@ -210,7 +168,7 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
               <h4 class:list={[{ "sg-relationships__pending": !item.ref }]}>
                 {item.ref
                   ? <a href={item.ref.href}><span>{item.ref.refCode}</span>{item.ref.title}</a>
-                  : <>{capFirst(item.pattern)} <small>PEND</small></>}
+                  : <>{capFirst(item.pattern)} <small>Entry unavailable</small></>}
               </h4>
               <p>{capFirst(item.distinction)}</p>
             </article>
@@ -225,7 +183,7 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
           <h3>{group.label}</h3>
           <ul>
             {group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}
-            {group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>PEND</small></li>)}
+            {group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>Entry unavailable</small></li>)}
           </ul>
         </section>
       ))}
@@ -234,20 +192,14 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
 
   {hasVoice && (
     <section class="sg-section" id="voice">
-      <header class="sg-section__head">
-        <span>{numberFor("voice")} · Heard in the wild</span>
-        <h2>What it sounds like</h2>
-      </header>
+      <header class="sg-section__head"><h2>What it sounds like</h2></header>
       <blockquote class="fm-quote"><p>“{entry.commonQuote}”</p>{entry.whoSaysThis && <cite>{entry.whoSaysThis}</cite>}</blockquote>
     </section>
   )}
 
   {hasPractice && (
     <section class="sg-section" id="practice">
-      <header class="sg-section__head">
-        <span>{numberFor("practice")} · Notes from practice</span>
-        <h2>What experienced people notice</h2>
-      </header>
+      <header class="sg-section__head"><h2>What experienced people notice</h2></header>
       <dl class="sg-takeaway">
         {entry.bestMomentToIntervene && <div><dt>Best moment</dt><dd>{capFirst(entry.bestMomentToIntervene)}</dd></div>}
         {entry.counterMove && <div><dt>Counter move</dt><dd>{capFirst(entry.counterMove)}</dd></div>}
@@ -260,12 +212,6 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
 </EntryDetailLayout>
 
 <style>
-  .fm-healthy { display: grid; grid-template-columns: 15rem 1fr; gap: var(--space-6); padding: var(--space-6); border-bottom: 3px solid var(--color-frame); }
-  .fm-healthy header > span { display: block; margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-current-deep); }
-  .fm-healthy h2 { margin: 0; font-size: var(--text-xl); font-weight: 900; }
-  .fm-healthy ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-6); margin: 0; list-style: none; }
-  .fm-healthy li { position: relative; padding-top: var(--space-3); padding-left: var(--space-5); border-top: 1px solid var(--color-rule); line-height: 1.5; }
-  .fm-healthy li::before { content: "·"; position: absolute; left: 0; top: var(--space-3); color: var(--accent-current); font-weight: 900; }
   .fm-warning-stages { display: grid; gap: var(--space-6); }
   .fm-warning-stage + .fm-warning-stage { padding-top: var(--space-5); border-top: 1px solid var(--color-rule); }
   .fm-first-move { margin-top: 0; }
@@ -273,11 +219,4 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
   .fm-quote p { margin: 0; font-size: clamp(2rem, 6vw, 4rem); font-style: italic; line-height: 1.1; }
   .fm-quote cite { display: block; margin-top: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); font-style: normal; text-transform: uppercase; color: var(--color-yellow); }
 
-  @media (max-width: 820px) {
-    .fm-healthy { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .fm-healthy { padding: var(--space-6) var(--gutter); }
-    .fm-healthy ul { grid-template-columns: 1fr; }
-  }
 </style>

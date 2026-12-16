@@ -293,16 +293,14 @@ This section catalogs components that exist in `src/components/` today but were 
 
 Purpose:
 
-* local navigation rail for long detail pages, rendered as:
-  * a sticky left-hand rail at ≥1080px
+* local navigation for long detail pages, rendered as:
+  * a sticky left-hand rail at 960px and above
   * a compact collapsible `<details>` jump menu at narrower widths
 
 Features:
 
-* static-first — works fully without JavaScript
-* progressive-enhancement **scroll-spy** — an inline `IntersectionObserver` module highlights the currently-visible section as the reader scrolls, mirroring the highlight in both the mobile menu and desktop rail
-
-> **Implementation gotcha:** Astro compiles `<script>` tags to ES modules by default, and `document.currentScript` is `null` inside modules. The original version of this component's scroll-spy used `currentScript?.previousElementSibling` to find the nav and silently no-op'd in production for weeks. The current version uses `document.querySelectorAll('.nsb-section-index')` and iterates. Any future progressive-enhancement script in this codebase should do the same — do not rely on `currentScript`.
+* native anchor links and disclosure work without JavaScript
+* JavaScript marks the current section in the desktop rail and moves focus to the selected section when the mobile menu closes
 
 ### `SectionHeader`
 

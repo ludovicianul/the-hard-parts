@@ -1,14 +1,12 @@
 ---
 import EntryDetailLayout from "@/layouts/EntryDetailLayout.astro";
-import Tag from "@/components/Tag.astro";
 import EntryAiNotes from "@/components/EntryAiNotes.astro";
 import InlineList from "@/components/InlineList.astro";
 import { listEntries } from "@/lib/load";
+import { isFrequencyTrend } from "@/lib/attribute-scales";
 import { formatRefCode, partitionRefs } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
-import { severityTagVariant } from "@/lib/attribute-scales";
 import type { RedFlagEntry } from "@/content/schemas/red-flag";
-import "@/styles/stage-detail.css";
 
 export async function getStaticPaths() {
   ensureValidated();
@@ -21,7 +19,6 @@ const entry = entries.find((item) => item.slug === slug);
 if (!entry) throw new Error(`Red Flag not found for slug "${slug}"`);
 const entryIndex = entries.findIndex((item) => item.slug === entry.slug);
 const { refCode } = formatRefCode("RF", entryIndex, entries.length);
-const severityVariant = severityTagVariant(entry.severity);
 
 const capFirst = (value: string | undefined | null): string => {
   if (typeof value !== "string") return "";
@@ -33,7 +30,7 @@ const capItems = (items: readonly string[] | undefined | null): string[] =>
 const pretty = (value: string): string =>
   value.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 
-const hasIndicates = Boolean(entry.whatItUsuallyIndicates?.length || entry.notNecessarilyAProblemWhen?.length || entry.commonRootCauses?.length || entry.falseFriends?.length);
+const hasIndicates = Boolean(entry.whatItUsuallyIndicates?.length || entry.commonRootCauses?.length || entry.falseFriends?.length);
 const hasCheckNext = Boolean(entry.whatToCheckNext?.length || entry.diagnosticQuestions?.length || entry.antiPatterns?.length);
 const hasAi = Boolean(entry.aiAmplifies?.length || entry.aiMasks?.length || entry.aiSpecificNotes);
 const relationshipGroups = [
@@ -46,67 +43,50 @@ const relationshipGroups = [
   .filter((group) => group.resolved.length > 0 || group.unresolved.length > 0);
 const hasRelated = relationshipGroups.length > 0;
 
-const sectionSpecs = [
-  { id: "signal", label: "The signal", shown: true },
-  { id: "indicates", label: "What it indicates", shown: hasIndicates },
+const sections = [
+  { id: "signal", label: "What you notice", shown: true },
   { id: "check-next", label: "What to check next", shown: hasCheckNext },
+  { id: "indicates", label: "What it may mean", shown: hasIndicates },
   { id: "why", label: "If ignored", shown: true },
-  { id: "ai", label: "AI effects", shown: hasAi },
-  { id: "connected", label: "Connected", shown: hasRelated },
-];
-const sections = sectionSpecs.filter((section) => section.shown).map((section, index) => ({ ...section, step: String(index + 1).padStart(2, "0") }));
-const numberFor = (id: string) => sections.find((section) => section.id === id)?.step ?? "";
+  { id: "ai", label: "How AI changes the signal", shown: hasAi },
+  { id: "connected", label: "Connected signals", shown: hasRelated },
+].filter(({ shown }) => shown);
 ---
 <EntryDetailLayout
   code="RF"
   title={entry.title}
-  summary={entry.summary} introduction={entry.introduction}
+  summary={entry.summary}
+  introduction={entry.introduction}
   subcategory={`${pretty(entry.layer)} · ${pretty(entry.signalType)}`}
   refCode={refCode}
   slug={entry.slug}
   tocItems={sections}
+  facts={[
+    { label: "Severity", value: entry.severity },
+    { label: isFrequencyTrend(entry.frequency) ? "Frequency trend" : "Frequency", value: entry.frequency },
+    { label: "Detectability", value: entry.detectability?.replaceAll("-", " ") },
+    { label: "Pattern confidence", value: entry.patternConfidence },
+  ]}
+  context={{ label: "Best placed to act", value: entry.ownerBestPlacedToAct }}
+  otherDetails={[
+    { label: "Where you see this", value: entry.commonContexts },
+    { label: "First noticed by", value: entry.ownerMostLikelyToNotice },
+    { label: "Time horizon", value: entry.timeHorizon },
+  ]}
+  shortcutIds={["signal", "check-next"]}
 >
-  <Fragment slot="header-stamp">
-    <Tag label={`Severity ${entry.severity}`} variant={severityVariant} size="sm" />
-    <Tag label={`Frequency ${entry.frequency}`} variant="yellow" size="sm" />
-  </Fragment>
-
-  <section class="sg-orientation" aria-label="Signal orientation">
-    <dl class="sg-facts">
-      <div class="sg-facts__alert"><dt>Severity</dt><dd>{entry.severity}</dd></div>
-      <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>
-      <div><dt>Detectability</dt><dd>{entry.detectability}</dd></div>
-      <div><dt>Confidence</dt><dd>{entry.patternConfidence}</dd></div>
-    </dl>
-    <div class="sg-identity">
-      {entry.commonContexts?.length && <div><span>Where you see this</span><p>{entry.commonContexts.join(" · ")}</p></div>}
-      {entry.ownerMostLikelyToNotice?.length && <div><span>First noticed by</span><p>{entry.ownerMostLikelyToNotice.join(" · ")}</p></div>}
-      {entry.ownerBestPlacedToAct?.length && <div><span>Best placed to act</span><p>{entry.ownerBestPlacedToAct.join(" · ")}</p></div>}
-      {entry.timeHorizon && <div><span>Time horizon</span><p>{entry.timeHorizon}</p></div>}
-    </div>
-  </section>
-
   <section class="sg-section" id="signal">
-    <header class="sg-section__head"><span>{numberFor("signal")} · Observation</span><h2>What you notice</h2></header>
+    <header class="sg-section__head"><h2>What you notice</h2></header>
     <div class="sg-stack">
       <p class="sg-lede">{capFirst(entry.whatYouNotice)}</p>
+      {entry.notNecessarilyAProblemWhen?.length && <section class="sg-card"><h3>When this can be reasonable</h3><ul>{capItems(entry.notNecessarilyAProblemWhen).map((item) => <li>{item}</li>)}</ul></section>}
       {entry.exampleSignals?.length && <section class="sg-card"><h3>Also observed</h3><ul>{capItems(entry.exampleSignals).map((item) => <li>{item}</li>)}</ul></section>}
       {entry.leadingIndicators?.length && <section class="sg-card"><h3>Earlier signs</h3><ul>{capItems(entry.leadingIndicators).map((item) => <li>{item}</li>)}</ul></section>}
     </div>
   </section>
 
-  {hasIndicates && <section class="sg-section" id="indicates">
-    <header class="sg-section__head"><span>{numberFor("indicates")} · Interpretation</span><h2>What it may mean</h2><p>Treat these interpretations as hypotheses to investigate. The exceptions and common misreadings help you decide whether the concern fits your situation.</p></header>
-    <div class="sg-stack">
-      {entry.whatItUsuallyIndicates?.length && <ul class="sg-list">{capItems(entry.whatItUsuallyIndicates).map((item) => <li>{item}</li>)}</ul>}
-      {entry.commonRootCauses?.length && <p id="under"><strong>Common causes:</strong> <InlineList items={entry.commonRootCauses} /></p>}
-      {entry.notNecessarilyAProblemWhen?.length && <section class="sg-card"><h3>When this can be reasonable</h3><ul>{capItems(entry.notNecessarilyAProblemWhen).map((item) => <li>{item}</li>)}</ul></section>}
-      {entry.falseFriends?.length && <section class="sg-card" id="look-alikes"><h3>Common misreadings</h3><ul>{capItems(entry.falseFriends).map((item) => <li><q>{item}</q></li>)}</ul></section>}
-    </div>
-  </section>}
-
   {hasCheckNext && <section class="sg-section" id="check-next">
-    <header class="sg-section__head"><span>{numberFor("check-next")} · Investigation</span><h2>What to check next</h2><p>Use these checks to find evidence that supports or weakens the interpretation. Ask the people who do or own the work to explain what the evidence shows.</p></header>
+    <header class="sg-section__head"><h2>What to check next</h2></header>
     <div class="sg-stack">
       {entry.whatToCheckNext?.length && <ul class="sg-list">{capItems(entry.whatToCheckNext).map((item) => <li>{item}</li>)}</ul>}
       {entry.diagnosticQuestions?.length && <section class="sg-card"><h3>Questions to ask</h3><ul>{capItems(entry.diagnosticQuestions).map((item) => <li>{item}</li>)}</ul></section>}
@@ -114,8 +94,17 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
     </div>
   </section>}
 
+  {hasIndicates && <section class="sg-section" id="indicates">
+    <header class="sg-section__head"><h2>What it may mean</h2></header>
+    <div class="sg-stack">
+      {entry.whatItUsuallyIndicates?.length && <ul class="sg-list">{capItems(entry.whatItUsuallyIndicates).map((item) => <li>{item}</li>)}</ul>}
+      {entry.commonRootCauses?.length && <p id="under"><strong>Common causes:</strong> <InlineList items={entry.commonRootCauses} /></p>}
+      {entry.falseFriends?.length && <section class="sg-card" id="look-alikes"><h3>Common misreadings</h3><ul>{capItems(entry.falseFriends).map((item) => <li><q>{item}</q></li>)}</ul></section>}
+    </div>
+  </section>}
+
   <section class="sg-section" id="why">
-    <header class="sg-section__head"><span>{numberFor("why")} · Consequences</span><h2>If ignored</h2></header>
+    <header class="sg-section__head"><h2>If ignored</h2></header>
     <div class="sg-prose">
       <p>{capFirst(entry.whyItMatters)}</p>
       {entry.likelyConsequences?.length && <p><strong>Watch for:</strong> <InlineList items={entry.likelyConsequences} /></p>}
@@ -124,13 +113,13 @@ const numberFor = (id: string) => sections.find((section) => section.id === id)?
   </section>
 
   {hasAi && <section class="sg-section" id="ai">
-    <header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI changes the signal</h2></header>
+    <header class="sg-section__head"><h2>How AI changes the signal</h2></header>
     <EntryAiNotes helps={entry.aiAmplifies} risks={entry.aiMasks} synthesis={capFirst(entry.aiSpecificNotes)} helpLabel="What AI amplifies" riskLabel="What AI masks" />
   </section>}
 
   {hasRelated && <section class="sg-section" id="connected">
-    <header class="sg-section__head"><span>{numberFor("connected")} · References</span><h2>Connected signals</h2></header>
-    <div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>PEND</small></li>)}</ul></section>)}</div>
+    <header class="sg-section__head"><h2>Connected signals</h2></header>
+    <div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>Entry unavailable</small></li>)}</ul></section>)}</div>
   </section>}
 
   <footer class="sg-end"><span>{refCode} · End of signal</span><a href="/red-flags">All red flags →</a></footer>

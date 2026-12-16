@@ -29,11 +29,11 @@ slice) has not started.
 
 ## Stack
 
-- **Astro 5** in static output mode (`output: "static"`).
+- **Astro** in static output mode (`output: "static"`).
 - **TypeScript strict**.
 - **Zod** schemas for content validation.
 - **Plain CSS** with design tokens (no Tailwind, no component library).
-- **Node 20+** recommended.
+- **Node 22.12 or newer** required.
 
 ## Commands
 

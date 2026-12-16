@@ -1,14 +1,12 @@
 ---
 import EntryDetailLayout from "@/layouts/EntryDetailLayout.astro";
-import Tag from "@/components/Tag.astro";
 import EntryAiNotes from "@/components/EntryAiNotes.astro";
 import InlineList from "@/components/InlineList.astro";
 import { listEntries } from "@/lib/load";
+import { isFrequencyTrend } from "@/lib/attribute-scales";
 import { formatRefCode, partitionRefs, resolveSlug } from "@/lib/resolve";
 import { ensureValidated } from "@/lib/validate";
-import { severityTagVariant } from "@/lib/attribute-scales";
 import type { TechDecisionEntry } from "@/content/schemas/tech-decision";
-import "@/styles/stage-detail.css";
 
 export async function getStaticPaths() {
   ensureValidated();
@@ -21,7 +19,6 @@ const entry = entries.find((item) => item.slug === slug);
 if (!entry) throw new Error(`Tech Decision not found for slug "${slug}"`);
 const entryIndex = entries.findIndex((item) => item.slug === entry.slug);
 const { refCode } = formatRefCode("TD", entryIndex, entries.length);
-const severityVariant = entry.severityIfWrong ? severityTagVariant(entry.severityIfWrong) : "outline";
 
 const capFirst = (value: string | undefined | null): string => {
   if (typeof value !== "string") return "";
@@ -48,14 +45,13 @@ const relationshipGroups = [
 const hasRelationships = confused.length > 0 || relationshipGroups.length > 0;
 const sections = [
   { id: "decision", label: "The decision", shown: true },
-  { id: "options", label: "Options on the table", shown: true },
-  { id: "cost-time", label: "Cost and time", shown: hasCostTime },
+  { id: "options", label: "Compare the options", shown: true },
   { id: "how-to-decide", label: "How to decide", shown: true },
+  { id: "cost-time", label: "Cost and time", shown: hasCostTime },
   { id: "signals", label: "Signals from the ground", shown: hasSignals },
-  { id: "ai", label: "AI impact", shown: hasAi },
+  { id: "ai", label: "How AI affects the decision", shown: hasAi },
   { id: "relationships", label: "Connected decisions", shown: hasRelationships },
-].filter((section) => section.shown).map((section, index) => ({ ...section, step: String(index + 1).padStart(2, "0") }));
-const numberFor = (id: string) => sections.find((section) => section.id === id)?.step ?? "";
+].filter(({ shown }) => shown);
 const optionFacets = [
   { key: "bestWhen", label: "When it fits" },
   { key: "strengths", label: "What you gain" },
@@ -63,63 +59,65 @@ const optionFacets = [
   { key: "failureModesWhenMisused", label: "How it fails" },
 ] as const;
 ---
-<EntryDetailLayout code="TD" title={entry.title} summary={entry.summary} introduction={entry.introduction} subcategory={pretty(entry.category)} refCode={refCode} slug={entry.slug} tocItems={sections}>
-  <Fragment slot="header-stamp">
-    {entry.severityIfWrong && <Tag label={`Severity if wrong ${entry.severityIfWrong}`} variant={severityVariant} size="sm" />}
-    {entry.frequency && <Tag label={`Frequency ${entry.frequency}`} variant="yellow" size="sm" />}
-  </Fragment>
-
-  <section class="sg-orientation" aria-label="Decision orientation">
-    <dl class="sg-facts">
-      {entry.severityIfWrong && <div class="sg-facts__alert"><dt>Severity if wrong</dt><dd>{entry.severityIfWrong}</dd></div>}
-      {entry.frequency && <div><dt>Frequency</dt><dd>{entry.frequency}</dd></div>}
-      {entry.audiences?.length && <div><dt>Audiences</dt><dd><ul class="sg-facts__chips">{entry.audiences.map((item) => <li>{item}</li>)}</ul></dd></div>}
-      <div><dt>Confidence</dt><dd>{entry.patternConfidence}</dd></div>
-    </dl>
-    <div class="sg-identity">
-      {entry.reversibility && <div><span>Reversibility</span><p>{entry.reversibility}</p></div>}
-      {entry.whatThisIsReallyAbout && <div><span>Really about</span><p>{entry.whatThisIsReallyAbout}</p></div>}
-      {entry.notActuallyAbout && <div><span>Not actually about</span><p>{entry.notActuallyAbout}</p></div>}
-      {entry.whyItFeelsHard && <div><span>Why it feels hard</span><p>{entry.whyItFeelsHard}</p></div>}
-    </div>
-  </section>
-
+<EntryDetailLayout
+  code="TD"
+  title={entry.title}
+  summary={entry.summary}
+  introduction={entry.introduction}
+  subcategory={pretty(entry.category)}
+  refCode={refCode}
+  slug={entry.slug}
+  tocItems={sections}
+  facts={[
+    { label: "Severity if wrong", value: entry.severityIfWrong },
+    { label: entry.frequency && isFrequencyTrend(entry.frequency) ? "Frequency trend" : "Frequency", value: entry.frequency },
+    { label: "Reversibility", value: entry.reversibility },
+    { label: "Pattern confidence", value: entry.patternConfidence },
+  ]}
+  context={{ label: "What the choice turns on", value: entry.whatThisIsReallyAbout }}
+  otherDetails={[
+    { label: "Who this is for", value: entry.audiences },
+    { label: "Why it feels hard", value: entry.whyItFeelsHard },
+    { label: "Common framing to question", value: entry.notActuallyAbout },
+  ]}
+  shortcutIds={["options", "how-to-decide"]}
+>
   <section class="sg-section" id="decision">
-    <header class="sg-section__head"><span>{numberFor("decision")} · Decision framing</span><h2>{entry.decisionQuestion}</h2></header>
+    <header class="sg-section__head"><h2>{entry.decisionQuestion}</h2></header>
     {entry.decisionHeuristic && <div class="sg-prose"><p class="sg-lede">{capFirst(entry.decisionHeuristic)}</p></div>}
     {entry.defaultBias && <aside class="sg-callout"><strong>Default stance</strong><p>{capFirst(entry.defaultBias)}</p></aside>}
   </section>
 
   <section class="sg-section" id="options">
-    <header class="sg-section__head"><span>{numberFor("options")} · Comparison</span><h2>Options on the table</h2><p>Compare both options against the same workload, team responsibilities, and operating constraints. The examples help establish where each approach has a useful fit.</p></header>
+    <header class="sg-section__head"><h2>Compare the options</h2></header>
     <div class="td-options">
-      {[entry.optionA, entry.optionB].map((option, optionIndex) => <article class="td-option">
-        <header><span>Option {optionIndex === 0 ? "A" : "B"}</span><h3>{option.name}</h3></header>
-        {optionFacets.map((facet) => {
-          const values = capItems(option[facet.key]);
-          return <section>
-            <h4>{facet.label}</h4>
-            {facet.key === "failureModesWhenMisused"
-              ? values.map((item) => <p>{item}</p>)
-              : values.length > 0 && <ul>{values.map((item) => <li>{item}</li>)}</ul>}
-            {facet.key === "bestWhen" && option.realWorldFits?.length && <p class="td-option__note"><strong>Examples:</strong> <InlineList items={option.realWorldFits} /></p>}
-            {facet.key === "costs" && option.hiddenCosts?.length && <p class="td-option__note"><strong>Less obvious:</strong> <InlineList items={option.hiddenCosts} /></p>}
-            {!values.length && !(facet.key === "bestWhen" && option.realWorldFits?.length) && !(facet.key === "costs" && option.hiddenCosts?.length) && <p>—</p>}
-          </section>;
-        })}
-      </article>)}
+      <div class="td-options__titles" aria-hidden="true">
+        <span>{entry.optionA.name}</span><span>{entry.optionB.name}</span>
+      </div>
+      {optionFacets.map((facet) => (
+        <section class="td-options__facet">
+          <h3>{facet.label}</h3>
+          <div class="td-options__options">
+            {[entry.optionA, entry.optionB].map((option) => {
+              const values = capItems(option[facet.key]);
+              const note = facet.key === "bestWhen" ? option.realWorldFits : facet.key === "costs" ? option.hiddenCosts : undefined;
+              return (
+                <div class="td-options__option">
+                  <h4>{option.name}</h4>
+                  {values.length > 0 && <ul>{values.map((item) => <li>{item}</li>)}</ul>}
+                  {note?.length && <p><strong>{facet.key === "bestWhen" ? "Examples." : "Less obvious costs."}</strong> <InlineList items={note} /></p>}
+                  {values.length === 0 && !note?.length && <p>—</p>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
     </div>
   </section>
 
-  {hasCostTime && <section class="sg-section" id="cost-time">
-    <header class="sg-section__head"><span>{numberFor("cost-time")} · Consequences</span><h2>Cost and time</h2><p>Consider who will carry the ongoing work, how the balance changes over time, and which new conditions would justify revisiting the choice.</p></header>
-    {entry.costBearer && <section class="td-comparison"><h3>Who bears the cost</h3><div><article><h4>{entry.optionA.name}</h4><ul>{capItems(entry.costBearer.optionA).map((item) => <li>{item}</li>)}</ul></article><article><h4>{entry.optionB.name}</h4><ul>{capItems(entry.costBearer.optionB).map((item) => <li>{item}</li>)}</ul></article></div></section>}
-    {entry.timeHorizonNotes && <section class="td-comparison"><h3>How the time horizon changes the call</h3><div><article><h4>{entry.optionA.name}</h4><p>{capFirst(entry.timeHorizonNotes.optionA)}</p></article><article><h4>{entry.optionB.name}</h4><p>{capFirst(entry.timeHorizonNotes.optionB)}</p></article></div></section>}
-    {entry.whenToRevisit?.length && <section class="sg-card td-revisit"><h3>When to revisit</h3><ul>{capItems(entry.whenToRevisit).map((item) => <li>{item}</li>)}</ul></section>}
-  </section>}
-
   <section class="sg-section" id="how-to-decide">
-    <header class="sg-section__head"><span>{numberFor("how-to-decide")} · Decision procedure</span><h2>How to decide</h2><p>Use these questions to expose the assumptions behind the choice, then gather evidence for the answers that would change your decision.</p></header>
+    <header class="sg-section__head"><h2>How to decide</h2></header>
     <div class="sg-stack">
       <ul class="sg-list">{capItems(entry.questionsToAsk).map((item) => <li>{item}</li>)}</ul>
       {entry.keyFactors?.length && <p><strong>Factors to weigh:</strong> <InlineList items={entry.keyFactors} /></p>}
@@ -127,8 +125,15 @@ const optionFacets = [
     </div>
   </section>
 
+  {hasCostTime && <section class="sg-section" id="cost-time">
+    <header class="sg-section__head"><h2>Cost and time</h2></header>
+    {entry.costBearer && <section class="td-comparison"><h3>Who bears the cost</h3><div><article><h4>{entry.optionA.name}</h4><ul>{capItems(entry.costBearer.optionA).map((item) => <li>{item}</li>)}</ul></article><article><h4>{entry.optionB.name}</h4><ul>{capItems(entry.costBearer.optionB).map((item) => <li>{item}</li>)}</ul></article></div></section>}
+    {entry.timeHorizonNotes && <section class="td-comparison"><h3>How the time horizon changes the call</h3><div><article><h4>{entry.optionA.name}</h4><p>{capFirst(entry.timeHorizonNotes.optionA)}</p></article><article><h4>{entry.optionB.name}</h4><p>{capFirst(entry.timeHorizonNotes.optionB)}</p></article></div></section>}
+    {entry.whenToRevisit?.length && <section class="sg-card td-revisit"><h3>When to revisit</h3><ul>{capItems(entry.whenToRevisit).map((item) => <li>{item}</li>)}</ul></section>}
+  </section>}
+
   {hasSignals && <section class="sg-section" id="signals">
-    <header class="sg-section__head"><span>{numberFor("signals")} · Judgment</span><h2>Signals from the ground</h2><p>Look for observable conditions that support an option. Challenge reasons that sound persuasive but leave its practical costs or prerequisites unexplained.</p></header>
+    <header class="sg-section__head"><h2>Signals from the ground</h2></header>
     <div class="sg-stack">
       <div class="sg-two-grid">
         {entry.goodSignalsForA?.length && <section class="sg-card"><h3>Signals for {entry.optionA.name}</h3><ul>{capItems(entry.goodSignalsForA).map((item) => <li>{item}</li>)}</ul></section>}
@@ -140,42 +145,27 @@ const optionFacets = [
   </section>}
 
   {hasAi && <section class="sg-section" id="ai">
-    <header class="sg-section__head"><span>{numberFor("ai")} · AI effects</span><h2>How AI affects the decision</h2></header>
+    <header class="sg-section__head"><h2>How AI affects the decision</h2></header>
     <EntryAiNotes helps={entry.aiCanHelpWith} risks={entry.aiCanMakeWorseBy} synthesis={capFirst(entry.aiSpecificNotes)} falseConfidence={capFirst(entry.aiFalseConfidence)} />
   </section>}
 
   {hasRelationships && <section class="sg-section" id="relationships">
-    <header class="sg-section__head"><span>{numberFor("relationships")} · References</span><h2>Connected decisions</h2></header>
-    {confused.length > 0 && <section class="sg-confused"><h3>Easy to confuse with</h3><div>{confused.map((item) => <article><h4 class:list={[{ "sg-relationships__pending": !item.ref }]}>{item.ref ? <a href={item.ref.href}><span>{item.ref.refCode}</span>{item.ref.title}</a> : <>{capFirst(item.decision)} <small>PEND</small></>}</h4><p>{capFirst(item.distinction)}</p></article>)}</div></section>}
-    <div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>PEND</small></li>)}</ul></section>)}</div>
+    <header class="sg-section__head"><h2>Connected decisions</h2></header>
+    {confused.length > 0 && <section class="sg-confused"><h3>Easy to confuse with</h3><div>{confused.map((item) => <article><h4 class:list={[{ "sg-relationships__pending": !item.ref }]}>{item.ref ? <a href={item.ref.href}><span>{item.ref.refCode}</span>{item.ref.title}</a> : <>{capFirst(item.decision)} <small>Entry unavailable</small></>}</h4><p>{capFirst(item.distinction)}</p></article>)}</div></section>}
+    <div class="sg-relationships">{relationshipGroups.map((group) => <section><h3>{group.label}</h3><ul>{group.resolved.map((item) => <li><a href={item.href}><span>{item.refCode}</span>{item.title}</a></li>)}{group.unresolved.map((item) => <li class="sg-relationships__pending">{pretty(item)} <small>Entry unavailable</small></li>)}</ul></section>)}</div>
   </section>}
 
   <footer class="sg-end"><span>{refCode} · End of decision</span><a href="/tech-decisions">All tech decisions →</a></footer>
 </EntryDetailLayout>
 
 <style>
-  .td-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--color-rule); }
-  .td-option { min-width: 0; }
-  .td-option + .td-option { border-left: 1px solid var(--color-rule); }
-  .td-option > header { padding: var(--space-5); background: var(--color-frame); color: var(--color-surface); }
-  .td-option > header span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-yellow); }
-  .td-option > header h3 { margin: var(--space-2) 0 0; font-size: 1.35rem; font-weight: 800; }
-  .td-option > section { padding: var(--space-5); border-top: 1px solid var(--color-rule); line-height: 1.65; }
-  /* Four shared facets keep comparisons aligned without fixed row heights. */
-  @media (min-width: 761px) {
-    .td-options { grid-template-rows: auto repeat(4, auto); }
-    .td-option { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 5; }
-  }
-  .td-option h4, .td-comparison h3, .td-comparison h4 {
+  .td-comparison h3, .td-comparison h4 {
     margin: 0 0 var(--space-3);
     font-size: var(--text-base);
     font-weight: 750;
   }
-  .td-option ul, .td-comparison ul { margin: 0; padding-left: 1.1em; }
-  .td-option li + li, .td-comparison li + li { margin-top: var(--space-2); }
-  .td-option p { margin: 0; }
-  .td-option .td-option__note { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-ink-soft); }
-  .td-option__note strong { font-family: var(--font-sans); font-weight: 700; }
+  .td-comparison ul { margin: 0; padding-left: 1.1em; }
+  .td-comparison li + li { margin-top: var(--space-2); }
   .td-comparison + .td-comparison { margin-top: var(--space-6); }
   .td-comparison > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
   .td-comparison article { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); min-width: 0; line-height: 1.65; }
@@ -183,7 +173,54 @@ const optionFacets = [
   .td-comparison p { margin: 0; }
   .td-revisit { margin-top: var(--space-6); }
   @media (max-width: 760px) {
-    .td-options, .td-comparison > div { grid-template-columns: 1fr; }
-    .td-option + .td-option { border-left: 0; border-top: 1px solid var(--color-rule); }
+    .td-comparison > div { grid-template-columns: 1fr; }
+  }
+
+  .td-options { border-top: 3px solid var(--color-frame); }
+  .td-options__titles { display: none; }
+  .td-options__facet {
+    border-bottom: 1px solid var(--color-rule);
+    scroll-margin-top: 1rem;
+    padding: 1rem 0;
+  }
+  .td-options__facet h3 {
+    margin: 0 0 0.62rem;
+    font-size: 1.15rem;
+    font-weight: 850;
+  }
+  .td-options__option h4 {
+    margin: 0 0 0.35rem;
+    color: var(--accent-current-deep);
+    font-size: 0.93rem;
+    font-weight: 850;
+  }
+  .td-options__option + .td-options__option { margin-top: 0.7rem; }
+  .td-options__option ul { margin: 0; padding-left: 1.2em; }
+  .td-options__option li + li { margin-top: 0.16rem; }
+  .td-options__option p { margin: 0.45rem 0 0; color: var(--color-ink-soft); font-size: var(--text-sm); }
+
+  @media (min-width: 720px) {
+    .td-options__titles, .td-options__options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .td-options__titles {
+      background: var(--color-frame);
+      color: var(--color-surface);
+      font: 800 1.15rem/1.3 var(--font-sans);
+    }
+    .td-options__titles span { padding: .8rem 1rem; }
+    .td-options__titles span + span { border-left: 1px solid var(--color-rule-strong); }
+    .td-options__option { padding-inline: 1rem; }
+    .td-options__option + .td-options__option { margin-top: 0; border-left: 1px solid var(--color-rule); }
+    .td-options__facet h3 { margin-inline: 1rem; }
+    .td-options__option h4 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 </style>

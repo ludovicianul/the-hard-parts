@@ -6642,6 +6642,1495 @@
         "The experts are not approvers, but nobody proceeds without them."
       ],
       "patternConfidence": "high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "bugs-appear-in-high-coverage-areas",
+      "title": "Bugs appear in high-coverage areas",
+      "layer": "code",
+      "signalType": "delivery",
+      "summary": "Regressions repeatedly escape from well-covered code because the tests miss the behavior that failed.",
+      "introduction": "A production bug appears in a module with reassuring coverage figures, and the relevant tests still pass. The code may have executed during testing without its important behavior being checked under the failing conditions. Trace the actual defect through the assertions and inputs before deciding whether the gap needs stronger checks, different cases, or boundary-level evidence.",
+      "decisionHeuristic": "Inspect the escaped behavior before setting another coverage target.",
+      "whatYouNotice": "Incident fixes change supposedly protected behavior while existing tests remain green.",
+      "whyItMatters": "Execution coverage cannot establish that assertions, edge cases, or integration assumptions protect the behavior users depend on.",
+      "whatItUsuallyIndicates": [
+        "assertions miss consequential outcomes",
+        "important input combinations are absent",
+        "tests reproduce implementation assumptions"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "a newly discovered requirement was never part of the agreed behavior",
+        "an isolated escape is investigated and the missing protection is added"
+      ],
+      "commonContexts": [
+        "coverage gates",
+        "legacy regression suites",
+        "generated tests"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "coverage is cited without showing assertions",
+        "test changes track implementation rewrites closely"
+      ],
+      "diagnosticQuestions": [
+        "Which assertion should have detected this defect?",
+        "Does a test fail against the broken version?",
+        "Which boundary or input condition was missing?"
+      ],
+      "whatToCheckNext": [
+        "reproduce the incident against the pre-fix version",
+        "inspect assertions on the affected behavior",
+        "check boundary assumptions and omitted cases"
+      ],
+      "commonRootCauses": [
+        "coverage used as a quality verdict",
+        "weak test oracles",
+        "happy-path fixtures"
+      ],
+      "likelyConsequences": [
+        "false release confidence",
+        "repeat regressions",
+        "growing test maintenance without equivalent protection"
+      ],
+      "antiPatterns": [
+        "raising the coverage threshold as the only response",
+        "adding a regression test that also passes before the fix"
+      ],
+      "falseFriends": [
+        "covered code is verified code",
+        "a green suite excludes this failure"
+      ],
+      "ownerMostLikelyToNotice": [
+        "developer",
+        "support engineer",
+        "quality engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "component owner",
+        "quality lead"
+      ],
+      "timeHorizon": "the next regression investigation",
+      "aiAmplifies": [
+        "Generated tests can increase executed lines without introducing independent expectations."
+      ],
+      "aiMasks": [
+        "Plausible test names and summaries can conceal weak assertions."
+      ],
+      "aiSpecificNotes": "Use generated cases as candidates; establish the expected behavior independently and demonstrate that the regression test detects the defect.",
+      "relatedFailureModes": [
+        "test-theater",
+        "metric-myopia"
+      ],
+      "relatedTechDecisions": [
+        "tdd-vs-test-after",
+        "unit-vs-integration-test-balance"
+      ],
+      "relatedPlaybooks": [
+        "rebalance-test-strategy",
+        "improve-testability-without-stopping-delivery"
+      ],
+      "relatedRedFlags": [
+        "test-count-is-high-but-confidence-is-low",
+        "end-to-end-tests-carry-all-the-confidence"
+      ],
+      "exampleSignals": [
+        "Coverage stayed high before and after the incident.",
+        "The new regression test passes on the broken commit too."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "test-count-is-high-but-confidence-is-low",
+      "title": "Test count is high but confidence is low",
+      "layer": "process",
+      "signalType": "delivery",
+      "summary": "The suite grows while engineers still cannot explain which failures it would reliably detect.",
+      "introduction": "Thousands of tests run before each release, yet the team still needs manual reassurance about ordinary changes. Some checks repeat one another, while important behavior or dependencies receive little protection. Examine what evidence the suite creates and which decisions it supports before treating another increase in test count as an improvement in confidence.",
+      "decisionHeuristic": "Ask which risk each test group covers and whether its failures lead to useful action.",
+      "whatYouNotice": "Large suites coexist with release anxiety, repeated manual checking, and uncertainty about protected behavior.",
+      "whyItMatters": "Test volume consumes maintenance and execution time even when the most important risks remain unexamined.",
+      "whatItUsuallyIndicates": [
+        "duplicated checks",
+        "unmapped behavioral risks",
+        "unclear responsibility across testing layers"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "a large generated matrix deliberately covers distinct supported combinations",
+        "a temporary confidence gap has a named investigation and owner"
+      ],
+      "commonContexts": [
+        "long-lived products",
+        "coverage-led initiatives",
+        "AI-assisted test generation"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "test count dominates quality reports",
+        "engineers cannot identify the relevant test after a failure"
+      ],
+      "diagnosticQuestions": [
+        "What important failure would still surprise us?",
+        "Which tests overlap without adding distinct evidence?",
+        "Why is the manual release check still necessary?"
+      ],
+      "whatToCheckNext": [
+        "map recent escapes to existing tests",
+        "sample assertions and failure messages",
+        "identify repeated manual checks and their missing automated evidence"
+      ],
+      "commonRootCauses": [
+        "activity targets",
+        "copying test scaffolds",
+        "strategy disconnected from escaped failures"
+      ],
+      "likelyConsequences": [
+        "slow feedback",
+        "weak confidence",
+        "time spent preserving low-value tests"
+      ],
+      "antiPatterns": [
+        "deleting broad groups solely to reduce count",
+        "replacing a test strategy with a universal layer ratio"
+      ],
+      "falseFriends": [
+        "more tests means more independent evidence",
+        "a long suite is inherently thorough"
+      ],
+      "ownerMostLikelyToNotice": [
+        "developer",
+        "release owner"
+      ],
+      "ownerBestPlacedToAct": [
+        "quality lead",
+        "engineering lead"
+      ],
+      "timeHorizon": "one focused suite review",
+      "aiAmplifies": [
+        "Generation can multiply similar cases and maintenance obligations."
+      ],
+      "aiMasks": [
+        "A detailed generated inventory can make risk coverage appear settled."
+      ],
+      "aiSpecificNotes": "Have AI cluster cases for human review, then justify changes through concrete failure risks and feedback quality.",
+      "relatedFailureModes": [
+        "test-theater",
+        "synthetic-velocity"
+      ],
+      "relatedTechDecisions": [
+        "test-pyramid-vs-heavy-end-to-end",
+        "tdd-vs-test-after",
+        "unit-vs-integration-test-balance"
+      ],
+      "relatedPlaybooks": [
+        "rebalance-test-strategy"
+      ],
+      "relatedRedFlags": [
+        "bugs-appear-in-high-coverage-areas",
+        "pipeline-is-slow-and-flaky"
+      ],
+      "exampleSignals": [
+        "We have many tests, but I still check that manually.",
+        "Nobody knows which suite protects this workflow."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "pipeline-is-slow-and-flaky",
+      "title": "The pipeline is slow and flaky",
+      "layer": "process",
+      "signalType": "operational",
+      "summary": "Delayed and inconsistent feedback makes engineers wait for checks they no longer fully trust.",
+      "introduction": "A change waits a long time for a pipeline result, then fails in a way that disappears on retry. Teams gradually learn to rerun jobs or bypass checks instead of investigating every signal. Separate queueing, execution cost, and nondeterministic failure so the pipeline can become a dependable source of feedback again.",
+      "decisionHeuristic": "Measure waiting and unreliable signals separately before weakening a gate.",
+      "whatYouNotice": "Teams repeatedly rerun the same revision and cannot quickly distinguish a product regression from a pipeline failure.",
+      "whyItMatters": "Unreliable feedback delays useful work and teaches people to discount failures that may be real.",
+      "whatItUsuallyIndicates": [
+        "environment or fixture coupling",
+        "unbounded execution cost",
+        "weak ownership of failed checks"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "a rare infrastructure incident is distinguished from product failures",
+        "a slow check protects a documented risk and has a deliberate placement"
+      ],
+      "commonContexts": [
+        "shared runners",
+        "large integration suites",
+        "external test dependencies"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "retry advice replaces diagnosis",
+        "review queues wait for repeated full-suite runs"
+      ],
+      "diagnosticQuestions": [
+        "How much time is queueing versus execution?",
+        "Does the same revision fail inconsistently?",
+        "Who owns the recurring failure and its temporary exception?"
+      ],
+      "whatToCheckNext": [
+        "separate runner wait from test duration",
+        "group repeated failures by cause",
+        "reproduce a flaky check with controlled fixtures and dependencies"
+      ],
+      "commonRootCauses": [
+        "shared mutable state",
+        "timeouts hiding dependency issues",
+        "suite growth without ownership"
+      ],
+      "likelyConsequences": [
+        "slower delivery",
+        "gate bypasses",
+        "genuine regressions dismissed as noise"
+      ],
+      "antiPatterns": [
+        "unlimited retries that hide unresolved failures",
+        "quarantining a check without an owner or expiry"
+      ],
+      "falseFriends": [
+        "a retry proves the change is safe",
+        "all delay is caused by too many tests"
+      ],
+      "ownerMostLikelyToNotice": [
+        "developer",
+        "release engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "build owner",
+        "test owner"
+      ],
+      "timeHorizon": "daily feedback with a bounded repair plan",
+      "aiAmplifies": [
+        "Generated test volume can increase demand on shared execution resources."
+      ],
+      "aiMasks": [
+        "Automated failure summaries can label new defects as familiar flakes."
+      ],
+      "aiSpecificNotes": "Use classification assists to direct investigation, while retaining logs and evidence for the actual failing revision.",
+      "relatedFailureModes": [
+        "test-theater",
+        "weak-operational-discipline"
+      ],
+      "relatedTechDecisions": [
+        "test-pyramid-vs-heavy-end-to-end",
+        "ci-gate-strictness-vs-developer-throughput"
+      ],
+      "relatedPlaybooks": [
+        "rebalance-test-strategy",
+        "triage-operational-debt"
+      ],
+      "relatedRedFlags": [
+        "test-count-is-high-but-confidence-is-low",
+        "release-confidence-depends-on-luck-and-timing"
+      ],
+      "exampleSignals": [
+        "Rerun it; that job is always red the first time.",
+        "The tests are quick once a runner finally becomes available."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "simple-work-requires-a-guided-tour",
+      "title": "Simple work requires a guided tour",
+      "layer": "code",
+      "signalType": "architectural",
+      "summary": "Routine changes need an expert to explain a disproportionate amount of machinery before work can begin.",
+      "introduction": "A developer receives an ordinary request, but an experienced colleague must first explain several wrappers, conventions, and exceptions. Some unfamiliarity is normal; repeated tours for simple work can indicate that the system makes its responsibilities difficult to discover. Follow an actual change to see which complexity the task needs and which the architecture has imposed.",
+      "decisionHeuristic": "Trace the smallest ordinary change and justify every conceptual detour it requires.",
+      "whatYouNotice": "Routine edits repeatedly wait for someone who knows the framework or historical exception path.",
+      "whyItMatters": "Hidden navigation and interpretation costs slow every change and concentrate practical knowledge in a few people.",
+      "whatItUsuallyIndicates": [
+        "excessive indirection",
+        "weak domain vocabulary",
+        "implicit framework conventions"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "a new colleague is learning a genuinely specialized domain with a maintained learning path",
+        "rare high-risk work deliberately requires expert guidance"
+      ],
+      "commonContexts": [
+        "internal frameworks",
+        "generic shared layers",
+        "legacy applications"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "a small feature needs a long architecture explanation",
+        "the same expert accompanies most first changes"
+      ],
+      "diagnosticQuestions": [
+        "Which parts of the tour explain domain necessity?",
+        "Can an engineer find the authoritative behavior independently?",
+        "Which layers can change without affecting this request?"
+      ],
+      "whatToCheckNext": [
+        "observe a representative change from request to release",
+        "record unnecessary layer crossings",
+        "compare documentation with the actual edit path"
+      ],
+      "commonRootCauses": [
+        "abstraction addiction",
+        "historical conventions",
+        "responsibilities hidden behind generic names"
+      ],
+      "likelyConsequences": [
+        "slow onboarding",
+        "expert bottlenecks",
+        "fear of ordinary changes"
+      ],
+      "antiPatterns": [
+        "writing a longer tour without reducing avoidable complexity",
+        "removing domain safeguards merely because they take time to learn"
+      ],
+      "falseFriends": [
+        "the framework makes everything consistent",
+        "only experienced people should touch this"
+      ],
+      "ownerMostLikelyToNotice": [
+        "new engineer",
+        "reviewer"
+      ],
+      "ownerBestPlacedToAct": [
+        "component owner",
+        "staff engineer"
+      ],
+      "timeHorizon": "several representative changes",
+      "aiAmplifies": [
+        "Generated wrappers can add new conventions faster than teams evaluate them."
+      ],
+      "aiMasks": [
+        "A fluent explanation can make a convoluted edit path appear inevitable."
+      ],
+      "aiSpecificNotes": "Compare generated explanations with real change traces before accepting claims that every layer is necessary.",
+      "relatedFailureModes": [
+        "abstraction-addiction",
+        "hero-trap"
+      ],
+      "relatedTechDecisions": [
+        "framework-vs-library",
+        "convention-over-configuration-vs-flexibility"
+      ],
+      "relatedPlaybooks": [
+        "review-service-boundaries",
+        "simplify-before-scaling",
+        "audit-shared-layer-usage"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-explain-this-module-simply",
+        "architecture-diagrams-are-cleaner-than-the-code-experience"
+      ],
+      "exampleSignals": [
+        "Before changing that field, let me explain the whole framework.",
+        "The diagram is simple, but the edit path is not."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "architecture-diagrams-are-cleaner-than-the-code-experience",
+      "title": "Architecture diagrams are cleaner than the code experience",
+      "layer": "code",
+      "signalType": "architectural",
+      "summary": "The documented architecture presents clear boundaries that ordinary implementation work repeatedly crosses.",
+      "introduction": "The architecture diagram shows a few clean components, yet a routine feature reaches across shared state, hidden adapters, and unexpected dependencies. A diagram can reasonably omit detail, but its boundaries should still help explain actual changes. Compare the drawing with a concrete execution or edit path to discover which simplifications have become misleading.",
+      "decisionHeuristic": "Test the architectural story against one real change and one runtime path.",
+      "whatYouNotice": "Engineers must repeatedly qualify the diagram to explain where behavior lives or how components interact.",
+      "whyItMatters": "Misleading models create poor boundary decisions and make change risk harder to communicate.",
+      "whatItUsuallyIndicates": [
+        "logical boundaries lack enforcement",
+        "shared dependencies are omitted",
+        "documentation describes a target as current reality"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the view has an explicit scope and links to complementary detail",
+        "a target diagram is clearly labeled and separated from the current system"
+      ],
+      "commonContexts": [
+        "architecture reviews",
+        "service decomposition",
+        "shared frameworks"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "unshown shared tables determine deployments",
+        "new joiners cannot reconcile the diagram with code"
+      ],
+      "diagnosticQuestions": [
+        "Is this a current view or an intended design?",
+        "Which dependencies change the ownership story?",
+        "Can the diagram explain the last cross-component change?"
+      ],
+      "whatToCheckNext": [
+        "trace runtime calls and data ownership",
+        "inspect dependency and change histories",
+        "label targets and unresolved boundaries explicitly"
+      ],
+      "commonRootCauses": [
+        "aspirational documentation",
+        "unexamined shared infrastructure",
+        "architecture drift"
+      ],
+      "likelyConsequences": [
+        "incorrect impact assessments",
+        "costly decomposition",
+        "repeated onboarding confusion"
+      ],
+      "antiPatterns": [
+        "adding decorative detail instead of correcting the boundary model",
+        "treating a cleaner picture as evidence of a cleaner system"
+      ],
+      "falseFriends": [
+        "a diagram must show every implementation detail",
+        "the intended structure is already the operating structure"
+      ],
+      "ownerMostLikelyToNotice": [
+        "engineer",
+        "architect"
+      ],
+      "ownerBestPlacedToAct": [
+        "architecture owner",
+        "component owners"
+      ],
+      "timeHorizon": "the next material design review",
+      "aiAmplifies": [
+        "Automatic diagram generation can reproduce assumed boundaries."
+      ],
+      "aiMasks": [
+        "Polished descriptions can erase the difference between intended and current behavior."
+      ],
+      "aiSpecificNotes": "Anchor architectural claims in inspected code, configuration, and runtime evidence; label what remains a target.",
+      "relatedFailureModes": [
+        "abstraction-addiction",
+        "autocomplete-architecture"
+      ],
+      "relatedTechDecisions": [
+        "framework-vs-library",
+        "modular-monolith-vs-distributed-services"
+      ],
+      "relatedPlaybooks": [
+        "review-service-boundaries",
+        "review-generated-code-for-structure-not-just-correctness"
+      ],
+      "relatedRedFlags": [
+        "simple-work-requires-a-guided-tour",
+        "changes-always-touch-too-many-places"
+      ],
+      "exampleSignals": [
+        "Those services are separate, except for the database and release.",
+        "The picture is the architecture we are moving toward."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "nobody-can-explain-why-the-structure-is-shaped-this-way",
+      "title": "Nobody can explain why the structure is shaped this way",
+      "layer": "code",
+      "signalType": "architectural",
+      "summary": "Important design choices persist without an accessible explanation of their constraints, alternatives, or consequences.",
+      "introduction": "You can discover how the code is organized, but nobody can explain why those boundaries or abstractions were chosen. Historical decisions may still be useful even when their authors have left. The concern is that the team cannot distinguish a necessary constraint from an inherited accident, making safe evolution depend on guesswork.",
+      "decisionHeuristic": "Separate observed behavior, remembered rationale, and current justification before preserving or replacing a structure.",
+      "whatYouNotice": "Explanations end at precedent, framework convention, or generated scaffolding without identifying the underlying requirement.",
+      "whyItMatters": "Unknown rationale makes teams preserve unnecessary complexity or remove safeguards they do not recognize.",
+      "whatItUsuallyIndicates": [
+        "decision history was not retained",
+        "generated patterns became defaults",
+        "original constraints have not been revisited"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "a straightforward convention is documented and still fits the problem",
+        "the missing history is acknowledged and current constraints can be independently established"
+      ],
+      "commonContexts": [
+        "inherited systems",
+        "AI scaffolding",
+        "long-lived frameworks"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "reviews cite consistency without explaining fit",
+        "identical structures spread between unrelated domains"
+      ],
+      "diagnosticQuestions": [
+        "Which constraint requires this shape today?",
+        "Which alternatives were considered?",
+        "What would break if we simplified it?"
+      ],
+      "whatToCheckNext": [
+        "inspect decision records and implementation history",
+        "trace affected behavior and dependencies",
+        "record known constraints separately from hypotheses"
+      ],
+      "commonRootCauses": [
+        "missing decision records",
+        "copying without evaluation",
+        "ownership turnover"
+      ],
+      "likelyConsequences": [
+        "fearful maintenance",
+        "accidental architectural commitments",
+        "risky simplification"
+      ],
+      "antiPatterns": [
+        "inventing a plausible history",
+        "assuming unexplained choices are automatically wrong"
+      ],
+      "falseFriends": [
+        "it has always been this way",
+        "the generator chose a standard pattern"
+      ],
+      "ownerMostLikelyToNotice": [
+        "reviewer",
+        "new maintainer"
+      ],
+      "ownerBestPlacedToAct": [
+        "technical owner",
+        "architect"
+      ],
+      "timeHorizon": "before the next structural change",
+      "aiAmplifies": [
+        "AI can replicate unexplained design choices across many changes."
+      ],
+      "aiMasks": [
+        "A convincing generated rationale may be mistaken for recorded history."
+      ],
+      "aiSpecificNotes": "Label reconstructed explanations as hypotheses and verify their constraints before turning them into guidance.",
+      "relatedFailureModes": [
+        "autocomplete-architecture",
+        "ownership-drift"
+      ],
+      "relatedTechDecisions": [
+        "framework-vs-library",
+        "generic-solution-vs-case-specific-solution"
+      ],
+      "relatedPlaybooks": [
+        "run-decision-records-with-trade-offs",
+        "review-generated-code-for-structure-not-just-correctness"
+      ],
+      "relatedRedFlags": [
+        "generated-patterns-spread-without-review",
+        "nobody-can-explain-this-module-simply"
+      ],
+      "exampleSignals": [
+        "That came from the scaffold, so we kept it.",
+        "Nobody remembers which requirement needed this layer."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "infrastructure-complexity-exceeds-product-complexity",
+      "title": "Infrastructure complexity exceeds product complexity",
+      "layer": "code",
+      "signalType": "operational",
+      "summary": "Operating the infrastructure demands more coordination and expertise than the demonstrated product workload justifies.",
+      "introduction": "A modest application needs many deployment components, specialists, and failure-handling procedures to stay operational. Some complexity protects real requirements; some may reflect growth assumptions or copied architecture. Compare the actual workload and reliability obligations with what the team must operate to identify machinery whose ongoing burden has no demonstrated benefit.",
+      "decisionHeuristic": "For each expensive operating obligation, name the present requirement that earns its cost.",
+      "whatYouNotice": "Routine product changes require disproportionate infrastructure work or specialist intervention.",
+      "whyItMatters": "Unjustified operating complexity consumes delivery capacity and creates additional failure surfaces.",
+      "whatItUsuallyIndicates": [
+        "anticipated scale drove current design",
+        "platform patterns were copied without fit",
+        "operating costs were excluded from architectural choices"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "availability, isolation, or deployment requirements demonstrably require the controls",
+        "a measured growth event has a funded operating plan"
+      ],
+      "commonContexts": [
+        "early products",
+        "premature service distribution",
+        "complex AI orchestration"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "low utilization coexists with difficult recovery",
+        "most incidents involve supporting machinery"
+      ],
+      "diagnosticQuestions": [
+        "Which current requirement requires each component?",
+        "What product risk would simplification introduce?",
+        "Can the team operate the design without continual specialist rescue?"
+      ],
+      "whatToCheckNext": [
+        "map components to requirements",
+        "review actual load and failure histories",
+        "compare maintenance effort with the benefit of each architectural layer"
+      ],
+      "commonRootCauses": [
+        "premature scaling",
+        "unpriced operating effort",
+        "unexamined reference architectures"
+      ],
+      "likelyConsequences": [
+        "slow changes",
+        "fragile operations",
+        "capacity diverted from product learning"
+      ],
+      "antiPatterns": [
+        "removing necessary controls to make a diagram smaller",
+        "adding another platform layer before understanding the existing burden"
+      ],
+      "falseFriends": [
+        "low traffic means all redundancy is waste",
+        "a scalable design is automatically a suitable design"
+      ],
+      "ownerMostLikelyToNotice": [
+        "service owner",
+        "on-call engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "engineering lead",
+        "platform owner"
+      ],
+      "timeHorizon": "before the next scaling investment",
+      "aiAmplifies": [
+        "Generated infrastructure can make sophisticated arrangements cheap to create."
+      ],
+      "aiMasks": [
+        "Deployment success can hide the maintenance needed to operate the arrangement."
+      ],
+      "aiSpecificNotes": "Evaluate generated infrastructure against actual requirements and recovery capability before accepting the operating commitment.",
+      "relatedFailureModes": [
+        "premature-scaling",
+        "platform-before-product"
+      ],
+      "relatedTechDecisions": [
+        "monolith-vs-microservices",
+        "model-api-vs-self-hosted-model"
+      ],
+      "relatedPlaybooks": [
+        "simplify-before-scaling",
+        "triage-operational-debt"
+      ],
+      "relatedRedFlags": [
+        "simple-work-requires-a-guided-tour",
+        "platform-has-more-features-than-active-users"
+      ],
+      "exampleSignals": [
+        "The feature takes a day; getting its infrastructure ready takes the week.",
+        "We operate this topology for traffic we do not currently have."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "research-findings-never-appear-in-design-reviews",
+      "title": "Research findings never appear in design reviews",
+      "layer": "process",
+      "signalType": "delivery",
+      "summary": "User research is produced but cannot be traced into the alternatives, constraints, or acceptance conditions used in design.",
+      "introduction": "The team conducts research and shares reports, yet design discussions return to assumptions the research was meant to examine. Findings may be reaching people too late or without a connection to an open decision. Follow one important finding into a design choice to establish whether the learning can actually influence what gets built.",
+      "decisionHeuristic": "For a consequential finding, identify the decision it informed or the reason it did not apply.",
+      "whatYouNotice": "Reviews discuss solutions without referring to relevant user evidence or conflicting findings.",
+      "whyItMatters": "Research costs effort without reducing uncertainty when its findings cannot influence implementation choices.",
+      "whatItUsuallyIndicates": [
+        "research and delivery have separate decision cycles",
+        "findings lack accountable consumers",
+        "a solution was settled before evidence arrived"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the decision has little user-facing uncertainty and that scope is explicit",
+        "a finding was considered and its inapplicability is recorded"
+      ],
+      "commonContexts": [
+        "discovery programs",
+        "committed roadmaps",
+        "design handoffs"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "reports circulate after implementation starts",
+        "the same assumptions recur after research challenges them"
+      ],
+      "diagnosticQuestions": [
+        "Which design decision was still open when this finding arrived?",
+        "Who owned applying it?",
+        "What evidence would change the proposed solution?"
+      ],
+      "whatToCheckNext": [
+        "trace one finding into a proposal or acceptance condition",
+        "compare research dates with commitment dates",
+        "review how conflicting evidence was handled"
+      ],
+      "commonRootCauses": [
+        "research isolated from decision ownership",
+        "premature commitment",
+        "findings presented without implications"
+      ],
+      "likelyConsequences": [
+        "repeated avoidable product errors",
+        "research fatigue",
+        "weak trust between disciplines"
+      ],
+      "antiPatterns": [
+        "requiring a research citation on every ticket",
+        "counting reports as evidence of learning"
+      ],
+      "falseFriends": [
+        "the report was shared, so it informed the design",
+        "every finding must lead to a feature"
+      ],
+      "ownerMostLikelyToNotice": [
+        "researcher",
+        "designer"
+      ],
+      "ownerBestPlacedToAct": [
+        "product owner",
+        "design and engineering leads"
+      ],
+      "timeHorizon": "the next open product decision",
+      "aiAmplifies": [
+        "AI can produce more research summaries than decision owners can interpret."
+      ],
+      "aiMasks": [
+        "A polished synthesis can conceal missing or contradictory source evidence."
+      ],
+      "aiSpecificNotes": "Use summaries to locate findings, retaining the original evidence and uncertainty when applying them to a decision.",
+      "relatedFailureModes": [
+        "discovery-theater",
+        "feature-factory-trap"
+      ],
+      "relatedTechDecisions": [
+        "continuous-discovery-vs-project-based-research",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "relatedPlaybooks": [
+        "connect-research-to-open-decisions",
+        "measure-durable-outcomes-not-artifact-volume"
+      ],
+      "relatedRedFlags": [
+        "team-cannot-name-which-features-moved-key-metrics"
+      ],
+      "exampleSignals": [
+        "We did the interviews, but the design was already approved.",
+        "I cannot name a choice this finding changed."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "proposals-get-softer-over-time",
+      "title": "Proposals get softer over time",
+      "layer": "team",
+      "signalType": "communication",
+      "summary": "Successive reviews remove meaningful choices until a proposal attracts agreement by becoming difficult to act on.",
+      "introduction": "A proposal starts with a clear recommendation, then loses its boundaries and commitments after each round of feedback. Some revision reflects learning, but repeated softening can hide unresolved disagreements about authority or consequences. Compare versions to see whether the group is improving its decision or merely making the words less objectionable.",
+      "decisionHeuristic": "A revised proposal should clarify the choice, including who accepts its remaining costs.",
+      "whatYouNotice": "Specific decisions become aspirations, optional language, or future discussions without named owners.",
+      "whyItMatters": "Apparent agreement cannot guide implementation when participants can interpret the conclusion in incompatible ways.",
+      "whatItUsuallyIndicates": [
+        "consensus is required without a decision owner",
+        "objections are edited away",
+        "trade-offs remain politically uncomfortable"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "new evidence deliberately narrows the proposal",
+        "the document is explicitly exploratory and has a separate decision deadline"
+      ],
+      "commonContexts": [
+        "cross-team design reviews",
+        "steering forums",
+        "architecture proposals"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "must becomes should without explanation",
+        "review rounds increase while decision criteria disappear"
+      ],
+      "diagnosticQuestions": [
+        "What choice does the current version actually make?",
+        "Which objection caused each change?",
+        "Who can close the decision despite remaining disagreement?"
+      ],
+      "whatToCheckNext": [
+        "compare proposal versions",
+        "identify open objections and their consequences",
+        "confirm decision authority and deadline"
+      ],
+      "commonRootCauses": [
+        "consensus trap",
+        "unowned decision rights",
+        "avoidance of explicit trade-offs"
+      ],
+      "likelyConsequences": [
+        "inconsistent implementation",
+        "reopened decisions",
+        "missed delivery windows"
+      ],
+      "antiPatterns": [
+        "restoring forceful language without resolving authority",
+        "calling silent acceptance a decision"
+      ],
+      "falseFriends": [
+        "nobody objects to the latest wording",
+        "all concerns have been removed from the document"
+      ],
+      "ownerMostLikelyToNotice": [
+        "proposal author",
+        "technical lead"
+      ],
+      "ownerBestPlacedToAct": [
+        "decision owner",
+        "facilitator"
+      ],
+      "timeHorizon": "before another review round",
+      "aiAmplifies": [
+        "Repeated rewrites can remove commitments to satisfy every comment."
+      ],
+      "aiMasks": [
+        "Balanced wording can hide an unresolved choice."
+      ],
+      "aiSpecificNotes": "Check whether a rewrite preserves the decision, accepted costs, owner, and unresolved objections.",
+      "relatedFailureModes": [
+        "consensus-trap",
+        "decision-diffusion"
+      ],
+      "relatedTechDecisions": [
+        "rfc-vs-dri-model",
+        "centralized-vs-distributed-product-ownership"
+      ],
+      "relatedPlaybooks": [
+        "make-decisions-with-a-dri",
+        "record-open-objections",
+        "run-decision-records-with-trade-offs"
+      ],
+      "relatedRedFlags": [
+        "nobody-can-name-who-owns-a-key-decision"
+      ],
+      "exampleSignals": [
+        "Everyone can support this wording, but nobody knows what changes.",
+        "The decision has become an intention to consider the options."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "we-are-aligned-is-said-more-than-alignment-is-demonstrated",
+      "title": "“We are aligned” is said more than alignment is demonstrated",
+      "layer": "team",
+      "signalType": "communication",
+      "summary": "Verbal agreement persists while plans, decisions, and working behavior reveal incompatible assumptions.",
+      "introduction": "A meeting ends with assurances of alignment, but participating teams later describe different commitments or act in conflicting ways. Agreement on broad language can conceal disagreement about sequence, responsibility, or acceptable trade-offs. Ask people to describe the next concrete action and its owner to discover whether the shared understanding survives outside the meeting.",
+      "decisionHeuristic": "Check alignment through compatible decisions and commitments that participants can explain independently.",
+      "whatYouNotice": "Shared declarations coexist with contradictory next steps, private concerns, and recurring clarification.",
+      "whyItMatters": "Plans depend on an agreement that may never have existed at the level required for execution.",
+      "whatItUsuallyIndicates": [
+        "ambiguous commitments",
+        "unsafe dissent",
+        "unresolved dependencies or decision rights"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "teams deliberately choose different local actions within a shared constraint",
+        "an exploratory meeting has not yet sought a binding commitment"
+      ],
+      "commonContexts": [
+        "planning sessions",
+        "cross-team initiatives",
+        "leadership updates"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "objections emerge only afterward",
+        "participants give different accounts of what was decided"
+      ],
+      "diagnosticQuestions": [
+        "What specifically did each team commit to?",
+        "Which concern remains unresolved?",
+        "Who changes their plan if the assumptions conflict?"
+      ],
+      "whatToCheckNext": [
+        "compare participants’ independently stated next steps",
+        "inspect dependencies and accepted trade-offs",
+        "invite unresolved objections before commitment"
+      ],
+      "commonRootCauses": [
+        "pressure for visible consensus",
+        "vague language",
+        "no verification of shared assumptions"
+      ],
+      "likelyConsequences": [
+        "late coordination failure",
+        "passive resistance",
+        "repeated reopening of decisions"
+      ],
+      "antiPatterns": [
+        "treating dissent as disloyalty",
+        "adding more alignment meetings without resolving concrete commitments"
+      ],
+      "falseFriends": [
+        "everyone attended",
+        "nobody challenged the summary"
+      ],
+      "ownerMostLikelyToNotice": [
+        "delivery lead",
+        "team member"
+      ],
+      "ownerBestPlacedToAct": [
+        "decision owner",
+        "cross-team facilitator"
+      ],
+      "timeHorizon": "before dependent work begins",
+      "aiAmplifies": [
+        "Automated meeting summaries can spread a premature statement of agreement."
+      ],
+      "aiMasks": [
+        "A coherent narrative can omit disagreement and uncertainty."
+      ],
+      "aiSpecificNotes": "Have participants verify commitments and open concerns against the source discussion before accepting a generated summary.",
+      "relatedFailureModes": [
+        "quiet-quitter-team",
+        "consensus-trap",
+        "dependency-fog"
+      ],
+      "relatedTechDecisions": [
+        "rfc-vs-dri-model",
+        "synchronous-collaboration-vs-async-first"
+      ],
+      "relatedPlaybooks": [
+        "record-open-objections",
+        "make-decisions-with-a-dri",
+        "run-cross-team-dependency-mapping"
+      ],
+      "relatedRedFlags": [
+        "no-pushback-in-planning-sessions",
+        "no-one-disagrees-in-meetings-everyone-complains-later"
+      ],
+      "exampleSignals": [
+        "We agreed in the meeting, but their plan assumes something else.",
+        "The minutes say aligned; the dependency is still unowned."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "teams-differ-in-critical-behaviors-without-clear-intent",
+      "title": "Teams differ in critical behaviors without clear intent",
+      "layer": "leadership",
+      "signalType": "operational",
+      "summary": "Consequential operating or delivery practices vary across teams without an explicit reason or accepted risk.",
+      "introduction": "Teams use different approaches to release checks, incident ownership, or sensitive changes, yet nobody can explain which differences are deliberate. Local variation can be valuable, but some behavior affects shared risk and consumer expectations. Identify which outcomes require consistency and whether each exception has a reason and an accountable owner.",
+      "decisionHeuristic": "Standardize necessary outcomes and controls; require a reason for consequential exceptions.",
+      "whatYouNotice": "Similar risks receive materially different handling depending on the team involved.",
+      "whyItMatters": "Unexamined variation creates unpredictable interfaces, assurance gaps, and hidden operating obligations.",
+      "whatItUsuallyIndicates": [
+        "governance boundaries are unclear",
+        "local exceptions became permanent",
+        "common risks lack accountable controls"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "teams achieve the required outcome through deliberately different implementations",
+        "risk and context differences justify documented exceptions"
+      ],
+      "commonContexts": [
+        "autonomous teams",
+        "platform adoption",
+        "reorganizations"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "consumer expectations change by owning team",
+        "critical exceptions have no expiry or owner"
+      ],
+      "diagnosticQuestions": [
+        "Which shared outcome is at risk?",
+        "What evidence supports each exception?",
+        "Who can accept the consequences for other teams?"
+      ],
+      "whatToCheckNext": [
+        "compare concrete controls for the same risk",
+        "inspect exception ownership",
+        "identify the smallest common assurance requirement"
+      ],
+      "commonRootCauses": [
+        "autonomy without explicit boundaries",
+        "historical exceptions",
+        "standards without adoption support"
+      ],
+      "likelyConsequences": [
+        "cross-team incidents",
+        "surprise coordination work",
+        "arbitrary enforcement"
+      ],
+      "antiPatterns": [
+        "mandating identical tools for unrelated contexts",
+        "calling undocumented drift autonomy"
+      ],
+      "falseFriends": [
+        "different tools imply different safety",
+        "a written standard proves the behavior is consistent"
+      ],
+      "ownerMostLikelyToNotice": [
+        "platform engineer",
+        "cross-team reviewer"
+      ],
+      "ownerBestPlacedToAct": [
+        "engineering leader",
+        "control owner"
+      ],
+      "timeHorizon": "one cross-team control review",
+      "aiAmplifies": [
+        "Different generation habits can spread incompatible critical conventions."
+      ],
+      "aiMasks": [
+        "Similar-looking generated artifacts can conceal different operating controls."
+      ],
+      "aiSpecificNotes": "Inspect actual execution and evidence for critical behaviors instead of comparing generated policy text alone.",
+      "relatedFailureModes": [
+        "weak-governance-structures",
+        "local-optimization"
+      ],
+      "relatedTechDecisions": [
+        "team-autonomy-boundaries",
+        "local-autonomy-vs-central-governance"
+      ],
+      "relatedPlaybooks": [
+        "define-minimum-viable-governance",
+        "align-authority-with-accountability"
+      ],
+      "relatedRedFlags": [
+        "ownership-and-authority-do-not-match"
+      ],
+      "exampleSignals": [
+        "Rollback is required in one team and optional in the next.",
+        "We cannot explain why this service is exempt."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "board-looks-healthy-while-release-reality-does-not",
+      "title": "The board looks healthy while release reality does not",
+      "layer": "process",
+      "signalType": "delivery",
+      "summary": "Work items move predictably while integration, readiness, or user-visible completion remains uncertain.",
+      "introduction": "Tickets close on schedule and the board suggests steady progress, but a release still depends on unfinished integration or operating work. The tracked states may stop earlier than the outcome stakeholders expect. Follow a few completed items into usable delivery to establish what remains outside the board’s reassuring account of progress.",
+      "decisionHeuristic": "Define progress against usable completion and expose the work between local done and release readiness.",
+      "whatYouNotice": "Healthy ticket movement coexists with unresolved readiness questions and repeated release surprises.",
+      "whyItMatters": "Plans based on local task completion underestimate the work and risk remaining before users receive value.",
+      "whatItUsuallyIndicates": [
+        "completion boundaries exclude handoffs",
+        "integration work is untracked",
+        "status incentives reward local movement"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "the board explicitly tracks one limited stage and links to a shared readiness view",
+        "a planned batch release has visible residual work and ownership"
+      ],
+      "commonContexts": [
+        "multi-team releases",
+        "ticket-based reporting",
+        "late integration"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "closed items reopen during release preparation",
+        "integration work has no representation in status"
+      ],
+      "diagnosticQuestions": [
+        "What does a completed item guarantee?",
+        "Where are the remaining release conditions tracked?",
+        "Who owns the final path into use?"
+      ],
+      "whatToCheckNext": [
+        "trace closed items through integration and deployment",
+        "compare board states with readiness evidence",
+        "record blocked and aging work across handoffs"
+      ],
+      "commonRootCauses": [
+        "ticket theater",
+        "fragmented done definitions",
+        "unowned end-to-end delivery"
+      ],
+      "likelyConsequences": [
+        "misleading forecasts",
+        "late rework",
+        "weak stakeholder trust"
+      ],
+      "antiPatterns": [
+        "adding more intermediate statuses without changing ownership",
+        "forcing green reports until release day"
+      ],
+      "falseFriends": [
+        "all implementation tickets are closed",
+        "each team has met its own milestone"
+      ],
+      "ownerMostLikelyToNotice": [
+        "release owner",
+        "delivery engineer"
+      ],
+      "ownerBestPlacedToAct": [
+        "delivery lead",
+        "product owner"
+      ],
+      "timeHorizon": "the current release review",
+      "aiAmplifies": [
+        "Automated ticket creation and updates can increase apparent movement."
+      ],
+      "aiMasks": [
+        "Status summaries can omit unresolved integration and readiness conditions."
+      ],
+      "aiSpecificNotes": "Require a status summary to point to concrete completion evidence and unresolved obligations.",
+      "relatedFailureModes": [
+        "ticket-theater",
+        "long-tail-release",
+        "local-optimization"
+      ],
+      "relatedTechDecisions": [
+        "kanban-vs-scrum",
+        "continuous-delivery-vs-milestone-releases"
+      ],
+      "relatedPlaybooks": [
+        "make-work-exit-rate-visible",
+        "restore-truthful-status-reporting",
+        "improve-release-confidence"
+      ],
+      "relatedRedFlags": [
+        "reporting-looks-healthier-than-delivery-feels",
+        "each-team-is-green-but-delivery-is-late"
+      ],
+      "exampleSignals": [
+        "Everything is done except the release work.",
+        "The board is green; nobody has run the complete workflow yet."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "release-branches-routinely-diverge-too-long",
+      "title": "Release branches routinely diverge too long",
+      "layer": "process",
+      "signalType": "delivery",
+      "summary": "Release isolation repeatedly becomes prolonged divergence that makes integration and recovery uncertain.",
+      "introduction": "A release branch remains active while the main line continues changing, and fixes must be copied or reconciled between them. Some isolation is deliberate, but growing divergence can turn release preparation into another integration project. Inspect what each branch represents, which changes differ, and how the team will restore a dependable shared baseline.",
+      "decisionHeuristic": "Judge branch lifetime by unresolved integration and support obligations, with an explicit convergence or retirement plan.",
+      "whatYouNotice": "Teams repeatedly reconcile fixes across branches and cannot state which combinations have been verified.",
+      "whyItMatters": "Divergent histories increase integration work and complicate reasoning about what is deployed and recoverable.",
+      "whatItUsuallyIndicates": [
+        "integration waits for milestones",
+        "unfinished work needs long isolation",
+        "branch ownership and retirement are unclear"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "supported versions have deliberate maintenance policies and verification",
+        "short stabilization branches have explicit scope and convergence rules"
+      ],
+      "commonContexts": [
+        "milestone releases",
+        "parallel supported versions",
+        "long-lived feature branches"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "fixes need repeated cherry-picking",
+        "late merge conflicts become routine release work"
+      ],
+      "diagnosticQuestions": [
+        "Why must this branch remain separate?",
+        "Which fixes and behaviors differ?",
+        "Who owns convergence and verification?"
+      ],
+      "whatToCheckNext": [
+        "inspect divergence and unapplied fixes",
+        "compare deployed revisions with tested combinations",
+        "review support, merge, and retirement rules"
+      ],
+      "commonRootCauses": [
+        "late integration",
+        "unclear release isolation",
+        "missing branch lifecycle ownership"
+      ],
+      "likelyConsequences": [
+        "late regression risk",
+        "duplicate maintenance",
+        "uncertain rollback state"
+      ],
+      "antiPatterns": [
+        "merging unverified histories just to shorten a branch metric",
+        "replacing branches with permanent unmanaged flags"
+      ],
+      "falseFriends": [
+        "any long-lived branch is unhealthy",
+        "a clean merge proves the combined behavior works"
+      ],
+      "ownerMostLikelyToNotice": [
+        "release engineer",
+        "developer"
+      ],
+      "ownerBestPlacedToAct": [
+        "release owner",
+        "engineering lead"
+      ],
+      "timeHorizon": "the next release planning cycle",
+      "aiAmplifies": [
+        "Generated changes can increase divergence faster than integration feedback arrives."
+      ],
+      "aiMasks": [
+        "Automatic conflict resolution can preserve syntax while changing behavior."
+      ],
+      "aiSpecificNotes": "Verify merged behavior and deployment provenance after automated merge assistance.",
+      "relatedFailureModes": [
+        "long-tail-release",
+        "migration-debt"
+      ],
+      "relatedTechDecisions": [
+        "continuous-delivery-vs-milestone-releases",
+        "feature-flags-vs-branch-based-release-isolation"
+      ],
+      "relatedPlaybooks": [
+        "improve-release-confidence",
+        "restore-truthful-status-reporting"
+      ],
+      "relatedRedFlags": [
+        "the-release-has-been-almost-ready-for-more-than-two-weeks"
+      ],
+      "exampleSignals": [
+        "That fix is in the release branch but not the supported one.",
+        "The merge is the last major task before launch."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "the-release-has-been-almost-ready-for-more-than-two-weeks",
+      "title": "The release has been almost ready for more than two weeks",
+      "layer": "process",
+      "signalType": "delivery",
+      "summary": "A persistent near-completion claim hides poorly understood residual work or unstable readiness criteria.",
+      "introduction": "The release has been described as nearly finished through several status cycles, yet new fixes and checks keep appearing. The duration is a prompt to investigate, not a universal deadline. Reconstruct the remaining work and its exit criteria to discover whether progress is measurable or the team is repeating an unsupported completion estimate.",
+      "decisionHeuristic": "Replace an almost-ready percentage with named readiness conditions, owners, and current evidence.",
+      "whatYouNotice": "The completion narrative stays constant while the remaining work changes or grows.",
+      "whyItMatters": "Unsupported near-completion claims distort dependent plans and make recovery decisions arrive late.",
+      "whatItUsuallyIndicates": [
+        "integration was deferred",
+        "done criteria are unstable",
+        "remaining work lacks a credible inventory"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "a known external wait is explicit and bounded",
+        "the readiness review names outstanding conditions without claiming completion"
+      ],
+      "commonContexts": [
+        "late stabilization",
+        "large cutovers",
+        "stakeholder launches"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "small remaining items repeatedly reveal new work",
+        "the same completion percentage appears in successive reports"
+      ],
+      "diagnosticQuestions": [
+        "What specifically remains before users can use it?",
+        "Which conditions changed since the last estimate?",
+        "What evidence supports the next commitment?"
+      ],
+      "whatToCheckNext": [
+        "inventory residual work and dependencies",
+        "compare changes to exit criteria",
+        "separate implementation, verification, and external waits"
+      ],
+      "commonRootCauses": [
+        "optimistic reporting",
+        "late integration",
+        "incomplete readiness model"
+      ],
+      "likelyConsequences": [
+        "broken dependent plans",
+        "pressure to waive safeguards",
+        "loss of delivery credibility"
+      ],
+      "antiPatterns": [
+        "treating two weeks as a universal release limit",
+        "replacing one optimistic date with another without new evidence"
+      ],
+      "falseFriends": [
+        "only small tasks remain",
+        "a high completion percentage predicts a short finish"
+      ],
+      "ownerMostLikelyToNotice": [
+        "release owner",
+        "stakeholder"
+      ],
+      "ownerBestPlacedToAct": [
+        "delivery lead",
+        "product and engineering owners"
+      ],
+      "timeHorizon": "the next status cycle",
+      "aiAmplifies": [
+        "Rapid fixes can generate further change during stabilization."
+      ],
+      "aiMasks": [
+        "Generated status prose can repeat almost-ready claims without checking residual work."
+      ],
+      "aiSpecificNotes": "Build summaries from an inspected readiness inventory and make changing assumptions visible.",
+      "relatedFailureModes": [
+        "long-tail-release",
+        "invisible-deadline"
+      ],
+      "relatedTechDecisions": [
+        "continuous-delivery-vs-milestone-releases",
+        "date-driven-vs-scope-driven-delivery"
+      ],
+      "relatedPlaybooks": [
+        "recover-a-slipping-project",
+        "restore-truthful-status-reporting",
+        "re-scope-without-lying"
+      ],
+      "relatedRedFlags": [
+        "board-looks-healthy-while-release-reality-does-not",
+        "release-branches-routinely-diverge-too-long"
+      ],
+      "exampleSignals": [
+        "Nothing major remains, but the list is longer than last week.",
+        "The date changed again; the readiness explanation did not."
+      ],
+      "patternConfidence": "medium-high"
+    },
+    {
+      "edition": "edition-04",
+      "issueStatus": "new",
+      "slug": "metric-improves-while-user-complaints-grow",
+      "title": "A metric improves while user complaints grow",
+      "layer": "leadership",
+      "signalType": "delivery",
+      "summary": "A favorable headline measure coexists with worsening user evidence that may expose gaps or displaced costs.",
+      "introduction": "A dashboard reports improvement while support conversations and user feedback describe increasing difficulty. The signals may concern different populations, time windows, or parts of the experience. Compare them before dismissing either source, because an aggregate gain can hide a harmed group or a measure that no longer represents the outcome it was meant to protect.",
+      "decisionHeuristic": "Reconcile scope and evidence before interpreting a better number as a better outcome.",
+      "whatYouNotice": "Positive performance reports repeatedly conflict with concrete accounts of worsening user work.",
+      "whyItMatters": "Optimization may be moving costs outside the measured boundary or concealing unequal effects.",
+      "whatItUsuallyIndicates": [
+        "a proxy diverged from its purpose",
+        "aggregation hides affected groups",
+        "feedback and measurement use different scopes"
+      ],
+      "notNecessarilyAProblemWhen": [
+        "growth changes absolute complaint volume while comparable rates and task outcomes improve",
+        "a temporary trade-off is explicit, monitored, and accepted by an accountable owner"
+      ],
+      "commonContexts": [
+        "product dashboards",
+        "service metrics",
+        "AI evaluations"
+      ],
+      "severity": "medium-high",
+      "frequency": "common",
+      "detectability": "visible-if-you-look",
+      "leadingIndicators": [
+        "complaints are dismissed as anecdotes without investigation",
+        "the denominator or population changed silently"
+      ],
+      "diagnosticQuestions": [
+        "Do these signals describe the same users and period?",
+        "Which task became easier or harder?",
+        "What harm can the headline measure miss?"
+      ],
+      "whatToCheckNext": [
+        "align time windows and denominators",
+        "inspect task and user segments",
+        "trace representative complaints to actual behavior"
+      ],
+      "commonRootCauses": [
+        "metric myopia",
+        "missing guardrails",
+        "weak measurement definitions"
+      ],
+      "likelyConsequences": [
+        "hidden user harm",
+        "misallocated investment",
+        "loss of trust in reporting"
+      ],
+      "antiPatterns": [
+        "discarding qualitative evidence automatically",
+        "inferring causation from coincident trends"
+      ],
+      "falseFriends": [
+        "more complaints always means worse performance",
+        "a favorable average proves every group benefited"
+      ],
+      "ownerMostLikelyToNotice": [
+        "support lead",
+        "product analyst"
+      ],
+      "ownerBestPlacedToAct": [
+        "product owner",
+        "metric owner"
+      ],
+      "timeHorizon": "before the next outcome claim",
+      "aiAmplifies": [
+        "AI can optimize a proxy repeatedly and quickly."
+      ],
+      "aiMasks": [
+        "Automatic summaries can average away important complaint clusters."
+      ],
+      "aiSpecificNotes": "Keep source cases and segmented evidence visible when using AI to interpret conflicting signals.",
+      "relatedFailureModes": [
+        "metric-myopia",
+        "local-optimization"
+      ],
+      "relatedTechDecisions": [
+        "team-health-vs-output-metrics",
+        "okrs-vs-kpis"
+      ],
+      "relatedPlaybooks": [
+        "repair-metric-trust-by-usage",
+        "measure-durable-outcomes-not-artifact-volume"
+      ],
+      "relatedRedFlags": [
+        "team-cannot-name-which-features-moved-key-metrics",
+        "eval-scores-improving-while-user-satisfaction-is-flat-or-declining"
+      ],
+      "exampleSignals": [
+        "The score is up, but customers cannot finish the task.",
+        "The aggregate improved after we changed who was included."
+      ],
+      "patternConfidence": "medium-high"
     }
   ]
 }

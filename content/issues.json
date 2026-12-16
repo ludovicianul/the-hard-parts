@@ -17,6 +17,12 @@
       "title": "Flow, platforms, and review discipline",
       "releaseDate": "2026-08-31",
       "summary": "Issue 03 closes the most connected editorial gaps around product and delivery flow, platform demand, test strategy, reproducible AI systems, and review that produces real understanding."
+    },
+    {
+      "number": "04",
+      "title": "Confidence you can explain",
+      "releaseDate": "2026-10-15",
+      "summary": "Issue 04 connects observable warning signs with practical procedures for test confidence, understandable architecture, accountable decisions, and truthful delivery. Fifteen red flags and fifteen playbooks turn reassurance into evidence people can inspect and act on."
     }
   ]
 }
